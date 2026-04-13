@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOGAT - Master Kategori</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --green-main: #2d7a4f;
+            --green-light: #3d9970;
+            --green-dark: #1f5437;
+            --green-bright: #4caf50;
+            --green-gradient: linear-gradient(135deg, var(--green-main), var(--green-light));
+            --gray-bg: #f8faf9;
+            --white: #ffffff;
+            --text-dark: #1a2c3d;
+            --text-light: #6c757d;
+            --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 15px 40px rgba(45, 122, 79, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e8f0ed, #f0f5f3);
+            font-family: "Poppins", "Segoe UI", sans-serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* HEADER UTAMA */
+        .main-header {
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            backdrop-filter: blur(10px);
+        }
+
+        /* BAR UTAMA */
+        .main-nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            height: 80px;
+            width: 100%;
+            margin: 0;
+        }
+
+        /* LOGO SECTION */
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 45px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(45, 122, 79, 0.2));
+            transition: var(--transition);
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-weight: 900;
+            font-size: 26px;
+            letter-spacing: 0.5px;
+            color: var(--green-main);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .logo-text::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: var(--green-gradient);
+            border-radius: 2px;
+        }
+
+        /* NAVIGATION MENU */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 2px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 20px 22px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            background: rgba(45, 122, 79, 0.05);
+            color: var(--green-main);
+            border-bottom-color: var(--green-main);
+        }
+
+        .nav-link.active {
+            background: rgba(45, 122, 79, 0.08);
+            color: var(--green-main);
+            border-bottom-color: var(--green-main);
+            font-weight: 700;
+        }
+
+        .nav-link i {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+            color: var(--green-main);
+        }
+
+        /* USER CONTROLS */
+        .user-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-nav-control {
+            background: var(--white);
+            color: var(--green-main);
+            border: 2px solid rgba(45, 122, 79, 0.2);
+            padding: 9px 18px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            text-decoration: none;
+            min-width: 100px;
+            justify-content: center;
+        }
+
+        .btn-nav-control:hover {
+            background: var(--green-main);
+            color: white;
+            border-color: var(--green-main);
+            box-shadow: 0 4px 12px rgba(45, 122, 79, 0.25);
+        }
+
+        .user-display {
+            background: var(--white);
+            color: var(--text-dark);
+            padding: 9px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid rgba(45, 122, 79, 0.1);
+            min-width: 160px;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .user-display:hover {
+            border-color: var(--green-main);
+            box-shadow: 0 4px 12px rgba(45, 122, 79, 0.15);
+        }
+
+        .user-display i {
+            color: var(--green-main);
+            font-size: 16px;
+        }
+
+        .logout-btn {
+            background: var(--white);
+            color: #e74c3c;
+            border: 2px solid rgba(231, 76, 60, 0.2);
+            padding: 9px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 120px;
+            justify-content: center;
+        }
+
+        .logout-btn:hover {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.25);
+        }
+
+        /* DROPDOWN MENU */
+        .dropdown-arrow {
+            margin-left: 3px;
+            transition: transform 0.3s;
+            color: var(--green-main);
+            font-size: 12px;
+        }
+
+        .nav-item:hover .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu-custom {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--white);
+            min-width: 260px;
+            box-shadow: var(--card-shadow);
+            border-radius: 12px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: var(--transition);
+            z-index: 1000;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 8px 0;
+        }
+
+        .nav-item:hover .dropdown-menu-custom {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item-custom {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-item-custom:hover {
+            background: rgba(45, 122, 79, 0.05);
+            border-left-color: var(--green-main);
+            padding-left: 24px;
+        }
+
+        .dropdown-item-custom i {
+            font-size: 15px;
+            width: 20px;
+            text-align: center;
+            color: var(--green-main);
+        }
+
+        /* KONTEN DASHBOARD - FULLSCREEN */
+        .dashboard-content {
+            padding: 30px;
+            width: 100%;
+            margin: 0;
+        }
+
+        .breadcrumb-section {
+            background: linear-gradient(135deg, #ffffff, #f8fafa);
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            border-left: 6px solid var(--green-main);
+            border: 2px solid rgba(45, 122, 79, 0.1);
+            border-left: 6px solid var(--green-main);
+        }
+
+        .breadcrumb-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .breadcrumb-title {
+            margin: 0;
+            color: var(--text-dark);
+            font-weight: 800;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .breadcrumb-title small {
+            font-size: 18px !important;
+            font-weight: 500 !important;
+            color: var(--text-light);
+        }
+
+        .breadcrumb {
+            margin: 10px 0 0 0;
+            background: none;
+            padding: 0;
+            font-size: 15px;
+        }
+
+        .breadcrumb-item a {
+            color: var(--green-main);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .breadcrumb-item.active {
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 15px;
+        }
+
+        .btn-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .refresh-btn {
+            background: var(--green-gradient);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(45, 122, 79, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 160px;
+            justify-content: center;
+        }
+
+        .refresh-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(45, 122, 79, 0.35);
+        }
+
+        .btn-primary {
+            background: var(--green-gradient);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(45, 122, 79, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 180px;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(45, 122, 79, 0.35);
+            color: white;
+        }
+
+        /* STATISTIK KATEGORI */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .stat-card {
+            padding: 30px;
+            border-radius: 16px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            right: -40px;
+            top: -40px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            right: 20px;
+            bottom: -30px;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .stat-card h3 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: -0.5px;
+        }
+
+        .stat-card p {
+            font-size: 16px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .stat-green-1 {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+
+        .stat-green-2 {
+            background: linear-gradient(135deg, #16a085, #1abc9c);
+        }
+
+        .stat-green-3 {
+            background: var(--green-gradient);
+        }
+
+        .stat-green-4 {
+            background: linear-gradient(135deg, var(--green-dark), var(--green-main));
+        }
+
+        /* KATEGORI GRID */
+        .kategori-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .kategori-card {
+            background: linear-gradient(135deg, #ffffff, #f8fafa);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border-top: 5px solid var(--green-main);
+            border: 2px solid rgba(45, 122, 79, 0.1);
+        }
+
+        .kategori-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--green-main);
+        }
+
+        .kategori-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .kategori-card:hover .kategori-icon {
+            transform: scale(1.15);
+        }
+
+        .kategori-name {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--green-main);
+            margin-bottom: 15px;
+            letter-spacing: -0.3px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .kategori-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 500;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            min-height: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .kategori-count {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--green-dark);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .kategori-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ACTION BUTTONS */
+        .btn-action {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 700;
+            font-size: 13px;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: linear-gradient(135deg, #2980b9, #1c6ea4);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: linear-gradient(135deg, #c0392b, #a93226);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-view {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: linear-gradient(135deg, #8e44ad, #7d3c98);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(155, 89, 182, 0.3);
+        }
+
+        /* MODAL STYLES */
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-header {
+            background: var(--green-gradient);
+            color: white;
+            border-radius: 20px 20px 0 0;
+            padding: 25px 30px;
+            border: none;
+        }
+
+        .modal-header.detail {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+
+        .modal-header.success {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+
+        .modal-header .modal-title {
+            font-weight: 800;
+            font-size: 22px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-header .btn-close {
+            filter: brightness(0) invert(1);
+            opacity: 0.8;
+            transition: var(--transition);
+            width: 25px;
+            height: 25px;
+        }
+
+        .modal-header .btn-close:hover {
+            opacity: 1;
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .form-label {
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .form-control,
+        .form-select {
+            font-size: 15px;
+            border: 2px solid #e8e8e8;
+            border-radius: 10px;
+            padding: 14px 18px;
+            transition: var(--transition);
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--green-main);
+            box-shadow: 0 0 0 3px rgba(45, 122, 79, 0.1);
+            outline: none;
+        }
+
+        .modal-footer {
+            padding: 25px 30px;
+            background: #f8f9fa;
+            border: none;
+            border-radius: 0 0 20px 20px;
+            border-top: 2px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 15px;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(149, 165, 166, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #7f8c8d, #6c7b7d);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(149, 165, 166, 0.3);
+        }
+
+        /* PRODUK LIST */
+        .produk-list {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .produk-item {
+            background: linear-gradient(135deg, #ffffff, #f8fafa);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--green-main);
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(45, 122, 79, 0.1);
+        }
+
+        .produk-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 25px rgba(45, 122, 79, 0.12);
+        }
+
+        .produk-info {
+            flex: 1;
+        }
+
+        .produk-nama {
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .produk-detail {
+            font-size: 13px;
+            color: var(--text-light);
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .badge-stok {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* LOADING SPINNER */
+        .loading-spinner {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 4px solid rgba(45, 122, 79, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--green-main);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ANIMASI */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .kategori-card {
+            animation: slideInUp 0.4s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .kategori-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .kategori-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .kategori-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .kategori-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .kategori-card:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .kategori-card:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1400px) {
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .main-nav-bar {
+                padding: 0 20px;
+            }
+
+            .nav-link {
+                padding: 18px 16px;
+                font-size: 14px;
+            }
+
+            .user-controls {
+                gap: 10px;
+            }
+
+            .btn-nav-control,
+            .user-display,
+            .logout-btn {
+                min-width: auto;
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+
+            .kategori-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 992px) {
+            .logo-text {
+                font-size: 22px;
+            }
+
+            .logo-img {
+                height: 40px;
+            }
+
+            .nav-menu {
+                gap: 0;
+            }
+
+            .nav-link {
+                padding: 15px 12px;
+                font-size: 13px;
+            }
+
+            .dashboard-content {
+                padding: 20px;
+            }
+
+            .kategori-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-nav-bar {
+                flex-direction: column;
+                height: auto;
+                padding: 15px;
+                gap: 15px;
+            }
+
+            .logo-section {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .nav-menu {
+                width: 100%;
+                overflow-x: auto;
+                justify-content: flex-start;
+                padding: 5px 0;
+            }
+
+            .nav-link {
+                white-space: nowrap;
+            }
+
+            .user-controls {
+                width: 100%;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .btn-nav-control,
+            .user-display,
+            .logout-btn {
+                flex: 1;
+                min-width: 150px;
+            }
+
+            .stats-grid,
+            .kategori-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .breadcrumb-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .btn-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .refresh-btn,
+            .btn-primary {
+                width: 100%;
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+
+            .kategori-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn-action {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .dropdown-menu-custom {
+                position: static;
+                box-shadow: none;
+                border-radius: 0;
+                background: #f8f9fa;
+                border: none;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                display: none;
+                padding-left: 30px;
+            }
+
+            .nav-item:hover .dropdown-menu-custom {
+                display: block;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logo-text {
+                font-size: 20px;
+            }
+
+            .logo-img {
+                height: 35px;
+            }
+
+            .stat-card h3 {
+                font-size: 30px;
+            }
+
+            .stat-card {
+                padding: 20px;
+            }
+
+            .kategori-name {
+                font-size: 18px;
+            }
+
+            .kategori-icon {
+                font-size: 50px;
+            }
+
+            .kategori-count {
+                font-size: 28px;
+            }
+
+            .dashboard-content {
+                padding: 15px;
+            }
+
+            .modal-body {
+                padding: 20px;
+            }
+
+            .modal-header,
+            .modal-footer {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="main-nav-bar">
+            <!-- LOGO SECTION -->
+            <a href="/" class="logo-container">
+                <img src="/static/images/logo.png" alt="KOGAT Logo" class="logo-img" 
+                     onerror="this.onerror=null; this.src='https://via.placeholder.com/150x150/2d7a4f/ffffff?text=KOGAT'; this.style.height='45px';">
+                <div class="logo-text">KOGAT MART</div>
+            </a>
+
+            <!-- NAVIGASI MENU -->
+            <nav class="navigation-bar">
+                <ul class="nav-menu">
+                    <!-- Data Master -->
+                    <li class="nav-item">
+                        <a href="javascript:void(0)" class="nav-link">
+                            <i class="fas fa-database"></i>
+                            DATA MASTER
+                            <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <div class="dropdown-menu-custom">
+                            <a href="/tambah_barang" class="dropdown-item-custom">
+                                <i class="fas fa-box"></i>
+                                Data Barang
+                            </a>
+                            <a href="/master/supplier" class="dropdown-item-custom">
+                                <i class="fas fa-truck-loading"></i>
+                                Data Supplier
+                            </a>
+                            <a href="/master/customer" class="dropdown-item-custom">
+                                <i class="fas fa-users"></i>
+                                Data Customer
+                            </a>
+                            <a href="/master/petugas" class="dropdown-item-custom">
+                                <i class="fas fa-user-tie"></i>
+                                Data Petugas
+                            </a>
+                            <a href="/master/vouchers" class="dropdown-item-custom">
+                                <i class="fas fa-ticket-alt"></i>
+                                Data Voucher
+                            </a>
+                            <a href="/master/kategori" class="dropdown-item-custom">
+                                <i class="fas fa-tags"></i>
+                                Kategori Barang
+                            </a>
+                            <a href="/kredit" class="dropdown-item-custom">
+                                <i class="fas fa-credit-card"></i>
+                                Daftar Kredit
+                            </a>
+                            <a href="/barcode-scanner" class="dropdown-item-custom">
+                                <i class="fas fa-barcode"></i>
+                                Barcode Scanner
+                            </a>
+                        </div>
+                    </li>
+                    <!-- Transaksi -->
+                    <li class="nav-item">
+                        <a href="javascript:void(0)" class="nav-link">
+                            <i class="fas fa-exchange-alt"></i>
+                            TRANSAKSI
+                            <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <div class="dropdown-menu-custom">
+                            <a href="/penjualan" class="dropdown-item-custom">
+                                <i class="fas fa-cash-register"></i>
+                                Penjualan
+                            </a>
+                            <a href="/pembelian" class="dropdown-item-custom">
+                                <i class="fas fa-shopping-cart"></i>
+                                Pembelian
+                            </a>
+                        </div>
+                    </li>
+
+                    <!-- Laporan -->
+                    <li class="nav-item">
+                        <a href="javascript:void(0)" class="nav-link">
+                            <i class="fas fa-chart-bar"></i>
+                            LAPORAN
+                            <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <div class="dropdown-menu-custom">
+                            <a href="/laporan/penjualan" class="dropdown-item-custom">
+                                <i class="fas fa-chart-line"></i>
+                                Laporan Penjualan
+                            </a>
+                            <a href="/laporan/pembelian" class="dropdown-item-custom">
+                                <i class="fas fa-chart-area"></i>
+                                Laporan Pembelian
+                            </a>
+                            <a href="/laporan" class="dropdown-item-custom">
+                                <i class="fas fa-balance-scale"></i>
+                                Laporan Laba Rugi
+                            </a>
+                            <a href="/faktur/history" class="dropdown-item-custom">
+                                <i class="fas fa-file-invoice"></i>
+                                Lihat Faktur
+                            </a>
+                            <a href="/cetak-ulang-struk" class="dropdown-item-custom">
+                                <i class="fas fa-print"></i>
+                                Cetak Ulang Struk
+                            </a>
+                        </div>
+                    </li>
+
+                    <!-- Menu Lainnya -->
+                    <li class="nav-item">
+                        <a href="/stok" class="nav-link">
+                            <i class="fas fa-warehouse"></i>
+                            LIHAT STOK
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- USER CONTROLS -->
+            <div class="user-controls">
+                <button class="btn-nav-control" onclick="history.back()">
+                    <i class="fas fa-arrow-left"></i> KEMBALI
+                </button>
+                <button class="btn-nav-control" onclick="history.forward()">
+                    MAJU <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <div class="user-display">
+                    <i class="fas fa-user-circle"></i>
+                    <span>{{ nama_petugas }}</span>
+                </div>
+
+                <a href="{{ url_for('logout') }}" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> LOGOUT
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN DASHBOARD -->
+    <div class="dashboard-content">
+        <div class="breadcrumb-section">
+            <div class="breadcrumb-header">
+                <div>
+                    <h5 class="breadcrumb-title">
+                        <i class="fas fa-tags"></i> MASTER KATEGORI
+                        <small>Kelola Kategori Produk</small>
+                    </h5>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="/">Home</a></li>
+                            <li class="breadcrumb-item"><a href="/master-data">Master Data</a></li>
+                            <li class="breadcrumb-item active">Kategori</li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="btn-actions">
+                    <button class="refresh-btn" onclick="loadKategoris()">
+                        <i class="fas fa-sync-alt"></i> REFRESH DATA
+                    </button>
+                    <button class="btn-primary" data-bs-toggle="modal" data-bs-target="#modalKategori"
+                        onclick="resetForm()">
+                        <i class="fas fa-plus"></i> TAMBAH KATEGORI
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATISTIK KATEGORI -->
+        <div class="stats-grid">
+            <div class="stat-card stat-green-1">
+                <h3 id="totalKategori">0</h3>
+                <p>TOTAL KATEGORI</p>
+            </div>
+            <div class="stat-card stat-green-2">
+                <h3 id="totalProduk">0</h3>
+                <p>TOTAL PRODUK</p>
+            </div>
+            <div class="stat-card stat-green-3">
+                <h3 id="kategoriAktif">0</h3>
+                <p>KATEGORI AKTIF</p>
+            </div>
+            <div class="stat-card stat-green-4">
+                <h3 id="produkTanpaKategori">0</h3>
+                <p>PRODUK TANPA KATEGORI</p>
+            </div>
+        </div>
+
+        <!-- GRID KATEGORI -->
+        <div class="kategori-grid" id="kategoriGrid">
+            <div class="text-center" style="grid-column: 1 / -1; padding: 60px;">
+                <div class="loading-spinner"></div>
+                <span style="margin-left: 15px; font-weight: 700; color: var(--green-main); font-size: 16px;">MEMUAT
+                    DATA KATEGORI...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Form Kategori -->
+    <div class="modal fade" id="modalKategori" tabindex="-1" aria-labelledby="modalKategoriLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">
+                        <i class="fas fa-tag"></i> TAMBAH KATEGORI BARU
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formKategori">
+                        <input type="hidden" id="kategoriId">
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">KODE KATEGORI</label>
+                                <input type="text" class="form-control" id="kodeKategori" placeholder="Auto-generate">
+                                <div class="form-text" style="font-size: 13px;">Kosongkan untuk generate otomatis</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">NAMA KATEGORI *</label>
+                                <input type="text" class="form-control" id="namaKategori" placeholder="ELEKTRONIK"
+                                    required>
+                                <div class="form-text" style="font-size: 13px;">Nama kategori produk</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">ICON (EMOJI)</label>
+                                <input type="text" class="form-control" id="iconKategori" placeholder="" maxlength="2">
+                                <div class="form-text" style="font-size: 13px;">Gunakan emoji untuk icon kategori</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">STATUS</label>
+                                <select class="form-control" id="statusKategori">
+                                    <option value="aktif">AKTIF</option>
+                                    <option value="nonaktif">NON-AKTIF</option>
+                                </select>
+                                <div class="form-text" style="font-size: 13px;">Status aktif/non-aktif kategori</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">DESKRIPSI</label>
+                            <textarea class="form-control" id="deskripsiKategori" rows="3"
+                                placeholder="Deskripsi kategori..."></textarea>
+                            <div class="form-text" style="font-size: 13px;">Deskripsi atau keterangan kategori</div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i> BATAL
+                    </button>
+                    <button type="button" class="btn-primary" onclick="simpanKategori()">
+                        <i class="fas fa-save"></i> SIMPAN KATEGORI
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail Kategori & Produk -->
+    <div class="modal fade" id="modalDetailKategori" tabindex="-1" aria-labelledby="modalDetailKategoriLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header detail">
+                    <h5 class="modal-title" id="detailKategoriTitle"><i class="fas fa-info-circle"></i> DETAIL KATEGORI</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h6 style="color: var(--text-dark); font-weight: 700; margin: 0; font-size: 16px;">
+                            <i class="fas fa-boxes"></i> PRODUK DALAM KATEGORI INI
+                        </h6>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalTambahProduk">
+                            <i class="fas fa-plus"></i> TAMBAH PRODUK
+                        </button>
+                    </div>
+
+                    <div id="produkList" class="produk-list">
+                        <!-- List produk akan diisi oleh JavaScript -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i> TUTUP
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Produk ke Kategori -->
+    <div class="modal fade" id="modalTambahProduk" tabindex="-1" aria-labelledby="modalTambahProdukLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header success">
+                    <h5 class="modal-title">
+                        <i class="fas fa-cart-plus"></i> TAMBAH PRODUK KE KATEGORI
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formTambahProduk">
+                        <input type="hidden" id="kategoriIdTarget">
+
+                        <div class="mb-3">
+                            <label class="form-label">PILIH PRODUK *</label>
+                            <select class="form-select" id="produkSelect" required>
+                                <option value="">-- PILIH PRODUK --</option>
+                            </select>
+                            <div class="form-text" style="font-size: 13px;">Pilih produk yang akan ditambahkan ke kategori</div>
+                        </div>
+
+                        <div style="background: linear-gradient(135deg, #e8f4fd, #d4edf9); padding: 18px; border-radius: 10px; border-left: 4px solid #3498db; margin-top: 20px;">
+                            <div style="font-size: 13px; color: #2c3e50; font-weight: 700; margin-bottom: 5px;">
+                                <i class="fas fa-info-circle"></i> INFORMASI
+                            </div>
+                            <div style="font-size: 12px; color: #5d6d7e; line-height: 1.6;">Hanya produk yang belum memiliki kategori yang ditampilkan di sini. Untuk memindahkan produk dari kategori lain, edit produk tersebut terlebih dahulu.</div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i> BATAL
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="tambahProdukKeKategori()">
+                        <i class="fas fa-check"></i> TAMBAHKAN
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        let kategoris = [];
+        let currentKategoriId = null;
+
+        function resetForm() {
+            document.getElementById('formKategori').reset();
+            document.getElementById('kategoriId').value = '';
+            document.getElementById('modalTitle').innerHTML = '<i class="fas fa-tag"></i> TAMBAH KATEGORI BARU';
+            document.getElementById('kodeKategori').removeAttribute('readonly');
+            document.getElementById('namaKategori').focus();
+        }
+
+        async function loadKategoris() {
+            try {
+                const response = await fetch('/api/kategori');
+                const result = await response.json();
+
+                if (result.error) {
+                    showAlert('error', 'GAGAL MEMUAT DATA: ' + result.message);
+                    return;
+                }
+
+                kategoris = result.kategoris || [];
+                updateStats(result.stats || {
+                    total_kategori: 0,
+                    total_produk: 0,
+                    kategori_aktif: 0,
+                    produk_tanpa_kategori: 0
+                });
+                renderKategoris();
+
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('error', 'TERJADI KESALAHAN SAAT MEMUAT DATA');
+            }
+        }
+
+        function updateStats(stats) {
+            document.getElementById('totalKategori').textContent = stats.total_kategori || 0;
+            document.getElementById('totalProduk').textContent = stats.total_produk || 0;
+            document.getElementById('kategoriAktif').textContent = stats.kategori_aktif || 0;
+            document.getElementById('produkTanpaKategori').textContent = stats.produk_tanpa_kategori || 0;
+        }
+
+        function renderKategoris() {
+            const grid = document.getElementById('kategoriGrid');
+
+            if (!kategoris || kategoris.length === 0) {
+                grid.innerHTML = `
+                <div class="text-center" style="grid-column: 1 / -1; padding: 60px;">
+                    <div style="font-size: 20px; color: #666; font-weight: 700; margin-bottom: 10px;">
+                        <i class="fas fa-inbox" style="font-size: 40px; color: #95a5a6; margin-bottom: 15px;"></i><br>
+                        BELUM ADA DATA KATEGORI
+                    </div>
+                    <div style="font-size: 14px; color: #999;">KLIK TOMBOL "TAMBAH KATEGORI" UNTUK MENAMBAHKAN DATA</div>
+                </div>
+            `;
+                return;
+            }
+
+            grid.innerHTML = kategoris.map(kat => `
+            <div class="kategori-card" onclick="lihatDetailKategori(${kat.id_kategori})">
+                <div class="kategori-icon">${kat.icon_kategori || '🏷️'}</div>
+                <div class="kategori-name">${kat.nama_kategori}</div>
+                <div class="kategori-desc">${kat.deskripsi || 'Tidak ada deskripsi'}</div>
+                <div class="kategori-count">${kat.jumlah_produk || 0}</div>
+                <div class="kategori-actions">
+                    <button class="btn-action btn-view" onclick="event.stopPropagation(); lihatDetailKategori(${kat.id_kategori})" title="Lihat Produk">
+                        <i class="fas fa-eye"></i> LIHAT
+                    </button>
+                    <button class="btn-action btn-edit" onclick="event.stopPropagation(); editKategori(${kat.id_kategori})" title="Edit Data">
+                        <i class="fas fa-edit"></i> EDIT
+                    </button>
+                    <button class="btn-action btn-delete" onclick="event.stopPropagation(); hapusKategori(${kat.id_kategori})" title="Hapus Data">
+                        <i class="fas fa-trash"></i> HAPUS
+                    </button>
+                </div>
+            </div>
+        `).join('');
+        }
+
+        async function lihatDetailKategori(id) {
+            currentKategoriId = id;
+            const kategori = kategoris.find(k => k.id_kategori === id);
+
+            if (!kategori) return;
+
+            // Update modal title
+            document.getElementById('detailKategoriTitle').innerHTML = `<i class="fas fa-info-circle"></i> ${kategori.nama_kategori}`;
+
+            // Load produk dalam kategori
+            await loadProdukKategori(id);
+
+            // Show modal
+            new bootstrap.Modal(document.getElementById('modalDetailKategori')).show();
+        }
+
+        async function loadProdukKategori(idKategori) {
+            try {
+                const response = await fetch(`/api/kategori/${idKategori}/produk`);
+                const result = await response.json();
+
+                const produkList = document.getElementById('produkList');
+
+                if (result.error) {
+                    produkList.innerHTML = '<div class="text-center text-danger" style="padding: 30px; font-size: 14px; font-weight: 700;">GAGAL MEMUAT DATA PRODUK</div>';
+                    return;
+                }
+
+                if (!result.produk || result.produk.length === 0) {
+                    produkList.innerHTML = `
+                    <div class="text-center" style="padding: 40px;">
+                        <div style="color: #95a5a6; font-weight: 700; font-size: 16px; margin-bottom: 10px;">
+                            <i class="fas fa-box-open" style="font-size: 30px; margin-bottom: 10px;"></i><br>
+                            BELUM ADA PRODUK DALAM KATEGORI INI
+                        </div>
+                        <div style="color: #999; font-size: 13px;">Tambahkan produk untuk mengelola stok dan penjualan</div>
+                    </div>
+                `;
+                    return;
+                }
+
+                produkList.innerHTML = result.produk.map(p => `
+                <div class="produk-item">
+                    <div class="produk-info">
+                        <div class="produk-nama">${p.nama_barang}</div>
+                        <div class="produk-detail">
+                            <span><strong>KODE:</strong> ${p.kode_barang}</span>
+                            <span><strong>HARGA:</strong> Rp ${p.harga_jual ? p.harga_jual.toLocaleString('id-ID') : '0'}</span>
+                            <span><strong>STOK:</strong> ${p.stok || 0}</span>
+                            <span><strong>SATUAN:</strong> ${p.satuan || '-'}</span>
+                        </div>
+                    </div>
+                    <button class="btn-action btn-delete" onclick="hapusProdukDariKategori(${p.id_barang}, '${p.nama_barang}')">
+                        <i class="fas fa-trash"></i> HAPUS
+                    </button>
+                </div>
+            `).join('');
+
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('produkList').innerHTML = '<div class="text-center text-danger" style="padding: 30px; font-size: 14px; font-weight: 700;">TERJADI KESALAHAN</div>';
+            }
+        }
+
+        // Load produk tanpa kategori untuk ditambahkan
+        document.getElementById('modalTambahProduk').addEventListener('show.bs.modal', async function () {
+            try {
+                const response = await fetch('/api/produk/tanpa-kategori');
+                const result = await response.json();
+
+                const select = document.getElementById('produkSelect');
+                select.innerHTML = '<option value="">-- PILIH PRODUK --</option>';
+
+                if (!result.error && result.produk && result.produk.length > 0) {
+                    result.produk.forEach(p => {
+                        const option = document.createElement('option');
+                        option.value = p.id_barang;
+                        option.textContent = `${p.kode_barang} - ${p.nama_barang} (Stok: ${p.stok || 0})`;
+                        select.appendChild(option);
+                    });
+                } else {
+                    const option = document.createElement('option');
+                    option.value = '';
+                    option.textContent = 'Tidak ada produk tanpa kategori';
+                    option.disabled = true;
+                    select.appendChild(option);
+                }
+
+                document.getElementById('kategoriIdTarget').value = currentKategoriId;
+
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        });
+
+        async function tambahProdukKeKategori() {
+            const idKategori = document.getElementById('kategoriIdTarget').value;
+            const idBarang = document.getElementById('produkSelect').value;
+
+            if (!idBarang) {
+                showAlert('error', 'PILIH PRODUK TERLEBIH DAHULU!');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/kategori/${idKategori}/tambah-produk`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ id_barang: idBarang })
+                });
+
+                const result = await response.json();
+
+                if (result.error) {
+                    showAlert('error', result.message);
+                    return;
+                }
+
+                showAlert('success', result.message);
+                bootstrap.Modal.getInstance(document.getElementById('modalTambahProduk')).hide();
+
+                // Reload produk list
+                await loadProdukKategori(idKategori);
+                await loadKategoris(); // Reload untuk update jumlah produk
+
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('error', 'TERJADI KESALAHAN');
+            }
+        }
+
+        async function hapusProdukDariKategori(idBarang, namaProduk) {
+            if (!await showConfirmModal(
+                'KONFIRMASI HAPUS',
+                `Apakah Anda yakin ingin menghapus produk dari kategori ini?<br><br>
+            <strong>${namaProduk}</strong><br><br>
+            <span style="color: #e74c3c; font-weight: 700;">
+            <i class="fas fa-exclamation-triangle"></i> PERINGATAN: Produk hanya akan dihapus dari kategori ini, bukan dihapus dari sistem!
+            </span>`
+            )) return;
+
+            try {
+                const response = await fetch(`/api/kategori/hapus-produk/${idBarang}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+
+                if (result.error) {
+                    showAlert('error', result.message);
+                    return;
+                }
+
+                showAlert('success', result.message);
+
+                // Reload produk list
+                await loadProdukKategori(currentKategoriId);
+                await loadKategoris(); // Reload untuk update jumlah produk
+
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('error', 'TERJADI KESALAHAN');
+            }
+        }
+
+        async function editKategori(id) {
+            try {
+                const response = await fetch(`/api/kategori/${id}`);
+                const result = await response.json();
+
+                if (result.error) {
+                    showAlert('error', 'GAGAL MEMUAT DATA: ' + result.message);
+                    return;
+                }
+
+                document.getElementById('kategoriId').value = result.id_kategori;
+                document.getElementById('kodeKategori').value = result.kode_kategori;
+                document.getElementById('namaKategori').value = result.nama_kategori;
+                document.getElementById('iconKategori').value = result.icon_kategori || '';
+                document.getElementById('deskripsiKategori').value = result.deskripsi || '';
+                document.getElementById('statusKategori').value = result.status || 'aktif';
+
+                document.getElementById('kodeKategori').setAttribute('readonly', 'readonly');
+                document.getElementById('modalTitle').innerHTML = '<i class="fas fa-edit"></i> EDIT KATEGORI';
+
+                const modal = new bootstrap.Modal(document.getElementById('modalKategori'));
+                modal.show();
+
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('error', 'TERJADI KESALAHAN SAAT MEMUAT DATA');
+            }
+        }
+
+        async function simpanKategori() {
+            const id = document.getElementById('kategoriId').value;
+            const data = {
+                kode_kategori: document.getElementById('kodeKategori').value.trim(),
+                nama_kategori: document.getElementById('namaKategori').value.trim(),
+                icon_kategori: document.getElementById('iconKategori').value.trim(),
+                deskripsi: document.getElementById('deskripsiKategori').value.trim(),
+                status: document.getElementById('statusKategori').value
+            };
+
+            if (!data.nama_kategori) {
+                showAlert('error', 'NAMA KATEGORI WAJIB DIISI!');
+                return;
+            }
+
+            try {
+                const url = id ? `/api/kategori/${id}` : '/api/kategori';
+                const method = id ? 'PUT' : 'POST';
+
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.error) {
+                    showAlert('error', result.message);
+                    return;
+                }
+
+                showAlert('success', result.message);
+                bootstrap.Modal.getInstance(document.getElementById('modalKategori')).hide();
+                loadKategoris();
+
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('error', 'TERJADI KESALAHAN SAAT MENYIMPAN DATA');
+            }
+        }
+
+        async function hapusKategori(id) {
+            const kategori = kategoris.find(k => k.id_kategori === id);
+            if (!kategori) return;
+
+            if (!await showConfirmModal(
+                'KONFIRMASI HAPUS',
+                `Apakah Anda yakin ingin menghapus kategori:<br><br>
+            <strong>${kategori.nama_kategori}</strong><br>
+            <small>(${kategori.kode_kategori})</small><br><br>
+            <span style="color: #e74c3c; font-weight: 700;">
+            <i class="fas fa-exclamation-triangle"></i> PERINGATAN: Kategori yang memiliki produk tidak bisa dihapus!<br>
+            Pindahkan produk ke kategori lain terlebih dahulu.
+            </span>`
+            )) return;
+
+            try {
+                const response = await fetch(`/api/kategori/${id}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+
+                if (result.error) {
+                    showAlert('error', result.message);
+                    return;
+                }
+
+                showAlert('success', result.message);
+                loadKategoris();
+
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('error', 'TERJADI KESALAHAN SAAT MENGHAPUS DATA');
+            }
+        }
+
+        function showAlert(type, message) {
+            const alertDiv = document.createElement('div');
+            alertDiv.style.cssText = `
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            z-index: 9999;
+            padding: 18px 25px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            animation: slideIn 0.3s ease-out;
+            max-width: 450px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 2px solid rgba(255,255,255,0.2);
+        `;
+
+            if (type === 'success') {
+                alertDiv.style.background = 'linear-gradient(135deg, #2ecc71, #27ae60)';
+                alertDiv.style.color = 'white';
+            } else {
+                alertDiv.style.background = 'linear-gradient(135deg, #e74c3c, #c0392b)';
+                alertDiv.style.color = 'white';
+            }
+
+            alertDiv.innerHTML = `
+            <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+            <div>${message}</div>
+        `;
+
+            document.body.appendChild(alertDiv);
+
+            setTimeout(() => {
+                alertDiv.style.animation = 'slideOut 0.3s ease-in';
+                setTimeout(() => alertDiv.remove(), 300);
+            }, 5000);
+        }
+
+        async function showConfirmModal(title, message) {
+            return new Promise((resolve) => {
+                const modalId = 'confirmModal';
+                let modal = document.getElementById(modalId);
+
+                if (!modal) {
+                    modal = document.createElement('div');
+                    modal.id = modalId;
+                    modal.className = 'modal fade';
+                    modal.innerHTML = `
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header" style="background: linear-gradient(135deg, #e74c3c, #c0392b); color: white;">
+                                <h5 class="modal-title"><i class="fas fa-exclamation-triangle"></i> ${title}</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                ${message}
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" id="confirmCancel">
+                                    <i class="fas fa-times"></i> BATAL
+                                </button>
+                                <button type="button" class="btn btn-danger" id="confirmOk">
+                                    <i class="fas fa-trash"></i> YA, HAPUS
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                    document.body.appendChild(modal);
+                } else {
+                    modal.querySelector('.modal-title').innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${title}`;
+                    modal.querySelector('.modal-body').innerHTML = message;
+                }
+
+                const modalInstance = new bootstrap.Modal(modal);
+
+                modal.querySelector('#confirmOk').onclick = () => {
+                    modalInstance.hide();
+                    resolve(true);
+                };
+
+                modal.querySelector('#confirmCancel').onclick = () => {
+                    modalInstance.hide();
+                    resolve(false);
+                };
+
+                modalInstance.show();
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            loadKategoris();
+
+            // Auto refresh setiap 5 menit
+            setInterval(loadKategoris, 300000);
+        });
+    </script>
+</body>
+
+</html>

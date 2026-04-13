@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOGAT - Master Data</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        :root {
+            --green-main: #2d7a4f;
+            --green-light: #3d9970;
+            --green-dark: #1f5437;
+            --green-bright: #4caf50;
+            --gray-bg: #f5f7f6;
+            --white: #ffffff;
+            --text-dark: #2c3e50;
+            --orange: #f39c12;
+            --red: #e74c3c;
+            --purple: #9b59b6;
+            --blue: #3498db;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            background: var(--gray-bg);
+            font-family: "Poppins", "Segoe UI", sans-serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        .top-header {
+            background: linear-gradient(135deg, var(--green-main) 0%, var(--green-light) 100%);
+            color: white;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 25px rgba(45, 122, 79, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-weight: 900;
+            font-size: 32px;
+            letter-spacing: 1.2px;
+        }
+
+        .logo-img {
+            width: 65px;
+            height: 65px;
+            border-radius: 15px;
+            background: white;
+            padding: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: nowrap;
+        }
+
+        .btn-nav {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            padding: 14px 28px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            backdrop-filter: blur(12px);
+            min-width: 140px;
+            justify-content: center;
+        }
+
+        .btn-nav:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .user-display {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-size: 20px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            min-width: 200px;
+            justify-content: center;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+            min-width: 150px;
+            justify-content: center;
+        }
+
+        .logout-btn:hover {
+            background: linear-gradient(135deg, #c0392b, #a93226);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(231, 76, 60, 0.6);
+        }
+
+        .nav-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            padding: 40px;
+            width: 100%;
+            margin: 0 auto;
+            background: var(--gray-bg);
+        }
+
+        .nav-card {
+            background: linear-gradient(135deg, var(--green-main), var(--green-light));
+            color: white;
+            padding: 50px 30px;
+            border-radius: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 8px 30px rgba(45, 122, 79, 0.4);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            border: 4px solid transparent;
+            height: 100%;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+
+        .nav-card:hover::before {
+            animation: shine 1s;
+        }
+
+        @keyframes shine {
+            0% {
+                top: -50%;
+                right: -50%;
+            }
+
+            100% {
+                top: 150%;
+                right: 150%;
+            }
+        }
+
+        .nav-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 15px 45px rgba(45, 122, 79, 0.6);
+            border-color: rgba(255, 255, 255, 0.4);
+            color: white;
+        }
+
+        .nav-card.active {
+            background: linear-gradient(135deg, var(--green-dark), var(--green-main));
+            border-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 12px 40px rgba(31, 84, 55, 0.6);
+        }
+
+        .nav-card svg {
+            width: 70px;
+            height: 70px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3));
+        }
+
+        .nav-card-title {
+            font-size: 22px;
+            font-weight: 800;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .dashboard-content {
+            padding: 40px;
+            width: 100%;
+            margin: 0;
+        }
+
+        .breadcrumb-section {
+            background: white;
+            padding: 35px 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.12);
+            border-left: 8px solid var(--green-main);
+            width: 100%;
+        }
+
+        .breadcrumb-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .breadcrumb-title {
+            margin: 0;
+            color: var(--green-main);
+            font-weight: 900;
+            font-size: 32px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .breadcrumb-title small {
+            font-size: 22px !important;
+            font-weight: 600 !important;
+            color: #95a5a6 !important;
+        }
+
+        .breadcrumb {
+            margin: 15px 0 0 0;
+            background: none;
+            padding: 0;
+            font-size: 18px;
+        }
+
+        .breadcrumb-item a {
+            color: var(--green-main);
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .breadcrumb-item.active {
+            font-weight: 800;
+            color: var(--text-dark);
+            font-size: 18px;
+        }
+
+        .btn-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .refresh-btn {
+            background: linear-gradient(135deg, var(--green-main), var(--green-light));
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 800;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(45, 122, 79, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 180px;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .refresh-btn:hover {
+            background: linear-gradient(135deg, var(--green-light), var(--green-bright));
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(45, 122, 79, 0.6);
+        }
+
+        /* Master Cards Grid */
+        .master-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+
+        .master-card {
+            background: white;
+            padding: 45px 35px;
+            border-radius: 22px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            overflow: hidden;
+            border-top: 6px solid transparent;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .master-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            transition: all 0.3s ease;
+        }
+
+        /* Warna border per card */
+        .master-card.barang::before {
+            background: linear-gradient(135deg, var(--green-main), var(--green-light));
+        }
+
+        .master-card.supplier::before {
+            background: linear-gradient(135deg, var(--purple), #8e44ad);
+        }
+
+        .master-card.customer::before {
+            background: linear-gradient(135deg, var(--red), #c0392b);
+        }
+
+        .master-card.kategori::before {
+            background: linear-gradient(135deg, var(--orange), #e67e22);
+        }
+
+        .master-card.petugas::before {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+
+        .master-card.voucher::before {
+            background: linear-gradient(135deg, var(--purple), #8e44ad);
+        }
+
+        .master-card.laporan::before {
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+        }
+
+        .master-card.laporan-penjualan::before {
+            background: linear-gradient(135deg, #16a34a, #15803d);
+        }
+
+        .master-card.laporan-pembelian::before {
+            background: linear-gradient(135deg, #ea580c, #c2410c);
+        }
+
+        .master-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 15px 45px rgba(45, 122, 79, 0.25);
+        }
+
+        .master-card-icon {
+            font-size: 80px;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.2));
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .master-card:hover .master-card-icon {
+            transform: scale(1.15) rotateY(360deg);
+        }
+
+        .master-card-title {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .master-card-desc {
+            font-size: 16px;
+            color: #95a5a6;
+            font-weight: 600;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Data Table */
+        .data-table {
+            background: white;
+            padding: 45px;
+            border-radius: 22px;
+            box-shadow: 0 8px 35px rgba(0, 0, 0, 0.12);
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+            border-top: 6px solid var(--green-main);
+            width: 100%;
+        }
+
+        .data-table::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--green-main), var(--orange), var(--red));
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 5px solid var(--green-main);
+        }
+
+        .table-header h5 {
+            margin: 0;
+            color: var(--green-main);
+            font-weight: 900;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--green-main), var(--green-light));
+            border: none;
+            padding: 20px 40px;
+            border-radius: 15px;
+            color: white;
+            font-weight: 800;
+            font-size: 18px;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(45, 122, 79, 0.4);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--green-light), var(--green-bright));
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(45, 122, 79, 0.6);
+            color: white;
+        }
+
+        .table {
+            font-size: 16px;
+            margin-top: 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .table thead {
+            background: linear-gradient(135deg, var(--green-main), var(--green-dark));
+            color: white;
+        }
+
+        .table thead th {
+            font-weight: 800;
+            text-align: center;
+            padding: 25px 20px;
+            font-size: 18px;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            vertical-align: middle;
+            padding: 22px 20px;
+            transition: all 0.3s ease;
+            font-size: 18px;
+            font-weight: 600;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .table tbody tr {
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .table tbody tr:hover {
+            background: linear-gradient(90deg, rgba(45, 122, 79, 0.08), rgba(45, 122, 79, 0.03));
+            transform: scale(1.01);
+            box-shadow: 0 8px 25px rgba(45, 122, 79, 0.15);
+        }
+
+        .table tbody tr.row-dimmed {
+            opacity: 0.25;
+            pointer-events: none;
+        }
+
+        .table tbody tr.row-editing {
+            background: linear-gradient(90deg, rgba(45, 122, 79, 0.15), rgba(45, 122, 79, 0.08));
+            box-shadow: 0 0 0 4px rgba(45, 122, 79, 0.25);
+            opacity: 1 !important;
+            transform: scale(1.02);
+        }
+
+        .form-control {
+            font-size: 18px;
+            font-weight: 700;
+            border: 3px solid #e8e8e8;
+            border-radius: 12px;
+            padding: 15px 20px;
+            pointer-events: none;
+            background: #f8f9fa;
+            transition: all 0.3s;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .form-control.editable {
+            pointer-events: auto;
+            background: white;
+            border-color: var(--green-main);
+            box-shadow: 0 0 0 4px rgba(45, 122, 79, 0.15);
+        }
+
+        .form-control:focus {
+            border-color: var(--green-main);
+            box-shadow: 0 0 0 6px rgba(45, 122, 79, 0.2);
+            outline: none;
+        }
+
+        .badge {
+            padding: 15px 25px;
+            border-radius: 15px;
+            font-weight: 800;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            min-width: 150px;
+            display: inline-block;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .badge.bg-success {
+            background: linear-gradient(135deg, #27ae60, #2ecc71) !important;
+            color: white;
+        }
+
+        .badge.bg-danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+            color: white;
+        }
+
+        /* Action Buttons */
+        .btn-action {
+            padding: 15px 25px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 800;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            margin: 0 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 140px;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, var(--green-main), var(--green-light));
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: linear-gradient(135deg, var(--green-light), var(--green-bright));
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(45, 122, 79, 0.4);
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            display: none;
+        }
+
+        .btn-save:hover {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(46, 204, 113, 0.4);
+        }
+
+        .btn-cancel {
+            background: linear-gradient(135deg, #6c757d, #5a6268);
+            color: white;
+            display: none;
+        }
+
+        .btn-cancel:hover {
+            background: linear-gradient(135deg, #5a6268, #495057);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(108, 117, 125, 0.4);
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            display: none;
+        }
+
+        .btn-delete:hover {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 4px solid rgba(45, 122, 79, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--green-main);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Modal Styles */
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            border-radius: 25px;
+            border: none;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border-radius: 25px 25px 0 0;
+            padding: 30px 40px;
+            border: none;
+        }
+
+        .modal-header .modal-title {
+            font-weight: 900;
+            font-size: 24px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-header .btn-close {
+            filter: brightness(0) invert(1);
+            opacity: 0.8;
+            transition: all 0.3s;
+            font-size: 24px;
+        }
+
+        .modal-header .btn-close:hover {
+            opacity: 1;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 50px;
+        }
+
+        .confirm-icon {
+            font-size: 100px;
+            text-align: center;
+            margin-bottom: 30px;
+            animation: shake 0.5s;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-15px);
+            }
+
+            75% {
+                transform: translateX(15px);
+            }
+        }
+
+        .confirm-text {
+            text-align: center;
+            font-size: 22px;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .confirm-detail {
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 8px solid #ef4444;
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.15);
+        }
+
+        .confirm-detail p {
+            margin: 12px 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .confirm-detail strong {
+            color: #ef4444;
+            font-weight: 800;
+        }
+
+        .modal-footer {
+            padding: 30px 50px;
+            background: #f8f9fa;
+            border: none;
+        }
+
+        .btn-confirm-delete {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 15px;
+            font-weight: 900;
+            font-size: 18px;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-width: 200px;
+        }
+
+        .btn-confirm-delete:hover {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(239, 68, 68, 0.6);
+        }
+
+        .btn-cancel-delete {
+            background: linear-gradient(135deg, #6c757d, #5a6268);
+            color: white;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 15px;
+            font-weight: 900;
+            font-size: 18px;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-width: 200px;
+        }
+
+        .btn-cancel-delete:hover {
+            background: linear-gradient(135deg, #5a6268, #495057);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(108, 117, 125, 0.6);
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(12px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loading-content {
+            background: white;
+            padding: 60px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6);
+            animation: fadeInScale 0.3s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .loading-content .loading-spinner {
+            border: 8px solid #f3f3f3;
+            border-top: 8px solid var(--green-main);
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+        }
+
+        .loading-content h4 {
+            color: var(--green-main);
+            margin: 0;
+            font-weight: 900;
+            font-size: 28px;
+        }
+
+        .loading-content p {
+            color: #666;
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Animasi masuk untuk cards */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .master-card {
+            animation: slideInUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .master-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .master-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .master-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .master-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .master-card:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .master-card:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+
+        .master-card:nth-child(7) {
+            animation-delay: 0.7s;
+        }
+
+        .master-card:nth-child(8) {
+            animation-delay: 0.8s;
+        }
+
+        .master-card:nth-child(9) {
+            animation-delay: 0.9s;
+        }
+
+        .master-card:nth-child(10) {
+            animation-delay: 1s;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1400px) {
+            .master-cards {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .nav-cards {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .top-header {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .user-info {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .btn-action {
+                padding: 12px 20px;
+                font-size: 14px;
+                min-width: 120px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .master-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .btn-action {
+                margin: 5px;
+                display: block;
+                width: calc(100% - 10px);
+            }
+
+            .table-header {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-cards {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .logo-section {
+                font-size: 24px;
+            }
+
+            .breadcrumb-title {
+                font-size: 24px;
+            }
+
+            .data-table {
+                padding: 25px;
+            }
+
+            .btn-nav,
+            .user-display,
+            .logout-btn,
+            .refresh-btn,
+            .btn-primary,
+            .btn-action {
+                padding: 12px 20px;
+                font-size: 16px;
+                min-width: auto;
+            }
+
+            .table thead th {
+                font-size: 14px;
+                padding: 15px 10px;
+            }
+
+            .table tbody td {
+                padding: 15px 10px;
+                font-size: 14px;
+            }
+
+            .badge {
+                padding: 10px 15px;
+                font-size: 12px;
+                min-width: 120px;
+            }
+
+            .master-card {
+                padding: 30px 25px;
+            }
+
+            .master-card-icon {
+                font-size: 60px;
+            }
+
+            .master-card-title {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nav-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .logo-section {
+                font-size: 20px;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .user-info {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-nav,
+            .user-display,
+            .logout-btn {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .breadcrumb-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .btn-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .master-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-action {
+                padding: 10px 15px;
+                font-size: 12px;
+                min-width: auto;
+                margin: 3px;
+            }
+
+            .table thead th {
+                font-size: 12px;
+                padding: 10px 5px;
+            }
+
+            .table tbody td {
+                padding: 10px 5px;
+                font-size: 12px;
+            }
+
+            .badge {
+                padding: 8px 12px;
+                font-size: 10px;
+                min-width: 100px;
+            }
+
+            .modal-body {
+                padding: 30px;
+            }
+
+            .btn-confirm-delete,
+            .btn-cancel-delete {
+                padding: 15px 30px;
+                font-size: 16px;
+                min-width: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Mengikuti Dashboard -->
+    <header class="top-header">
+        <div class="logo-section">
+            <img src="/static/images/logo.png" alt="KOGAT Logo" class="logo-img" onerror="this.style.display='none'">
+            <strong>KOGAT MART</strong>
+        </div>
+
+        <div class="user-info">
+            <button class="btn-nav" onclick="history.back()">
+                <span>◀</span> KEMBALI
+            </button>
+            <button class="btn-nav" onclick="history.forward()">
+                MAJU <span>▶</span>
+            </button>
+
+            <div class="user-display">
+                <span>{{ nama_petugas }}</span>
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="logout-btn">
+                LOGOUT
+            </a>
+        </div>
+    </header>
+
+    <!-- Navigation Cards Mengikuti Dashboard -->
+    <div class="nav-cards">
+        <a href="/" class="nav-card">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+            <div class="nav-card-title">DASHBOARD</div>
+        </a>
+        <a href="/penjualan" class="nav-card">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <line x1="12" y1="1" x2="12" y2="23" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+            <div class="nav-card-title">PENJUALAN</div>
+        </a>
+        <a href="/pembelian" class="nav-card">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path
+                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                <line x1="12" y1="22.08" x2="12" y2="12" />
+            </svg>
+            <div class="nav-card-title">PEMBELIAN</div>
+        </a>
+        <a href="/stok" class="nav-card">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <line x1="8" y1="6" x2="21" y2="6" />
+                <line x1="8" y1="12" x2="21" y2="12" />
+                <line x1="8" y1="18" x2="21" y2="18" />
+                <line x1="3" y1="6" x2="3.01" y2="6" />
+                <line x1="3" y1="12" x2="3.01" y2="12" />
+                <line x1="3" y1="18" x2="3.01" y2="18" />
+            </svg>
+            <div class="nav-card-title">LIHAT STOK</div>
+        </a>
+        <a href="/faktur/history" class="nav-card">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            <div class="nav-card-title">LIHAT FAKTUR</div>
+        </a>
+        <a href="/barcode-scanner" class="nav-card">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <line x1="9" y1="3" x2="9" y2="21" />
+                <line x1="15" y1="3" x2="15" y2="21" />
+                <line x1="6" y1="3" x2="6" y2="21" />
+                <line x1="12" y1="3" x2="12" y2="21" />
+                <line x1="18" y1="3" x2="18" y2="21" />
+            </svg>
+            <div class="nav-card-title">BARCODE SCANNER</div>
+        </a>
+        <a href="/master-data" class="nav-card active">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+            </svg>
+            <div class="nav-card-title">MASTER DATA</div>
+        </a>
+    </div>
+
+    <!-- Content Area -->
+    <div class="dashboard-content">
+        <!-- Breadcrumb Section Mengikuti Dashboard -->
+        <div class="breadcrumb-section">
+            <div class="breadcrumb-header">
+                <div>
+                    <h5 class="breadcrumb-title">
+                        MASTER DATA
+                        <small>KELOLA DATA MASTER SISTEM</small>
+                    </h5>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb" style="margin-top: 15px;">
+                            <li class="breadcrumb-item"><a href="/">HOME</a></li>
+                            <li class="breadcrumb-item active">MASTER DATA</li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="btn-actions">
+                    <button class="refresh-btn" onclick="loadBarang()">
+                        REFRESH DATA
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Master Cards Grid -->
+        <div class="master-cards">
+            <a href="/tambah_barang" class="master-card barang">
+                <div class="master-card-icon"></div>
+                <div class="master-card-title">DATA BARANG</div>
+                <div class="master-card-desc">Kelola data barang dan produk</div>
+            </a>
+
+            <a href="/master/supplier" class="master-card supplier">
+                <div class="master-card-icon"></div>
+                <div class="master-card-title">DATA SUPPLIER</div>
+                <div class="master-card-desc">Kelola data pemasok barang</div>
+            </a>
+
+            <a href="/master/customer" class="master-card customer">
+                <div class="master-card-icon"></div>
+                <div class="master-card-title">DATA CUSTOMER</div>
+                <div class="master-card-desc">Kelola data pelanggan</div>
+            </a>
+
+            <a href="/master/kategori" class="master-card kategori">
+                <div class="master-card-icon"></div>
+                <div class="master-card-title">KATEGORI BARANG</div>
+                <div class="master-card-desc">Kelola kategori produk</div>
+            </a>
+
+            <a href="/master/petugas" class="master-card petugas">
+                <div class="master-card-icon"></div>
+                <div class="master-card-title">DATA PETUGAS</div>
+                <div class="master-card-desc">Kelola data petugas kasir</div>
+            </a>
+
+            <a href="/master/vouchers" class="master-card voucher">
+                <div class="master-card-icon"></div>
+                <div class="master-card-title">MASTER VOUCHER</div>
+                <div class="master-card-desc">Kelola voucher & promo customer</div>
+            </a>
+
+            <a href="/laporan/penjualan" class="master-card laporan-penjualan">
+                <div class="master-card-icon"></div>
+                <div class="master-card-title">LAPORAN PENJUALAN</div>
+                <div class="master-card-desc">Lihat laporan penjualan per customer</div>
+            </a>
+
+            <a href="/laporan/pembelian" class="master-card laporan-pembelian">
+                <div class="master-card-icon"></div>
+                <div class="master-card-title">LAPORAN PEMBELIAN</div>
+                <div class="master-card-desc">Lihat laporan pembelian per supplier</div>
+            </a>
+
+            <a href="/laporan" class="master-card laporan">
+                <div class="master-card-icon"></div>
+                <div class="master-card-title">LAPORAN LABA RUGI</div>
+                <div class="master-card-desc">Lihat laporan keuangan</div>
+            </a>
+
+            <a href="/cetak-ulang-struk" class="master-card barang">
+                <div class="master-card-icon"></div>
+                <div class="master-card-title">CETAK ULANG STRUK</div>
+                <div class="master-card-desc">Cetak ulang struk transaksi</div>
+            </a>
+        </div>
+
+        <!-- Data Table -->
+        <div class="data-table">
+            <div class="table-header">
+                <h5>
+                    <span>DAFTAR BARANG</span>
+                </h5>
+                <a href="/tambah_barang" class="btn-primary">
+                    TAMBAH BARANG BARU
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th style="width: 80px;">NO</th>
+                            <th>KODE BARANG</th>
+                            <th>NAMA BARANG</th>
+                            <th>BARCODE</th>
+                            <th>HARGA JUAL TERTINGGI</th>
+                            <th>TOTAL STOK</th>
+                            <th>STATUS</th>
+                            <th style="width: 450px;">AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody id="barangTableBody">
+                        <tr>
+                            <td colspan="8" class="text-center" style="padding: 60px;">
+                                <div class="loading-spinner" style="margin: 0 auto 20px;"></div>
+                                <span
+                                    style="margin-left: 15px; font-weight: 800; color: var(--green-main); font-size: 20px;">MEMUAT
+                                    DATA...</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteModalLabel">
+                        KONFIRMASI HAPUS BARANG
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="confirm-icon"></div>
+                    <p class="confirm-text">APAKAH ANDA YAKIN INGIN MENGHAPUS BARANG INI?</p>
+                    <div class="confirm-detail">
+                        <p><strong>KODE:</strong> <span id="deleteKode"></span></p>
+                        <p><strong>NAMA BARANG:</strong> <span id="deleteNama"></span></p>
+                        <p style="margin: 20px 0 0 0; color: #dc2626; font-weight: 900; font-size: 16px;">
+                            SEMUA DETAIL BARANG (STOK, HARGA) AKAN IKUT TERHAPUS DAN TIDAK DAPAT DIKEMBALIKAN!
+                        </p>
+                    </div>
+                </div>
+                <div class="modal-footer" style="justify-content: center; gap: 20px;">
+                    <button type="button" class="btn-cancel-delete" data-bs-dismiss="modal">
+                        BATAL
+                    </button>
+                    <button type="button" class="btn-confirm-delete" id="confirmDeleteBtn">
+                        YA, HAPUS BARANG
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h4>MEMPROSES...</h4>
+            <p>Mohon tunggu sebentar</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            let originalData = {};
+            let deleteKode = null;
+            let deleteRow = null;
+            const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+
+            function formatRupiah(angka) {
+                return new Intl.NumberFormat('id-ID').format(angka || 0);
+            }
+
+            async function loadBarang() {
+                try {
+                    const response = await fetch('/api/list_barang');
+                    const data = await response.json();
+
+                    const tbody = $('#barangTableBody');
+                    if (data.error || !data.barang || data.barang.length === 0) {
+                        tbody.html(`
+                        <tr>
+                            <td colspan="8" class="text-center" style="padding: 80px;">
+                                <div style="font-size: 100px; margin-bottom: 25px; color: #95a5a6;"></div>
+                                <div style="font-size: 24px; color: #95a5a6; font-weight: 900;">BELUM ADA DATA BARANG</div>
+                                <div style="font-size: 18px; color: #95a5a6; margin-top: 15px; font-weight: 600;">Klik tombol "TAMBAH BARANG BARU" untuk menambahkan data</div>
+                            </td>
+                        </tr>
+                    `);
+                        return;
+                    }
+
+                    let html = '';
+                    data.barang.forEach((item, index) => {
+                        const barcodeValue = item.barcode ? String(item.barcode) : '';
+                        const barcodePlaceholder = barcodeValue ? barcodeValue : 'BELUM ADA BARCODE';
+
+                        html += `
+                        <tr data-kode="${item.kode_barang}" data-nama="${item.nama_barang}">
+                            <td class="text-center" style="font-weight: 900; color: var(--green-main); font-size: 20px;">${index + 1}</td>
+                            <td>
+                                <input type="text" class="form-control kode-barang" value="${item.kode_barang}" readonly style="font-weight: 800; color: var(--green-main);">
+                            </td>
+                            <td>
+                                <input type="text" class="form-control nama-barang" value="${item.nama_barang}" readonly style="font-weight: 700;">
+                            </td>
+                            <td>
+                                <input type="text" class="form-control barcode" value="${barcodeValue}" placeholder="${barcodePlaceholder}" readonly style="font-family: 'Courier New', monospace;">
+                            </td>
+                            <td class="text-end" style="font-weight: 900; color: var(--text-dark); font-size: 20px;">Rp ${formatRupiah(item.harga_jual_tertinggi)}</td>
+                            <td class="text-center" style="font-weight: 900; color: var(--green-main); font-size: 22px;">${item.total_stok}</td>
+                            <td class="text-center">
+                                <span class="badge ${item.total_stok > 0 ? 'bg-success' : 'bg-danger'}">
+                                    ${item.total_stok > 0 ? 'TERSEDIA' : 'HABIS'}
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <div class="d-flex flex-wrap justify-content-center gap-2">
+                                    <button class="btn-action btn-edit">
+                                        EDIT
+                                    </button>
+                                    <button class="btn-action btn-save">
+                                        SIMPAN
+                                    </button>
+                                    <button class="btn-action btn-cancel">
+                                        BATAL
+                                    </button>
+                                    <button class="btn-action btn-delete">
+                                        HAPUS
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                    });
+
+                    tbody.html(html);
+                } catch (error) {
+                    console.error('Error:', error);
+                    $('#barangTableBody').html(`
+                    <tr>
+                        <td colspan="8" class="text-center text-danger" style="padding: 80px;">
+                            <div style="font-size: 100px; margin-bottom: 25px;"></div>
+                            <div style="font-size: 24px; font-weight: 900;">GAGAL MEMUAT DATA</div>
+                            <div style="font-size: 18px; margin-top: 15px; font-weight: 600;">Silakan refresh halaman atau hubungi administrator</div>
+                        </td>
+                    </tr>
+                `);
+                }
+            }
+
+            $(document).on('click', '.btn-edit', function () {
+                const btn = $(this);
+                const tr = btn.closest('tr');
+                const kode = tr.data('kode');
+
+                originalData[kode] = {
+                    kode_barang: tr.find('.kode-barang').val(),
+                    nama_barang: tr.find('.nama-barang').val(),
+                    barcode: tr.find('.barcode').val()
+                };
+
+                btn.hide();
+                tr.find('.btn-save').show();
+                tr.find('.btn-cancel').show();
+                tr.find('.btn-delete').show();
+
+                tr.find('.form-control').removeClass('readonly').addClass('editable').prop('readonly', false);
+                tr.addClass('row-editing');
+                $('#barangTableBody tr').not(tr).addClass('row-dimmed');
+            });
+
+            $(document).on('click', '.btn-cancel', function () {
+                const btn = $(this);
+                const tr = btn.closest('tr');
+                const kode = tr.data('kode');
+
+                if (originalData[kode]) {
+                    tr.find('.kode-barang').val(originalData[kode].kode_barang);
+                    tr.find('.nama-barang').val(originalData[kode].nama_barang);
+                    tr.find('.barcode').val(originalData[kode].barcode);
+                    delete originalData[kode];
+                }
+
+                resetEditMode(tr);
+            });
+
+            function resetEditMode(tr) {
+                tr.find('.btn-edit').show();
+                tr.find('.btn-save').hide();
+                tr.find('.btn-cancel').hide();
+                tr.find('.btn-delete').hide();
+
+                tr.find('.form-control').removeClass('editable').prop('readonly', true);
+                tr.removeClass('row-editing');
+                $('#barangTableBody tr').removeClass('row-dimmed');
+            }
+
+            $(document).on('click', '.btn-save', function () {
+                const btn = $(this);
+                const tr = btn.closest('tr');
+                const kodeBarangLama = tr.data('kode');
+
+                const kodeBarangBaru = tr.find('.kode-barang').val().trim();
+                const namaBarang = tr.find('.nama-barang').val().trim();
+                const barcode = tr.find('.barcode').val().trim();
+
+                if (!kodeBarangBaru || !namaBarang) {
+                    alert('KODE BARANG DAN NAMA BARANG WAJIB DIISI!');
+                    return;
+                }
+
+                if (barcode && !/^\d{13}$/.test(barcode)) {
+                    alert('BARCODE HARUS 13 DIGIT ANGKA!');
+                    return;
+                }
+
+                btn.prop('disabled', true).html('MENYIMPAN...');
+
+                $.ajax({
+                    url: '/api/update_barang',
+                    method: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        kode_barang_lama: kodeBarangLama,
+                        kode_barang_baru: kodeBarangBaru,
+                        nama_barang: namaBarang,
+                        barcode: barcode || null
+                    }),
+                    success: function (res) {
+                        if (res.error) {
+                            alert(res.message);
+                        } else {
+                            alert(res.message);
+                            tr.attr('data-kode', kodeBarangBaru);
+                            tr.attr('data-nama', namaBarang);
+                            delete originalData[kodeBarangLama];
+                            resetEditMode(tr);
+                        }
+                        btn.prop('disabled', false).html('SIMPAN');
+                    },
+                    error: function (xhr) {
+                        const errorMsg = xhr.responseJSON ? xhr.responseJSON.message : 'TERJADI KESALAHAN SERVER!';
+                        alert(errorMsg);
+                        btn.prop('disabled', false).html('SIMPAN');
+                    }
+                });
+            });
+
+            $(document).on('click', '.btn-delete', function (e) {
+                e.stopPropagation();
+
+                const tr = $(this).closest('tr');
+                deleteKode = tr.data('kode');
+                deleteRow = tr;
+
+                const nama = tr.find('.nama-barang').val();
+                const kode = tr.find('.kode-barang').val();
+
+                $('#deleteKode').text(kode);
+                $('#deleteNama').text(nama);
+
+                deleteModal.show();
+            });
+
+            $('#confirmDeleteBtn').on('click', function () {
+                if (!deleteKode || !deleteRow) return;
+
+                const btn = $(this);
+                btn.prop('disabled', true).html('MENGHAPUS...');
+
+                deleteModal.hide();
+                $('#loadingOverlay').css('display', 'flex');
+
+                $.ajax({
+                    url: '/api/hapus_barang/' + deleteKode,
+                    method: 'DELETE',
+                    success: function (res) {
+                        $('#loadingOverlay').hide();
+
+                        if (res.error) {
+                            alert('GAGAL HAPUS: ' + res.message);
+                        } else {
+                            deleteRow.fadeOut(400, function () {
+                                $(this).remove();
+
+                                $('#barangTableBody tr').each(function (index) {
+                                    $(this).find('td:first').text(index + 1);
+                                });
+
+                                if ($('#barangTableBody tr:visible').length === 0) {
+                                    $('#barangTableBody').html(`
+                                    <tr>
+                                        <td colspan="8" class="text-center" style="padding: 80px;">
+                                            <div style="font-size: 100px; margin-bottom: 25px; color: #95a5a6;"></div>
+                                            <div style="font-size: 24px; color: #95a5a6; font-weight: 900;">BELUM ADA DATA BARANG</div>
+                                            <div style="font-size: 18px; color: #95a5a6; margin-top: 15px; font-weight: 600;">Klik tombol "TAMBAH BARANG BARU" untuk menambahkan data</div>
+                                        </td>
+                                    </tr>
+                                `);
+                                }
+                            });
+                            alert(res.message);
+                        }
+
+                        deleteKode = null;
+                        deleteRow = null;
+                        btn.prop('disabled', false).html('YA, HAPUS BARANG');
+                    },
+                    error: function (xhr) {
+                        $('#loadingOverlay').hide();
+                        const errorMsg = xhr.responseJSON ? xhr.responseJSON.message : 'GAGAL MENGHAPUS DATA!';
+                        alert(errorMsg);
+
+                        deleteKode = null;
+                        deleteRow = null;
+                        btn.prop('disabled', false).html('YA, HAPUS BARANG');
+                    }
+                });
+            });
+
+            $('#deleteModal').on('hidden.bs.modal', function () {
+                deleteKode = null;
+                deleteRow = null;
+            });
+
+            loadBarang();
+        });
+    </script>
+</body>
+
+</html>

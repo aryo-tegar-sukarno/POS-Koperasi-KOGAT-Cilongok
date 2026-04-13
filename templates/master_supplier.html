@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOGAT - Master Supplier</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        :root {
+            --green-main: #2d7a4f;
+            --green-light: #3d9970;
+            --green-dark: #1f5437;
+            --green-bright: #4caf50;
+            --green-gradient: linear-gradient(135deg, var(--green-main), var(--green-light));
+            --gray-bg: #f8faf9;
+            --white: #ffffff;
+            --text-dark: #1a2c3d;
+            --text-light: #6c757d;
+            --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 15px 40px rgba(45, 122, 79, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e8f0ed, #f0f5f3);
+            font-family: "Poppins", "Segoe UI", sans-serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* HEADER UTAMA - SAMA DENGAN DASHBOARD */
+        .main-header {
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            backdrop-filter: blur(10px);
+        }
+
+        .main-nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            height: 80px;
+            width: 100%;
+            margin: 0;
+        }
+
+        /* LOGO SECTION */
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 45px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(45, 122, 79, 0.2));
+            transition: var(--transition);
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-weight: 900;
+            font-size: 26px;
+            letter-spacing: 0.5px;
+            color: var(--green-main);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .logo-text::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: var(--green-gradient);
+            border-radius: 2px;
+        }
+
+        /* NAVIGATION MENU */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 2px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 20px 22px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            background: rgba(45, 122, 79, 0.05);
+            color: var(--green-main);
+            border-bottom-color: var(--green-main);
+        }
+
+        .nav-link.active {
+            background: rgba(45, 122, 79, 0.08);
+            color: var(--green-main);
+            border-bottom-color: var(--green-main);
+            font-weight: 700;
+        }
+
+        .nav-link i {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+            color: var(--green-main);
+        }
+
+        /* USER CONTROLS */
+        .user-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-nav-control {
+            background: var(--white);
+            color: var(--green-main);
+            border: 2px solid rgba(45, 122, 79, 0.2);
+            padding: 9px 18px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            text-decoration: none;
+            min-width: 100px;
+            justify-content: center;
+        }
+
+        .btn-nav-control:hover {
+            background: var(--green-main);
+            color: white;
+            border-color: var(--green-main);
+            box-shadow: 0 4px 12px rgba(45, 122, 79, 0.25);
+        }
+
+        .user-display {
+            background: var(--white);
+            color: var(--text-dark);
+            padding: 9px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid rgba(45, 122, 79, 0.1);
+            min-width: 160px;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .user-display:hover {
+            border-color: var(--green-main);
+            box-shadow: 0 4px 12px rgba(45, 122, 79, 0.15);
+        }
+
+        .user-display i {
+            color: var(--green-main);
+            font-size: 16px;
+        }
+
+        .logout-btn {
+            background: var(--white);
+            color: #e74c3c;
+            border: 2px solid rgba(231, 76, 60, 0.2);
+            padding: 9px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 120px;
+            justify-content: center;
+        }
+
+        .logout-btn:hover {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.25);
+        }
+
+        /* DROPDOWN MENU */
+        .dropdown-arrow {
+            margin-left: 3px;
+            transition: transform 0.3s;
+            color: var(--green-main);
+            font-size: 12px;
+        }
+
+        .nav-item:hover .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu-custom {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--white);
+            min-width: 260px;
+            box-shadow: var(--card-shadow);
+            border-radius: 12px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: var(--transition);
+            z-index: 1000;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 8px 0;
+        }
+
+        .nav-item:hover .dropdown-menu-custom {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item-custom {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-item-custom:hover {
+            background: rgba(45, 122, 79, 0.05);
+            border-left-color: var(--green-main);
+            padding-left: 24px;
+        }
+
+        .dropdown-item-custom i {
+            font-size: 15px;
+            width: 20px;
+            text-align: center;
+            color: var(--green-main);
+        }
+
+        /* KONTEN DASHBOARD */
+        .dashboard-content {
+            padding: 30px;
+            width: 100%;
+            margin: 0;
+        }
+
+        .breadcrumb-section {
+            background: linear-gradient(135deg, #ffffff, #f8fafa);
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            border-left: 6px solid var(--green-main);
+            border: 2px solid rgba(45, 122, 79, 0.1);
+            border-left: 6px solid var(--green-main);
+        }
+
+        .breadcrumb-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .breadcrumb-title {
+            margin: 0;
+            color: var(--text-dark);
+            font-weight: 800;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .breadcrumb-title small {
+            font-size: 18px !important;
+            font-weight: 500 !important;
+            color: var(--text-light);
+        }
+
+        .breadcrumb {
+            margin: 10px 0 0 0;
+            background: none;
+            padding: 0;
+            font-size: 15px;
+        }
+
+        .breadcrumb-item a {
+            color: var(--green-main);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .breadcrumb-item.active {
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 15px;
+        }
+
+        .btn-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .refresh-btn {
+            background: var(--green-gradient);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(45, 122, 79, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 160px;
+            justify-content: center;
+        }
+
+        .refresh-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(45, 122, 79, 0.35);
+        }
+
+        /* STATS GRID */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .stat-card {
+            padding: 30px;
+            border-radius: 16px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            right: -40px;
+            top: -40px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            right: 20px;
+            bottom: -30px;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .stat-card h3 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: -0.5px;
+        }
+
+        .stat-card p {
+            font-size: 16px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .stat-green-1 {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+
+        .stat-green-2 {
+            background: linear-gradient(135deg, #16a085, #1abc9c);
+        }
+
+        .stat-green-3 {
+            background: var(--green-gradient);
+        }
+
+        .stat-green-4 {
+            background: linear-gradient(135deg, var(--green-dark), var(--green-main));
+        }
+
+        /* DATA TABLE */
+        .data-table {
+            background: linear-gradient(135deg, #ffffff, #f8fafa);
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            margin-bottom: 30px;
+            border: 2px solid rgba(45, 122, 79, 0.1);
+            border-top: 4px solid var(--green-main);
+            width: 100%;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .table-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .table-title i {
+            color: var(--green-main);
+            font-size: 22px;
+        }
+
+        .btn-primary {
+            background: var(--green-gradient);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(45, 122, 79, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 180px;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(45, 122, 79, 0.35);
+            color: white;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 2px solid rgba(45, 122, 79, 0.15);
+            border-radius: 10px;
+            font-size: 15px;
+            transition: var(--transition);
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            background: var(--white);
+        }
+
+        .search-box input:focus {
+            border-color: var(--green-main);
+            box-shadow: 0 0 0 4px rgba(45, 122, 79, 0.1);
+            outline: none;
+        }
+
+        .search-box .btn-search {
+            background: var(--green-gradient);
+            color: white;
+            border: none;
+            padding: 0 28px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(45, 122, 79, 0.25);
+            min-width: 120px;
+        }
+
+        .search-box .btn-search:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(45, 122, 79, 0.35);
+        }
+
+        .table {
+            font-size: 15px;
+            margin-top: 20px;
+        }
+
+        .table thead {
+            background: var(--green-gradient);
+            color: white;
+        }
+
+        .table thead th {
+            font-weight: 700;
+            text-align: center;
+            padding: 18px 15px;
+            font-size: 14px;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            vertical-align: middle;
+            padding: 18px 15px;
+            font-weight: 500;
+            font-size: 14px;
+            border-bottom: 1px solid rgba(45, 122, 79, 0.1);
+        }
+
+        .table tbody tr {
+            transition: var(--transition);
+            background: var(--white);
+        }
+
+        .table tbody tr:hover {
+            background: rgba(45, 122, 79, 0.03);
+            transform: scale(1.01);
+            box-shadow: 0 4px 15px rgba(45, 122, 79, 0.1);
+        }
+
+        .badge {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge.bg-success {
+            background: linear-gradient(135deg, #2ecc71, #27ae60) !important;
+        }
+
+        .badge.bg-danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+        }
+
+        /* ACTION BUTTONS */
+        .btn-action {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 700;
+            font-size: 12px;
+            transition: var(--transition);
+            margin: 0 3px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: linear-gradient(135deg, #2980b9, #1c6ea4);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: linear-gradient(135deg, #c0392b, #a93226);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-view {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: linear-gradient(135deg, #8e44ad, #7d3c98);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(155, 89, 182, 0.3);
+        }
+
+        /* MODAL STYLES */
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            border-radius: 16px;
+            border: none;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            background: var(--green-gradient);
+            color: white;
+            border-radius: 16px 16px 0 0;
+            padding: 25px 30px;
+            border: none;
+        }
+
+        .modal-header .modal-title {
+            font-weight: 800;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-header .btn-close {
+            filter: brightness(0) invert(1);
+            opacity: 0.9;
+            transition: all 0.3s;
+        }
+
+        .modal-header .btn-close:hover {
+            opacity: 1;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .form-label {
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-control,
+        .form-select {
+            font-size: 14px;
+            border: 2px solid rgba(45, 122, 79, 0.15);
+            border-radius: 10px;
+            padding: 12px 16px;
+            transition: var(--transition);
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            background: var(--white);
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--green-main);
+            box-shadow: 0 0 0 4px rgba(45, 122, 79, 0.1);
+            outline: none;
+            background: var(--white);
+        }
+
+        .form-text {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+
+        .modal-footer {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border: none;
+            border-top: 2px solid rgba(45, 122, 79, 0.1);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--text-dark);
+            border: 2px solid rgba(45, 122, 79, 0.2);
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: var(--transition);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-bg);
+            border-color: var(--green-main);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* LOADING SPINNER */
+        .loading-spinner {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 4px solid rgba(45, 122, 79, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--green-main);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1200px) {
+            .main-nav-bar {
+                padding: 0 20px;
+            }
+
+            .nav-link {
+                padding: 18px 16px;
+                font-size: 14px;
+            }
+
+            .user-controls {
+                gap: 10px;
+            }
+
+            .btn-nav-control,
+            .user-display,
+            .logout-btn {
+                min-width: auto;
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .logo-text {
+                font-size: 22px;
+            }
+
+            .logo-img {
+                height: 40px;
+            }
+
+            .nav-menu {
+                gap: 0;
+            }
+
+            .nav-link {
+                padding: 15px 12px;
+                font-size: 13px;
+            }
+
+            .dashboard-content {
+                padding: 20px;
+            }
+
+            .table-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .btn-primary {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-nav-bar {
+                flex-direction: column;
+                height: auto;
+                padding: 15px;
+                gap: 15px;
+            }
+
+            .logo-section {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .nav-menu {
+                width: 100%;
+                overflow-x: auto;
+                justify-content: flex-start;
+                padding: 5px 0;
+            }
+
+            .nav-link {
+                white-space: nowrap;
+            }
+
+            .user-controls {
+                width: 100%;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .btn-nav-control,
+            .user-display,
+            .logout-btn {
+                flex: 1;
+                min-width: 150px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .breadcrumb-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .btn-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .data-table {
+                padding: 25px;
+            }
+
+            .dropdown-menu-custom {
+                position: static;
+                box-shadow: none;
+                border-radius: 0;
+                background: #f8f9fa;
+                border: none;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                display: none;
+                padding-left: 30px;
+            }
+
+            .nav-item:hover .dropdown-menu-custom {
+                display: block;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box .btn-search {
+                width: 100%;
+            }
+
+            .btn-action {
+                margin: 3px;
+                padding: 6px 12px;
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logo-text {
+                font-size: 20px;
+            }
+
+            .logo-img {
+                height: 35px;
+            }
+
+            .breadcrumb-title {
+                font-size: 22px;
+            }
+
+            .stat-card h3 {
+                font-size: 30px;
+            }
+
+            .refresh-btn,
+            .btn-primary {
+                width: 100%;
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+
+            .dashboard-content {
+                padding: 15px;
+            }
+
+            .table thead th,
+            .table tbody td {
+                padding: 12px 8px;
+                font-size: 12px;
+            }
+
+            .btn-action {
+                width: calc(33.33% - 6px);
+                justify-content: center;
+                padding: 6px 8px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER - SAMA DENGAN DASHBOARD -->
+    <header class="main-header">
+        <div class="main-nav-bar">
+            <!-- LOGO SECTION -->
+            <a href="/" class="logo-container">
+                <img src="/static/images/logo.png" alt="KOGAT Logo" class="logo-img" 
+                     onerror="this.onerror=null; this.src='https://via.placeholder.com/150x150/2d7a4f/ffffff?text=KOGAT'; this.style.height='45px';">
+                <div class="logo-text">KOGAT MART</div>
+            </a>
+
+           <!-- NAVIGASI MENU -->
+            <nav class="navigation-bar">
+                <ul class="nav-menu">
+                    <!-- Data Master -->
+                    <li class="nav-item">
+                        <a href="javascript:void(0)" class="nav-link">
+                            <i class="fas fa-database"></i>
+                            DATA MASTER
+                            <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <div class="dropdown-menu-custom">
+                            <a href="/tambah_barang" class="dropdown-item-custom">
+                                <i class="fas fa-box"></i>
+                                Data Barang
+                            </a>
+                            <a href="/master/supplier" class="dropdown-item-custom">
+                                <i class="fas fa-truck-loading"></i>
+                                Data Supplier
+                            </a>
+                            <a href="/master/customer" class="dropdown-item-custom">
+                                <i class="fas fa-users"></i>
+                                Data Customer
+                            </a>
+                            <a href="/master/petugas" class="dropdown-item-custom">
+                                <i class="fas fa-user-tie"></i>
+                                Data Petugas
+                            </a>
+                            <a href="/master/vouchers" class="dropdown-item-custom">
+                                <i class="fas fa-ticket-alt"></i>
+                                Data Voucher
+                            </a>
+                            <a href="/master/kategori" class="dropdown-item-custom">
+                                <i class="fas fa-tags"></i>
+                                Kategori Barang
+                            </a>
+                            <a href="/kredit" class="dropdown-item-custom">
+                                <i class="fas fa-credit-card"></i>
+                                Daftar Kredit
+                            </a>
+                            <a href="/barcode-scanner" class="dropdown-item-custom">
+                                <i class="fas fa-barcode"></i>
+                                Barcode Scanner
+                            </a>
+                        </div>
+                    </li>
+
+                    <!-- Transaksi -->
+                    <li class="nav-item">
+                        <a href="javascript:void(0)" class="nav-link">
+                            <i class="fas fa-exchange-alt"></i>
+                            TRANSAKSI
+                            <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <div class="dropdown-menu-custom">
+                            <a href="/penjualan" class="dropdown-item-custom">
+                                <i class="fas fa-cash-register"></i>
+                                Penjualan
+                            </a>
+                            <a href="/pembelian" class="dropdown-item-custom">
+                                <i class="fas fa-shopping-cart"></i>
+                                Pembelian
+                            </a>
+                        </div>
+                    </li>
+
+                    <!-- Laporan -->
+                    <li class="nav-item">
+                        <a href="javascript:void(0)" class="nav-link">
+                            <i class="fas fa-chart-bar"></i>
+                            LAPORAN
+                            <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <div class="dropdown-menu-custom">
+                            <a href="/laporan/penjualan" class="dropdown-item-custom">
+                                <i class="fas fa-chart-line"></i>
+                                Laporan Penjualan
+                            </a>
+                            <a href="/laporan/pembelian" class="dropdown-item-custom">
+                                <i class="fas fa-chart-area"></i>
+                                Laporan Pembelian
+                            </a>
+                            <a href="/laporan" class="dropdown-item-custom">
+                                <i class="fas fa-balance-scale"></i>
+                                Laporan Laba Rugi
+                            </a>
+                            <a href="/faktur/history" class="dropdown-item-custom">
+                                <i class="fas fa-file-invoice"></i>
+                                Lihat Faktur
+                            </a>
+                            <a href="/cetak-ulang-struk" class="dropdown-item-custom">
+                                <i class="fas fa-print"></i>
+                                Cetak Ulang Struk
+                            </a>
+                        </div>
+                    </li>
+
+                    <!-- Menu Lainnya -->
+                    <li class="nav-item">
+                        <a href="/stok" class="nav-link">
+                            <i class="fas fa-warehouse"></i>
+                            LIHAT STOK
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- USER CONTROLS -->
+            <div class="user-controls">
+                <button class="btn-nav-control" onclick="history.back()">
+                    <i class="fas fa-arrow-left"></i> KEMBALI
+                </button>
+                <button class="btn-nav-control" onclick="history.forward()">
+                    MAJU <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <div class="user-display">
+                    <i class="fas fa-user-circle"></i>
+                    <span>{{ nama_petugas }}</span>
+                </div>
+
+                <a href="{{ url_for('logout') }}" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> LOGOUT
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN DASHBOARD -->
+    <div class="dashboard-content">
+        <div class="breadcrumb-section">
+            <div class="breadcrumb-header">
+                <div>
+                    <h5 class="breadcrumb-title">
+                        <i class="fas fa-truck-loading"></i> MASTER SUPPLIER
+                        <small>Kelola Data Pemasok Barang</small>
+                    </h5>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="/">Home</a></li>
+                            <li class="breadcrumb-item"><a href="/master-data">Master Data</a></li>
+                            <li class="breadcrumb-item active">Supplier</li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="btn-actions">
+                    <button class="refresh-btn" onclick="loadSuppliers()">
+                        <i class="fas fa-sync-alt"></i> REFRESH DATA
+                    </button>
+                    <button class="btn-primary" data-bs-toggle="modal" data-bs-target="#modalSupplier"
+                        onclick="resetForm()">
+                        <i class="fas fa-plus-circle"></i> TAMBAH SUPPLIER
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATISTIK CARDS -->
+        <div class="stats-grid">
+            <div class="stat-card stat-green-1">
+                <h3 id="totalSupplier">0</h3>
+                <p>TOTAL SUPPLIER</p>
+            </div>
+            <div class="stat-card stat-green-2">
+                <h3 id="supplierAktif">0</h3>
+                <p>SUPPLIER AKTIF</p>
+            </div>
+            <div class="stat-card stat-green-3">
+                <h3 id="transaksiSupplier">0</h3>
+                <p>TRANSAKSI BULAN INI</p>
+            </div>
+            <div class="stat-card stat-green-4">
+                <h3 id="supplierBaru">0</h3>
+                <p>SUPPLIER BARU</p>
+            </div>
+        </div>
+
+        <!-- DATA TABLE -->
+        <div class="data-table">
+            <div class="table-header">
+                <h3 class="table-title">
+                    <i class="fas fa-list-alt"></i> DAFTAR SUPPLIER
+                </h3>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Cari nama supplier, kode, telepon, atau alamat..."
+                    class="form-control">
+                <button class="btn-search" onclick="searchSupplier()">
+                    <i class="fas fa-search"></i> CARI
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th style="width: 60px;">NO</th>
+                            <th>KODE</th>
+                            <th>NAMA SUPPLIER</th>
+                            <th>KONTAK</th>
+                            <th>TELEPON</th>
+                            <th>EMAIL</th>
+                            <th>ALAMAT</th>
+                            <th>STATUS</th>
+                            <th style="width: 240px;">AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody id="supplierTableBody">
+                        <tr>
+                            <td colspan="9" class="text-center" style="padding: 50px;">
+                                <div class="loading-spinner"></div>
+                                <span style="margin-left: 15px; font-weight: 700; color: var(--green-main); font-size: 15px;">
+                                    MEMUAT DATA SUPPLIER...
+                                </span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL FORM SUPPLIER -->
+    <div class="modal fade" id="modalSupplier" tabindex="-1" aria-labelledby="modalSupplierLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">
+                        <i class="fas fa-plus-circle"></i> TAMBAH SUPPLIER BARU
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formSupplier">
+                        <input type="hidden" id="supplierId">
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">
+                                    <i class="fas fa-hashtag"></i> KODE SUPPLIER *
+                                </label>
+                                <input type="text" class="form-control" id="kodeSupplier" placeholder="SUP-001"
+                                    required>
+                                <div class="form-text">Kode unik untuk supplier</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">
+                                    <i class="fas fa-building"></i> NAMA SUPPLIER *
+                                </label>
+                                <input type="text" class="form-control" id="namaSupplier"
+                                    placeholder="PT. ABC INDONESIA" required>
+                                <div class="form-text">Nama lengkap perusahaan supplier</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">
+                                    <i class="fas fa-user"></i> NAMA KONTAK
+                                </label>
+                                <input type="text" class="form-control" id="namaKontak" placeholder="BUDI SANTOSO">
+                                <div class="form-text">Nama orang yang dapat dihubungi</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">
+                                    <i class="fas fa-phone"></i> TELEPON *
+                                </label>
+                                <input type="text" class="form-control" id="telepon" placeholder="081234567890"
+                                    required>
+                                <div class="form-text">Nomor telepon yang dapat dihubungi</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-envelope"></i> EMAIL
+                            </label>
+                            <input type="email" class="form-control" id="email" placeholder="supplier@example.com">
+                            <div class="form-text">Alamat email supplier</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-map-marker-alt"></i> ALAMAT *
+                            </label>
+                            <textarea class="form-control" id="alamat" rows="3"
+                                placeholder="JL. CONTOH NO. 123, JAKARTA" required></textarea>
+                            <div class="form-text">Alamat lengkap supplier</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-sticky-note"></i> KETERANGAN
+                            </label>
+                            <textarea class="form-control" id="keterangan" rows="2"
+                                placeholder="CATATAN TAMBAHAN..."></textarea>
+                            <div class="form-text">Informasi tambahan tentang supplier</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-toggle-on"></i> STATUS
+                            </label>
+                            <select class="form-control" id="status">
+                                <option value="aktif">AKTIF</option>
+                                <option value="nonaktif">NON-AKTIF</option>
+                            </select>
+                            <div class="form-text">Status aktif/non-aktif supplier</div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i> BATAL
+                    </button>
+                    <button type="button" class="btn-primary" onclick="simpanSupplier()">
+                        <i class="fas fa-save"></i> SIMPAN SUPPLIER
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let suppliers = [];
+
+        function resetForm() {
+            document.getElementById('formSupplier').reset();
+            document.getElementById('supplierId').value = '';
+            document.getElementById('modalTitle').innerHTML = '<i class="fas fa-plus-circle"></i> TAMBAH SUPPLIER BARU';
+            document.getElementById('kodeSupplier').removeAttribute('readonly');
+            document.getElementById('kodeSupplier').focus();
+        }
+
+        async function loadSuppliers() {
+            try {
+                const response = await fetch('/api/supplier');
+                const result = await response.json();
+
+                if (result.error) {
+                    showAlert('error', '<i class="fas fa-exclamation-circle"></i> GAGAL MEMUAT DATA: ' + result.message);
+                    return;
+                }
+
+                suppliers = result.suppliers || [];
+                updateStats(result.stats || { total: 0, aktif: 0, transaksi_bulan_ini: 0, supplier_baru: 0 });
+                renderTable(suppliers);
+
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('error', '<i class="fas fa-exclamation-triangle"></i> TERJADI KESALAHAN SAAT MEMUAT DATA');
+            }
+        }
+
+        function updateStats(stats) {
+            document.getElementById('totalSupplier').textContent = stats.total || 0;
+            document.getElementById('supplierAktif').textContent = stats.aktif || 0;
+            document.getElementById('transaksiSupplier').textContent = stats.transaksi_bulan_ini || 0;
+            document.getElementById('supplierBaru').textContent = stats.supplier_baru || 0;
+        }
+
+        function renderTable(data) {
+            const tbody = document.getElementById('supplierTableBody');
+
+            if (!data || data.length === 0) {
+                tbody.innerHTML = `
+                <tr>
+                    <td colspan="9" class="text-center" style="padding: 50px;">
+                        <div style="font-size: 18px; color: var(--text-light); font-weight: 700;">
+                            <i class="fas fa-inbox" style="font-size: 48px; display: block; margin-bottom: 15px; opacity: 0.5;"></i>
+                            BELUM ADA DATA SUPPLIER
+                        </div>
+                        <div style="font-size: 14px; color: var(--text-light); margin-top: 10px;">
+                            Klik tombol "TAMBAH SUPPLIER" untuk menambahkan data
+                        </div>
+                    </td>
+                </tr>
+            `;
+                return;
+            }
+
+            tbody.innerHTML = data.map((item, index) => `
+            <tr>
+                <td class="text-center" style="font-weight: 700; color: var(--green-main);">${index + 1}</td>
+                <td><strong style="color: var(--green-dark);">${item.kode_supplier}</strong></td>
+                <td><strong>${item.nama_supplier}</strong></td>
+                <td>${item.nama_kontak || '<span style="color: var(--text-light);">-</span>'}</td>
+                <td>${item.telepon}</td>
+                <td>${item.email ? item.email : '<span style="color: var(--text-light);">-</span>'}</td>
+                <td style="max-width: 250px;">${item.alamat}</td>
+                <td class="text-center">
+                    <span class="badge ${item.status === 'aktif' ? 'bg-success' : 'bg-danger'}">
+                        ${item.status === 'aktif' ? 'AKTIF' : 'NON-AKTIF'}
+                    </span>
+                </td>
+                <td class="text-center">
+                    <button class="btn-action btn-view" onclick="lihatSupplier(${item.id_supplier})" title="Lihat Detail">
+                        <i class="fas fa-eye"></i> LIHAT
+                    </button>
+                    <button class="btn-action btn-edit" onclick="editSupplier(${item.id_supplier})" title="Edit Data">
+                        <i class="fas fa-edit"></i> EDIT
+                    </button>
+                    <button class="btn-action btn-delete" onclick="hapusSupplier(${item.id_supplier})" title="Hapus Data">
+                        <i class="fas fa-trash"></i> HAPUS
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+        }
+
+        async function lihatSupplier(id) {
+            try {
+                const response = await fetch(`/api/supplier/${id}`);
+                const result = await response.json();
+
+                if (result.error) {
+                    showAlert('error', '<i class="fas fa-exclamation-circle"></i> GAGAL MEMUAT DATA: ' + result.message);
+                    return;
+                }
+
+                const supplier = result;
+                const modalContent = `
+                <div style="padding: 20px;">
+                    <div style="background: var(--green-gradient); padding: 25px; border-radius: 12px; color: white; margin-bottom: 20px;">
+                        <h4 style="font-weight: 800; margin-bottom: 10px;">${supplier.nama_supplier}</h4>
+                        <div style="font-size: 16px; opacity: 0.9;">Kode: ${supplier.kode_supplier}</div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 20px;">
+                        <div style="background: #f8f9fa; padding: 18px; border-radius: 10px;">
+                            <div style="font-weight: 700; color: var(--green-main); margin-bottom: 8px; font-size: 14px;">
+                                <i class="fas fa-address-book"></i> KONTAK
+                            </div>
+                            <div style="font-size: 13px; margin-bottom: 5px;">${supplier.nama_kontak || '-'}</div>
+                            <div style="font-size: 13px; margin-bottom: 5px;">${supplier.telepon}</div>
+                            <div style="font-size: 13px;">${supplier.email || '-'}</div>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 18px; border-radius: 10px;">
+                            <div style="font-weight: 700; color: var(--green-main); margin-bottom: 8px; font-size: 14px;">
+                                <i class="fas fa-map-marker-alt"></i> ALAMAT
+                            </div>
+                            <div style="font-size: 13px;">${supplier.alamat}</div>
+                        </div>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 18px; border-radius: 10px;">
+                        <div style="font-weight: 700; color: var(--green-main); margin-bottom: 8px; font-size: 14px;">
+                            <i class="fas fa-info-circle"></i> INFORMASI
+                        </div>
+                        <div style="font-size: 13px;"><strong>Status:</strong> <span class="badge ${supplier.status === 'aktif' ? 'bg-success' : 'bg-danger'}" style="font-size: 11px; padding: 4px 8px;">${supplier.status === 'aktif' ? 'AKTIF' : 'NON-AKTIF'}</span></div>
+                        ${supplier.keterangan ? `<div style="margin-top: 8px; font-size: 13px;"><strong>Keterangan:</strong> ${supplier.keterangan}</div>` : ''}
+                    </div>
+                </div>
+            `;
+
+                showCustomModal('DETAIL SUPPLIER', modalContent);
+
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('error', '<i class="fas fa-exclamation-triangle"></i> TERJADI KESALAHAN SAAT MEMUAT DATA');
+            }
+        }
+
+        async function editSupplier(id) {
+            try {
+                const response = await fetch(`/api/supplier/${id}`);
+                const result = await response.json();
+
+                if (result.error) {
+                    showAlert('error', '<i class="fas fa-exclamation-circle"></i> GAGAL MEMUAT DATA: ' + result.message);
+                    return;
+                }
+
+                document.getElementById('supplierId').value = result.id_supplier;
+                document.getElementById('kodeSupplier').value = result.kode_supplier;
+                document.getElementById('namaSupplier').value = result.nama_supplier;
+                document.getElementById('namaKontak').value = result.nama_kontak || '';
+                document.getElementById('telepon').value = result.telepon;
+                document.getElementById('email').value = result.email || '';
+                document.getElementById('alamat').value = result.alamat;
+                document.getElementById('keterangan').value = result.keterangan || '';
+                document.getElementById('status').value = result.status;
+
+                document.getElementById('kodeSupplier').setAttribute('readonly', 'readonly');
+                document.getElementById('modalTitle').innerHTML = '<i class="fas fa-edit"></i> EDIT SUPPLIER';
+
+                const modal = new bootstrap.Modal(document.getElementById('modalSupplier'));
+                modal.show();
+
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('error', '<i class="fas fa-exclamation-triangle"></i> TERJADI KESALAHAN SAAT MEMUAT DATA');
+            }
+        }
+
+        async function simpanSupplier() {
+            const id = document.getElementById('supplierId').value;
+            const data = {
+                kode_supplier: document.getElementById('kodeSupplier').value.trim(),
+                nama_supplier: document.getElementById('namaSupplier').value.trim(),
+                nama_kontak: document.getElementById('namaKontak').value.trim(),
+                telepon: document.getElementById('telepon').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                alamat: document.getElementById('alamat').value.trim(),
+                keterangan: document.getElementById('keterangan').value.trim(),
+                status: document.getElementById('status').value
+            };
+
+            if (!data.nama_supplier) {
+                showAlert('error', '<i class="fas fa-exclamation-circle"></i> NAMA SUPPLIER WAJIB DIISI!');
+                return;
+            }
+            if (!data.kode_supplier) {
+                showAlert('error', '<i class="fas fa-exclamation-circle"></i> KODE SUPPLIER WAJIB DIISI!');
+                return;
+            }
+            if (!data.telepon) {
+                showAlert('error', '<i class="fas fa-exclamation-circle"></i> TELEPON WAJIB DIISI!');
+                return;
+            }
+            if (!/^[0-9+\-\s]{10,15}$/.test(data.telepon)) {
+                showAlert('error', '<i class="fas fa-exclamation-circle"></i> NOMOR TELEPON TIDAK VALID (10-15 DIGIT)!');
+                return;
+            }
+            if (!data.alamat) {
+                showAlert('error', '<i class="fas fa-exclamation-circle"></i> ALAMAT WAJIB DIISI!');
+                return;
+            }
+
+            try {
+                const url = id ? `/api/supplier/${id}` : '/api/supplier';
+                const method = id ? 'PUT' : 'POST';
+
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.error) {
+                    showAlert('error', '<i class="fas fa-times-circle"></i> ' + result.message);
+                    return;
+                }
+                showAlert('success', '<i class="fas fa-check-circle"></i> ' + result.message);
+                bootstrap.Modal.getInstance(document.getElementById('modalSupplier')).hide();
+                loadSuppliers();
+
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('error', '<i class="fas fa-exclamation-triangle"></i> TERJADI KESALAHAN SAAT MENYIMPAN DATA');
+            }
+        }
+
+        async function hapusSupplier(id) {
+            const supplier = suppliers.find(s => s.id_supplier == id);
+            if (!supplier) return;
+
+            const confirmDelete = await showConfirmModal(
+                'KONFIRMASI HAPUS',
+                `Apakah Anda yakin ingin menghapus supplier:<br><br>
+            <strong>${supplier.nama_supplier}</strong><br>
+            <small>(${supplier.kode_supplier})</small><br><br>
+            <span style="color: #e74c3c; font-weight: 700;">
+            <i class="fas fa-exclamation-triangle"></i> PERINGATAN: Supplier yang memiliki transaksi pembelian tidak bisa dihapus!
+            </span>`
+            );
+
+            if (!confirmDelete) return;
+
+            try {
+                const response = await fetch(`/api/supplier/${id}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+
+                if (result.error) {
+                    showAlert('error', '<i class="fas fa-times-circle"></i> ' + result.message);
+                    return;
+                }
+                showAlert('success', '<i class="fas fa-check-circle"></i> ' + result.message);
+                loadSuppliers();
+
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('error', '<i class="fas fa-exclamation-triangle"></i> TERJADI KESALAHAN SAAT MENGHAPUS DATA');
+            }
+        }
+
+        function searchSupplier() {
+            const keyword = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = suppliers.filter(s =>
+                s.nama_supplier.toLowerCase().includes(keyword) ||
+                s.kode_supplier.toLowerCase().includes(keyword) ||
+                s.telepon.includes(keyword) ||
+                (s.alamat && s.alamat.toLowerCase().includes(keyword)) ||
+                (s.nama_kontak && s.nama_kontak.toLowerCase().includes(keyword)) ||
+                (s.email && s.email.toLowerCase().includes(keyword))
+            );
+            renderTable(filtered);
+        }
+
+        function showAlert(type, message) {
+            const alertDiv = document.createElement('div');
+            alertDiv.style.cssText = `
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            z-index: 9999;
+            padding: 18px 25px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            animation: slideIn 0.3s ease-out;
+            max-width: 450px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        `;
+
+            if (type === 'success') {
+                alertDiv.style.background = 'linear-gradient(135deg, #2ecc71, #27ae60)';
+                alertDiv.style.color = 'white';
+            } else {
+                alertDiv.style.background = 'linear-gradient(135deg, #e74c3c, #c0392b)';
+                alertDiv.style.color = 'white';
+            }
+
+            alertDiv.innerHTML = `<div>${message}</div>`;
+            document.body.appendChild(alertDiv);
+
+            setTimeout(() => {
+                alertDiv.style.animation = 'slideOut 0.3s ease-in';
+                setTimeout(() => alertDiv.remove(), 300);
+            }, 5000);
+        }
+
+        function showCustomModal(title, content) {
+            const modalId = 'customModal';
+            let modal = document.getElementById(modalId);
+
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = modalId;
+                modal.className = 'modal fade';
+                modal.innerHTML = `
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">${title}</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            ${content}
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                <i class="fas fa-times"></i> TUTUP
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+                document.body.appendChild(modal);
+            } else {
+                modal.querySelector('.modal-title').innerHTML = title;
+                modal.querySelector('.modal-body').innerHTML = content;
+            }
+
+            const modalInstance = new bootstrap.Modal(modal);
+            modalInstance.show();
+        }
+
+        async function showConfirmModal(title, message) {
+            return new Promise((resolve) => {
+                const modalId = 'confirmModal';
+                let modal = document.getElementById(modalId);
+                if (!modal) {
+                    modal = document.createElement('div');
+                    modal.id = modalId;
+                    modal.className = 'modal fade';
+                    modal.innerHTML = `
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header" style="background: linear-gradient(135deg, #e74c3c, #c0392b); color: white;">
+                                <h5 class="modal-title"><i class="fas fa-exclamation-triangle"></i> ${title}</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body" style="font-size: 14px;">
+                                ${message}
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" id="confirmCancel">
+                                    <i class="fas fa-times"></i> BATAL
+                                </button>
+                                <button type="button" class="btn" id="confirmOk" style="background: linear-gradient(135deg, #e74c3c, #c0392b); color: white; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 14px;">
+                                    <i class="fas fa-trash"></i> YA, HAPUS
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                    document.body.appendChild(modal);
+                } else {
+                    modal.querySelector('.modal-title').innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${title}`;
+                    modal.querySelector('.modal-body').innerHTML = message;
+                }
+                const modalInstance = new bootstrap.Modal(modal);
+                modal.querySelector('#confirmOk').onclick = () => {
+                    modalInstance.hide();
+                    resolve(true);
+                };
+                modal.querySelector('#confirmCancel').onclick = () => {
+                    modalInstance.hide();
+                    resolve(false);
+                };
+                modalInstance.show();
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            loadSuppliers();
+
+            document.getElementById('searchInput').addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    searchSupplier();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

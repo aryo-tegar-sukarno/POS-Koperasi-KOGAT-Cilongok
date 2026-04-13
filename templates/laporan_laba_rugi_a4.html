@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Laba Rugi - KPRI KOGAT</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/print-js/1.6.0/print.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/print-js/1.6.0/print.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            color: #000;
+            line-height: 1.4;
+            font-size: 12px;
+        }
+
+        .container {
+            max-width: 210mm;
+            margin: 0 auto;
+            background-color: white;
+            padding: 10mm;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            min-height: 297mm;
+        }
+
+        /* Header dengan Logo */
+        .header {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #000;
+        }
+
+        .logo-section {
+            flex-shrink: 0;
+            margin-right: 15px;
+        }
+
+        .logo-section img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+        }
+
+        .header-content {
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .header-content h1 {
+            font-size: 16px;
+            font-weight: bold;
+            margin: 0 0 3px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .header-content h2 {
+            font-size: 14px;
+            font-weight: bold;
+            margin: 0 0 3px 0;
+        }
+
+        .header-content .subtitle {
+            font-size: 10px;
+            margin: 0;
+            color: #333;
+        }
+
+        /* Meta Information - Lebih Kompak */
+        .meta-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .meta-info .left,
+        .meta-info .right {
+            line-height: 1.4;
+            min-width: 150px;
+        }
+
+        .meta-info strong {
+            display: inline-block;
+            min-width: 80px;
+        }
+
+        /* Table Styles - Lebih Kompak */
+        .table-container {
+            margin-bottom: 15px;
+            border: 1px solid #000;
+            overflow: hidden;
+            page-break-inside: avoid;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9px;
+            table-layout: fixed;
+        }
+
+        th, td {
+            padding: 4px 5px;
+            text-align: left;
+            border: 1px solid #000;
+            vertical-align: top;
+            word-wrap: break-word;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+            text-align: center;
+            font-size: 9px;
+            padding: 3px 4px;
+        }
+
+        td {
+            background-color: white;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #fafafa;
+        }
+
+        /* Kolom Lebar Tetap */
+        .col-no { width: 25px; }
+        .col-kode { width: 70px; }
+        .col-nama { width: 120px; }
+        .col-satuan { width: 35px; }
+        .col-qty { width: 40px; }
+        .col-harga { width: 65px; }
+        .col-penjualan { width: 65px; }
+        .col-diskon { width: 60px; }
+        .col-laba { width: 70px; }
+        .col-persen { width: 45px; }
+
+        .text-center {
+            text-align: center !important;
+        }
+
+        .text-right {
+            text-align: right !important;
+        }
+
+        /* Nama Barang dengan wrap */
+        .nama-barang {
+            max-height: 28px;
+            overflow: hidden;
+            line-height: 1.2;
+        }
+
+        /* Summary Box - Lebih Kompak */
+        .summary-box {
+            margin-top: 15px;
+            padding: 10px;
+            border: 2px solid #000;
+            background-color: #f8f9fa;
+            font-size: 10px;
+            page-break-inside: avoid;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3px;
+            padding: 2px 0;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .summary-row.total {
+            font-weight: bold;
+            border-top: 2px solid #000;
+            border-bottom: none;
+            margin-top: 4px;
+            padding-top: 5px;
+            color: #000;
+            font-size: 11px;
+        }
+
+        .summary-row.positive {
+            color: #28a745;
+        }
+
+        .summary-row.negative {
+            color: #dc3545;
+        }
+
+        /* Loading & Messages */
+        .loading {
+            text-align: center;
+            padding: 20px;
+            font-style: italic;
+            color: #666;
+            font-size: 11px;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #28a745;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 6px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error {
+            text-align: center;
+            padding: 8px;
+            color: #721c24;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 3px;
+            margin-bottom: 10px;
+            font-size: 10px;
+        }
+
+        .success {
+            text-align: center;
+            padding: 8px;
+            color: #155724;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 3px;
+            margin-bottom: 10px;
+            font-size: 10px;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-style: italic;
+            font-size: 11px;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid #000;
+            font-size: 9px;
+            color: #666;
+            text-align: center;
+        }
+
+        /* Pagination untuk print */
+        .page-break {
+            page-break-before: always;
+            margin-top: 20mm;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+                margin: 0;
+                font-size: 9pt;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 8mm;
+                margin: 0;
+                width: 100%;
+                max-width: none;
+                min-height: auto;
+            }
+
+            .filter-section,
+            .filter-actions,
+            button,
+            .no-print {
+                display: none !important;
+            }
+
+            .header {
+                margin-bottom: 10px;
+                padding-bottom: 8px;
+            }
+
+            .logo-section img {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header-content h1 {
+                font-size: 14pt;
+            }
+
+            .header-content h2 {
+                font-size: 12pt;
+            }
+
+            table {
+                font-size: 8pt;
+            }
+
+            th, td {
+                padding: 2px 3px;
+                border: 0.5px solid #000;
+            }
+
+            th {
+                background-color: #f0f0f0 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .table-container {
+                border: 1px solid #000;
+            }
+
+            @page {
+                size: A4 portrait;
+                margin: 8mm;
+            }
+
+            @page :first {
+                margin-top: 15mm;
+            }
+
+            /* Pastikan tabel tidak pecah antar halaman untuk baris */
+            tr {
+                page-break-inside: avoid;
+                page-break-after: auto;
+            }
+            
+            thead {
+                display: table-header-group;
+            }
+            
+            tfoot {
+                display: table-footer-group;
+            }
+        }
+
+        /* Responsive untuk banyak data */
+        @media (max-width: 210mm) {
+            .container {
+                padding: 5mm;
+            }
+            
+            table {
+                font-size: 8px;
+            }
+            
+            th, td {
+                padding: 3px 4px;
+            }
+            
+            .col-nama {
+                width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header dengan Logo -->
+        <div class="header">
+            <div class="logo-section">
+                <img src="/static/images/logo.png" alt="Logo KPRI KOGAT" onerror="this.style.display='none'">
+            </div>
+            <div class="header-content">
+                <h1>LAPORAN LABA RUGI</h1>
+                <h2>KPRI "KOGAT" - Cilongok</h2>
+                <p class="subtitle">BH. NOMOR AHU-0001778.AH.01.38.</p>
+                <p class="subtitle">
+                    Tanggal Laporan: <span id="tanggal-laporan"></span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Meta Information -->
+        <div class="meta-info">
+            <div class="left">
+                <div><strong>Periode:</strong> <span id="periode-display">-</span></div>
+                <div><strong>Jumlah Barang:</strong> <span id="jumlah-barang">0</span></div>
+            </div>
+            <div class="right">
+                <div><strong>Petugas:</strong> <span id="petugas-name">{% if nama_petugas %}{{ nama_petugas }}{% else %}Admin{% endif %}</span></div>
+                <div><strong>Dicetak:</strong> <span id="print-time">-</span></div>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        <div id="message-container"></div>
+
+        <!-- Table -->
+        <div class="table-container">
+            <table id="laba-rugi-table">
+                <thead>
+                    <tr>
+                        <th class="col-no text-center">No</th>
+                        <th class="col-kode">Kode</th>
+                        <th class="col-nama">Nama Barang</th>
+                        <th class="col-satuan text-center">Sat</th>
+                        <th class="col-qty text-center">Qty</th>
+                        <th class="col-harga text-right">HPP</th>
+                        <th class="col-penjualan text-right">Penjualan</th>
+                        <th class="col-diskon text-right">Diskon</th>
+                        <th class="col-laba text-right">Laba Kotor</th>
+                        <th class="col-laba text-right">Laba Bersih</th>
+                        <th class="col-persen text-center">%</th>
+                    </tr>
+                </thead>
+                <tbody id="laba-rugi-data">
+                    <!-- Data akan dimuat di sini -->
+                    <tr>
+                        <td colspan="11" class="text-center">Memuat data...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Loading -->
+        <div id="loading" class="loading" style="display: none;">
+            <p>Memuat data laba rugi...</p>
+        </div>
+
+        <!-- Summary -->
+        <div id="summary-container" style="display: none;">
+            <div class="summary-box">
+                <div class="summary-row">
+                    <span>Total Penjualan:</span>
+                    <span id="total-penjualan" class="text-right">Rp 0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Total HPP:</span>
+                    <span id="total-hpp" class="text-right">Rp 0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Total Diskon:</span>
+                    <span id="total-diskon" class="text-right">Rp 0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Laba Kotor:</span>
+                    <span id="laba-kotor" class="text-right">Rp 0</span>
+                </div>
+                <div class="summary-row total positive">
+                    <span>LABA BERSIH:</span>
+                    <span id="laba-bersih" class="text-right">Rp 0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Persentase Laba:</span>
+                    <span id="persentase-laba" class="text-right">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Laporan ini dibuat secara otomatis oleh Sistem Kasir KPRI KOGAT.</p>
+            <p>© 2025 KPRI "KOGAT" - All Rights Reserved</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const labaRugiDataElement = document.getElementById('laba-rugi-data');
+            const periodeDisplayElement = document.getElementById('periode-display');
+            const jumlahBarangElement = document.getElementById('jumlah-barang');
+            const loadingElement = document.getElementById('loading');
+            const messageContainer = document.getElementById('message-container');
+            const printTimeElement = document.getElementById('print-time');
+            const tanggalLaporanElement = document.getElementById('tanggal-laporan');
+            const summaryContainer = document.getElementById('summary-container');
+            
+            // Summary elements
+            const totalPenjualanElement = document.getElementById('total-penjualan');
+            const totalHppElement = document.getElementById('total-hpp');
+            const totalDiskonElement = document.getElementById('total-diskon');
+            const labaKotorElement = document.getElementById('laba-kotor');
+            const labaBersihElement = document.getElementById('laba-bersih');
+            const persentaseLabaElement = document.getElementById('persentase-laba');
+
+            function formatRupiah(amount) {
+                if (amount === undefined || amount === null) return 'Rp 0';
+                return new Intl.NumberFormat('id-ID', {
+                    style: 'currency',
+                    currency: 'IDR',
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 0
+                }).format(amount);
+            }
+
+            function formatNumber(amount) {
+                if (amount === undefined || amount === null) return '0';
+                return new Intl.NumberFormat('id-ID').format(amount);
+            }
+
+            function updateTanggalLaporan() {
+                const now = new Date();
+                const tanggalLaporan = now.toLocaleDateString('id-ID', {
+                    day: '2-digit',
+                    month: 'long',
+                    year: 'numeric'
+                });
+                tanggalLaporanElement.textContent = tanggalLaporan;
+            }
+
+            function updatePrintTime() {
+                const now = new Date();
+                printTimeElement.textContent = now.toLocaleDateString('id-ID') + ' ' +
+                    now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            }
+
+            function showMessage(message, type = 'error') {
+                messageContainer.innerHTML = `<div class="${type}">${message}</div>`;
+                if (type === 'success') {
+                    setTimeout(() => {
+                        if (messageContainer.innerHTML.includes('success')) {
+                            clearMessage();
+                        }
+                    }, 3000);
+                }
+            }
+
+            function clearMessage() {
+                messageContainer.innerHTML = '';
+            }
+
+            async function loadLabaRugiData() {
+                console.log('=== START LOAD LABA RUGI DATA ===');
+                loadingElement.style.display = 'block';
+                summaryContainer.style.display = 'none';
+                clearMessage();
+                updatePrintTime();
+                updateTanggalLaporan();
+
+                try {
+                    // Ambil parameter dari URL
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const periode = urlParams.get('periode') || 'bulan';
+                    const tanggalMulai = urlParams.get('tanggal_mulai');
+                    const tanggalSelesai = urlParams.get('tanggal_selesai');
+                    
+                    // Build API URL
+                    const apiUrl = '/api/laba_rugi';
+                    const params = new URLSearchParams();
+                    
+                    if (tanggalMulai && tanggalSelesai) {
+                        params.append('tanggal_mulai', tanggalMulai);
+                        params.append('tanggal_selesai', tanggalSelesai);
+                    } else {
+                        params.append('periode', periode);
+                    }
+                    
+                    const fullUrl = `${apiUrl}?${params.toString()}`;
+                    console.log('Fetching from:', fullUrl);
+                    
+                    const response = await fetch(fullUrl);
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+                    
+                    const data = await response.json();
+                    console.log('API Response:', data);
+                    
+                    if (data.error) {
+                        throw new Error(data.message || 'Terjadi kesalahan pada server');
+                    }
+                    
+                    renderLabaRugiData(data);
+                    
+                } catch (error) {
+                    console.error('Error loading data:', error);
+                    showMessage(`Gagal memuat data: ${error.message}`, 'error');
+                    
+                    labaRugiDataElement.innerHTML = `
+                        <tr>
+                            <td colspan="11" class="no-data">
+                                <div style="color: red; font-weight: bold;">❌ Error: ${error.message}</div>
+                            </td>
+                        </tr>
+                    `;
+                } finally {
+                    loadingElement.style.display = 'none';
+                    console.log('=== END LOAD LABA RUGI DATA ===');
+                }
+            }
+
+            function renderLabaRugiData(data) {
+                console.log('Rendering data:', data);
+                
+                labaRugiDataElement.innerHTML = '';
+                
+                // Set periode display
+                if (data.tanggal_mulai && data.tanggal_selesai) {
+                    const tglMulai = new Date(data.tanggal_mulai).toLocaleDateString('id-ID');
+                    const tglSelesai = new Date(data.tanggal_selesai).toLocaleDateString('id-ID');
+                    periodeDisplayElement.textContent = `${tglMulai} - ${tglSelesai}`;
+                } else {
+                    periodeDisplayElement.textContent = data.periode_text || '-';
+                }
+                
+                if (!data.detail || data.detail.length === 0) {
+                    labaRugiDataElement.innerHTML = `
+                        <tr>
+                            <td colspan="11" class="no-data">
+                                Tidak ada data laba rugi untuk periode yang dipilih
+                            </td>
+                        </tr>
+                    `;
+                    showMessage('Tidak ada data laba rugi', 'error');
+                    return;
+                }
+                
+                jumlahBarangElement.textContent = data.detail.length;
+                
+                let rowNumber = 1;
+                data.detail.forEach(item => {
+                    const row = document.createElement('tr');
+                    
+                    // Tentukan warna laba
+                    const labaBersih = item.laba_bersih || 0;
+                    const labaKotor = item.laba_kotor || 0;
+                    const persentaseLaba = item.persentase_laba || 0;
+                    
+                    const labaClass = labaBersih >= 0 ? 'positive' : 'negative';
+                    const persentaseClass = persentaseLaba >= 0 ? 'positive' : 'negative';
+                    
+                    row.innerHTML = `
+                        <td class="text-center">${rowNumber}</td>
+                        <td>${item.kode_barang || '-'}</td>
+                        <td><div class="nama-barang" title="${item.nama_barang || '-'}">${item.nama_barang || '-'}</div></td>
+                        <td class="text-center">${item.satuan || 'pcs'}</td>
+                        <td class="text-center">${formatNumber(item.jumlah_terjual || 0)}</td>
+                        <td class="text-right">${formatRupiah(item.total_hpp || 0)}</td>
+                        <td class="text-right">${formatRupiah(item.total_pendapatan || 0)}</td>
+                        <td class="text-right">${formatRupiah(item.total_diskon || 0)}</td>
+                        <td class="text-right ${labaClass}">${formatRupiah(labaKotor)}</td>
+                        <td class="text-right ${labaClass}">${formatRupiah(labaBersih)}</td>
+                        <td class="text-center ${persentaseClass}">${persentaseLaba.toFixed(1)}%</td>
+                    `;
+                    
+                    labaRugiDataElement.appendChild(row);
+                    rowNumber++;
+                });
+                
+                // Update summary
+                if (data.summary) {
+                    summaryContainer.style.display = 'block';
+                    totalPenjualanElement.textContent = formatRupiah(data.summary.total_pendapatan || 0);
+                    totalHppElement.textContent = formatRupiah(data.summary.total_hpp || 0);
+                    totalDiskonElement.textContent = formatRupiah(data.summary.total_diskon || 0);
+                    labaKotorElement.textContent = formatRupiah(data.summary.total_laba_kotor || 0);
+                    labaBersihElement.textContent = formatRupiah(data.summary.total_laba_bersih || 0);
+                    
+                    const persentase = data.summary.persentase_laba_total || 0;
+                    persentaseLabaElement.textContent = persentase.toFixed(1) + '%';
+                    persentaseLabaElement.className = 'text-right ' + (persentase >= 0 ? 'positive' : 'negative');
+                    
+                    // Update class for laba bersih
+                    const labaBersihTotal = data.summary.total_laba_bersih || 0;
+                    const totalRow = labaBersihElement.parentElement;
+                    totalRow.className = `summary-row total ${labaBersihTotal >= 0 ? 'positive' : 'negative'}`;
+                }
+                
+                showMessage(`Berhasil memuat ${data.detail.length} item barang`, 'success');
+                
+                // Auto print jika ada parameter cetak
+                if (window.location.search.includes('cetak=1')) {
+                    setTimeout(() => {
+                        window.print();
+                    }, 1500);
+                }
+            }
+
+            // Inisialisasi
+            console.log('Initializing Laba Rugi A4 page...');
+            updatePrintTime();
+            updateTanggalLaporan();
+            
+            // Load data
+            setTimeout(loadLabaRugiData, 300);
+            
+            // Update waktu setiap menit
+            setInterval(updatePrintTime, 60000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOGAT - Cetak Ulang Struk</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --green-main: #2d7a4f;
+            --green-light: #3d9970;
+            --green-dark: #1f5437;
+            --green-bright: #4caf50;
+            --green-gradient: linear-gradient(135deg, var(--green-main), var(--green-light));
+            --gray-bg: #f8faf9;
+            --white: #ffffff;
+            --text-dark: #1a2c3d;
+            --text-light: #6c757d;
+            --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 15px 40px rgba(45, 122, 79, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e8f0ed, #f0f5f3);
+            font-family: "Poppins", "Segoe UI", sans-serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* HEADER UTAMA */
+        .main-header {
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            backdrop-filter: blur(10px);
+        }
+
+        /* BAR UTAMA */
+        .main-nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            height: 80px;
+            width: 100%;
+            margin: 0;
+        }
+
+        /* LOGO SECTION */
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 45px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(45, 122, 79, 0.2));
+            transition: var(--transition);
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-weight: 900;
+            font-size: 26px;
+            letter-spacing: 0.5px;
+            color: var(--green-main);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .logo-text::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: var(--green-gradient);
+            border-radius: 2px;
+        }
+
+        /* NAVIGATION MENU */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 2px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 20px 22px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            background: rgba(45, 122, 79, 0.05);
+            color: var(--green-main);
+            border-bottom-color: var(--green-main);
+        }
+
+        .nav-link.active {
+            background: rgba(45, 122, 79, 0.08);
+            color: var(--green-main);
+            border-bottom-color: var(--green-main);
+            font-weight: 700;
+        }
+
+        .nav-link i {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+            color: var(--green-main);
+        }
+
+        /* USER CONTROLS */
+        .user-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-nav-control {
+            background: var(--white);
+            color: var(--green-main);
+            border: 2px solid rgba(45, 122, 79, 0.2);
+            padding: 9px 18px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            text-decoration: none;
+            min-width: 100px;
+            justify-content: center;
+        }
+
+        .btn-nav-control:hover {
+            background: var(--green-main);
+            color: white;
+            border-color: var(--green-main);
+            box-shadow: 0 4px 12px rgba(45, 122, 79, 0.25);
+        }
+
+        .user-display {
+            background: var(--white);
+            color: var(--text-dark);
+            padding: 9px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid rgba(45, 122, 79, 0.1);
+            min-width: 160px;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .user-display:hover {
+            border-color: var(--green-main);
+            box-shadow: 0 4px 12px rgba(45, 122, 79, 0.15);
+        }
+
+        .user-display i {
+            color: var(--green-main);
+            font-size: 16px;
+        }
+
+        .logout-btn {
+            background: var(--white);
+            color: #e74c3c;
+            border: 2px solid rgba(231, 76, 60, 0.2);
+            padding: 9px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 120px;
+            justify-content: center;
+        }
+
+        .logout-btn:hover {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.25);
+        }
+
+        /* DROPDOWN MENU */
+        .dropdown-arrow {
+            margin-left: 3px;
+            transition: transform 0.3s;
+            color: var(--green-main);
+            font-size: 12px;
+        }
+
+        .nav-item:hover .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu-custom {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--white);
+            min-width: 260px;
+            box-shadow: var(--card-shadow);
+            border-radius: 12px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: var(--transition);
+            z-index: 1000;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 8px 0;
+        }
+
+        .nav-item:hover .dropdown-menu-custom {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item-custom {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-item-custom:hover {
+            background: rgba(45, 122, 79, 0.05);
+            border-left-color: var(--green-main);
+            padding-left: 24px;
+        }
+
+        .dropdown-item-custom i {
+            font-size: 15px;
+            width: 20px;
+            text-align: center;
+            color: var(--green-main);
+        }
+
+        /* KONTEN UTAMA */
+        .dashboard-content {
+            padding: 30px;
+            width: 100%;
+            margin: 0;
+        }
+
+        .breadcrumb-section {
+            background: linear-gradient(135deg, #ffffff, #f8fafa);
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            border: 2px solid rgba(45, 122, 79, 0.1);
+            border-left: 6px solid var(--green-main);
+        }
+
+        .breadcrumb-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .breadcrumb-title {
+            margin: 0;
+            color: var(--text-dark);
+            font-weight: 800;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .breadcrumb-title small {
+            font-size: 18px !important;
+            font-weight: 500 !important;
+            color: var(--text-light);
+        }
+
+        .breadcrumb {
+            margin: 10px 0 0 0;
+            background: none;
+            padding: 0;
+            font-size: 15px;
+        }
+
+        .breadcrumb-item a {
+            color: var(--green-main);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .breadcrumb-item.active {
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 15px;
+        }
+
+        .btn-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .refresh-btn {
+            background: var(--green-gradient);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(45, 122, 79, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 160px;
+            justify-content: center;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .refresh-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(45, 122, 79, 0.35);
+        }
+
+        .reset-btn {
+            background: var(--white);
+            color: var(--green-main);
+            border: 2px solid rgba(45, 122, 79, 0.2);
+            padding: 14px 28px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 160px;
+            justify-content: center;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .reset-btn:hover:not(:disabled) {
+            background: var(--green-main);
+            color: white;
+            border-color: var(--green-main);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(45, 122, 79, 0.35);
+        }
+
+        .reset-btn:disabled {
+            background: #ecf0f1;
+            color: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            border-color: #bdc3c7;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: linear-gradient(135deg, #ffffff, #f8fafa);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            margin-bottom: 30px;
+            border: 2px solid rgba(45, 122, 79, 0.1);
+            border-top: 4px solid var(--green-main);
+        }
+
+        .search-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-title i {
+            color: var(--green-main);
+            font-size: 22px;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-control {
+            border: 2px solid #e8e8e8;
+            border-radius: 10px;
+            padding: 12px 18px;
+            font-size: 15px;
+            transition: var(--transition);
+            font-weight: 500;
+            width: 100%;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .form-control:focus {
+            border-color: var(--green-main);
+            box-shadow: 0 0 0 4px rgba(45, 122, 79, 0.15);
+            outline: none;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            flex: 1;
+            background: var(--white);
+            border: 2px solid #e8e8e8;
+            border-radius: 10px;
+            padding: 14px;
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            min-width: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--green-main);
+            color: var(--green-main);
+            background: rgba(45, 122, 79, 0.05);
+        }
+
+        .filter-btn.active {
+            background: var(--green-gradient);
+            color: white;
+            border-color: var(--green-main);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(45, 122, 79, 0.25);
+        }
+
+        /* Results Section */
+        .results-section {
+            background: linear-gradient(135deg, #ffffff, #f8fafa);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            margin-bottom: 30px;
+            border: 2px solid rgba(45, 122, 79, 0.1);
+            border-top: 4px solid var(--green-main);
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(45, 122, 79, 0.1);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .results-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .results-subtitle {
+            margin-top: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .results-count {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--white);
+            background: var(--green-gradient);
+            padding: 10px 22px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(45, 122, 79, 0.25);
+            white-space: nowrap;
+        }
+
+        .results-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(45, 122, 79, 0.1);
+        }
+
+        .table {
+            width: 100%;
+            margin-bottom: 0;
+            font-size: 15px;
+        }
+
+        .table thead {
+            background: var(--green-gradient);
+            color: white;
+        }
+
+        .table thead th {
+            font-weight: 700;
+            text-align: center;
+            padding: 18px 16px;
+            font-size: 14px;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .table thead th i {
+            margin-right: 6px;
+        }
+
+        .table tbody td {
+            vertical-align: middle;
+            padding: 16px;
+            border-bottom: 1px solid #f0f2f1;
+            font-weight: 500;
+        }
+
+        .table tbody tr {
+            transition: var(--transition);
+        }
+
+        .table tbody tr:hover {
+            background: rgba(45, 122, 79, 0.04);
+        }
+
+        /* ===================== FIX BADGE TIPE ===================== */
+        .badge-tipe {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            line-height: 1;
+        }
+
+        .badge-tipe i {
+            font-size: 13px;
+            line-height: 1;
+        }
+
+        .badge-penjualan {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: #ffffff;
+        }
+
+        .badge-pembelian {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: #ffffff;
+        }
+        /* ===================== END FIX ===================== */
+
+        .btn-action {
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            text-decoration: none;
+            min-width: 140px;
+            white-space: nowrap;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .btn-print {
+            background: var(--green-gradient);
+            color: white;
+        }
+
+        .btn-print:hover {
+            background: linear-gradient(135deg, var(--green-light), var(--green-bright));
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(45, 122, 79, 0.4);
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--green-main);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        .loading-spinner-sm {
+            width: 30px;
+            height: 30px;
+            border: 4px solid rgba(45, 122, 79, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--green-main);
+            animation: spin 0.8s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Empty / No Results */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state-icon {
+            font-size: 52px;
+            margin-bottom: 20px;
+            color: #95a5a6;
+        }
+
+        .empty-state-icon.green {
+            color: var(--green-main);
+        }
+
+        .empty-state-icon.red {
+            color: #e74c3c;
+        }
+
+        .empty-state-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .empty-state-desc {
+            font-size: 15px;
+            color: var(--text-light);
+        }
+
+        /* Alert */
+        .alert-custom {
+            border-radius: 12px;
+            padding: 18px 22px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid;
+            font-size: 15px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            animation: slideDown 0.3s ease;
+        }
+
+        .alert-custom.active {
+            display: flex;
+        }
+
+        .alert-custom i {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #e8f5e9, #e1f5e1);
+            border-left-color: #2ecc71;
+            color: #2d7a4f;
+        }
+
+        .alert-success i {
+            color: #2ecc71;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            border-left-color: #e74c3c;
+            color: #c0392b;
+        }
+
+        .alert-danger i {
+            color: #e74c3c;
+        }
+
+        /* Faktur Link styling */
+        .faktur-link {
+            color: var(--green-main);
+            font-weight: 700;
+            text-decoration: none;
+            cursor: default;
+        }
+
+        /* Customer info block */
+        .customer-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        .customer-member {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .customer-member i {
+            color: var(--green-main);
+            font-size: 12px;
+        }
+
+        /* Total amount */
+        .amount-value {
+            font-weight: 700;
+            color: var(--text-dark);
+            text-align: right;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 6px;
+        }
+
+        .amount-value i {
+            color: var(--green-main);
+            font-size: 14px;
+        }
+
+        /* Item count */
+        .item-count {
+            text-align: center;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .item-count i {
+            color: var(--green-main);
+            font-size: 14px;
+        }
+
+        /* Date display */
+        .date-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-dark);
+        }
+
+        .date-display i {
+            color: var(--green-main);
+            font-size: 14px;
+        }
+
+        /* ===================== RESPONSIVE ===================== */
+        @media (max-width: 1200px) {
+            .main-nav-bar {
+                padding: 0 20px;
+            }
+
+            .nav-link {
+                padding: 18px 16px;
+                font-size: 14px;
+            }
+
+            .user-controls {
+                gap: 10px;
+            }
+
+            .btn-nav-control,
+            .user-display,
+            .logout-btn {
+                min-width: auto;
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+
+            .refresh-btn,
+            .reset-btn {
+                min-width: auto;
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .logo-text {
+                font-size: 22px;
+            }
+
+            .logo-img {
+                height: 40px;
+            }
+
+            .nav-menu {
+                gap: 0;
+            }
+
+            .nav-link {
+                padding: 15px 12px;
+                font-size: 13px;
+            }
+
+            .dashboard-content {
+                padding: 20px;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-nav-bar {
+                flex-direction: column;
+                height: auto;
+                padding: 15px;
+                gap: 15px;
+            }
+
+            .logo-section {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .nav-menu {
+                width: 100%;
+                overflow-x: auto;
+                justify-content: flex-start;
+                padding: 5px 0;
+            }
+
+            .nav-link {
+                white-space: nowrap;
+            }
+
+            .user-controls {
+                width: 100%;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .btn-nav-control,
+            .user-display,
+            .logout-btn {
+                flex: 1;
+                min-width: 140px;
+            }
+
+            .filter-buttons {
+                flex-direction: column;
+            }
+
+            .filter-btn {
+                width: 100%;
+            }
+
+            .results-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .results-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .breadcrumb-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .btn-actions {
+                width: 100%;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .dropdown-menu-custom {
+                position: static;
+                box-shadow: none;
+                border-radius: 0;
+                background: #f8f9fa;
+                border: none;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                display: none;
+                padding-left: 30px;
+            }
+
+            .nav-item:hover .dropdown-menu-custom {
+                display: block;
+            }
+
+            .table thead th {
+                font-size: 12px;
+                padding: 14px 10px;
+            }
+
+            .table tbody td {
+                padding: 12px 10px;
+                font-size: 13px;
+            }
+
+            .btn-action {
+                min-width: 110px;
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logo-text {
+                font-size: 20px;
+            }
+
+            .logo-img {
+                height: 35px;
+            }
+
+            .refresh-btn,
+            .reset-btn {
+                width: 100%;
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+
+            .dashboard-content {
+                padding: 15px;
+            }
+
+            .search-section,
+            .results-section,
+            .breadcrumb-section {
+                padding: 20px;
+            }
+
+            .badge-tipe {
+                font-size: 11px;
+                padding: 6px 10px;
+            }
+
+            .badge-tipe i {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <header class="main-header">
+        <div class="main-nav-bar">
+            <!-- LOGO SECTION -->
+            <a href="/" class="logo-container">
+                <img src="/static/images/logo.png" alt="KOGAT Logo" class="logo-img"
+                     onerror="this.onerror=null; this.src='https://via.placeholder.com/150x150/2d7a4f/ffffff?text=KOGAT'; this.style.height='45px';">
+                <div class="logo-text">KOGAT MART</div>
+            </a>
+
+            <!-- NAVIGASI MENU -->
+            <nav class="navigation-bar">
+                <ul class="nav-menu">
+                    <!-- Data Master -->
+                    <li class="nav-item">
+                        <a href="javascript:void(0)" class="nav-link">
+                            <i class="fas fa-database"></i>
+                            DATA MASTER
+                            <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <div class="dropdown-menu-custom">
+                            <a href="/tambah_barang" class="dropdown-item-custom">
+                                <i class="fas fa-box"></i>
+                                Data Barang
+                            </a>
+                            <a href="/master/supplier" class="dropdown-item-custom">
+                                <i class="fas fa-truck-loading"></i>
+                                Data Supplier
+                            </a>
+                            <a href="/master/customer" class="dropdown-item-custom">
+                                <i class="fas fa-users"></i>
+                                Data Customer
+                            </a>
+                            <a href="/master/petugas" class="dropdown-item-custom">
+                                <i class="fas fa-user-tie"></i>
+                                Data Petugas
+                            </a>
+                            <a href="/master/vouchers" class="dropdown-item-custom">
+                                <i class="fas fa-ticket-alt"></i>
+                                Data Voucher
+                            </a>
+                            <a href="/master/kategori" class="dropdown-item-custom">
+                                <i class="fas fa-tags"></i>
+                                Kategori Barang
+                            </a>
+                            <a href="/kredit" class="dropdown-item-custom">
+                                <i class="fas fa-credit-card"></i>
+                                Daftar Kredit
+                            </a>
+                            <a href="/barcode-scanner" class="dropdown-item-custom">
+                                <i class="fas fa-barcode"></i>
+                                Barcode Scanner
+                            </a>
+                        </div>
+                    </li>
+
+                    <!-- Transaksi -->
+                    <li class="nav-item">
+                        <a href="javascript:void(0)" class="nav-link">
+                            <i class="fas fa-exchange-alt"></i>
+                            TRANSAKSI
+                            <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <div class="dropdown-menu-custom">
+                            <a href="/penjualan" class="dropdown-item-custom">
+                                <i class="fas fa-cash-register"></i> Penjualan
+                            </a>
+                            <a href="/pembelian" class="dropdown-item-custom">
+                                <i class="fas fa-shopping-cart"></i> Pembelian
+                            </a>
+                        </div>
+                    </li>
+
+                    <!-- Laporan -->
+                    <li class="nav-item">
+                        <a href="javascript:void(0)" class="nav-link active">
+                            <i class="fas fa-chart-bar"></i>
+                            LAPORAN
+                            <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <div class="dropdown-menu-custom">
+                            <a href="/laporan/penjualan" class="dropdown-item-custom">
+                                <i class="fas fa-chart-line"></i> Laporan Penjualan
+                            </a>
+                            <a href="/laporan/pembelian" class="dropdown-item-custom">
+                                <i class="fas fa-chart-area"></i> Laporan Pembelian
+                            </a>
+                            <a href="/laporan" class="dropdown-item-custom">
+                                <i class="fas fa-balance-scale"></i> Laporan Laba Rugi
+                            </a>
+                            <a href="/faktur/history" class="dropdown-item-custom">
+                                <i class="fas fa-file-invoice"></i> Lihat Faktur
+                            </a>
+                            <a href="/cetak-ulang-struk" class="dropdown-item-custom">
+                                <i class="fas fa-print"></i> Cetak Ulang Struk
+                            </a>
+                        </div>
+                    </li>
+
+                    <!-- Menu Lainnya -->
+                    <li class="nav-item">
+                        <a href="/stok" class="nav-link">
+                            <i class="fas fa-warehouse"></i>
+                            LIHAT STOK
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- USER CONTROLS -->
+            <div class="user-controls">
+                <button class="btn-nav-control" onclick="history.back()">
+                    <i class="fas fa-arrow-left"></i> KEMBALI
+                </button>
+                <button class="btn-nav-control" onclick="history.forward()">
+                    MAJU <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <div class="user-display">
+                    <i class="fas fa-user-circle"></i>
+                    <span>{{ nama_petugas }}</span>
+                </div>
+
+                <a href="{{ url_for('logout') }}" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> LOGOUT
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <div class="dashboard-content">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb-section">
+            <div class="breadcrumb-header">
+                <div>
+                    <h5 class="breadcrumb-title">
+                        <i class="fas fa-print" style="color: var(--green-main);"></i>
+                        CETAK ULANG STRUK
+                        <small>Print Ulang Struk Thermal</small>
+                    </h5>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="/">Home</a></li>
+                            <li class="breadcrumb-item"><a href="/laporan">Laporan</a></li>
+                            <li class="breadcrumb-item active">Cetak Ulang Struk</li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="btn-actions">
+                    <button class="refresh-btn" onclick="searchStruk()">
+                        <i class="fas fa-sync-alt"></i> REFRESH DATA
+                    </button>
+                    <button class="reset-btn" onclick="clearSearch()">
+                        <i class="fas fa-eraser"></i> RESET FILTER
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alert -->
+        <div class="alert-custom alert-success" id="alertSuccess" role="alert">
+            <i class="fas fa-check-circle"></i>
+            <span id="alertSuccessText"></span>
+        </div>
+        <div class="alert-custom alert-danger" id="alertError" role="alert">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="alertErrorText"></span>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <h3 class="search-title">
+                <i class="fas fa-search"></i> PENCARIAN STRUK
+            </h3>
+
+            <div class="search-form">
+                <div>
+                    <label class="form-label">
+                        <i class="fas fa-key" style="color: var(--green-main);"></i> Kata Kunci
+                    </label>
+                    <input type="text" class="form-control" id="keyword"
+                        placeholder="No. Faktur, Nama Pelanggan, No. Anggota...">
+                </div>
+
+                <div>
+                    <label class="form-label">
+                        <i class="fas fa-calendar-alt" style="color: var(--green-main);"></i> Tanggal Mulai
+                    </label>
+                    <input type="date" class="form-control" id="tanggalMulai">
+                </div>
+
+                <div>
+                    <label class="form-label">
+                        <i class="fas fa-calendar-check" style="color: var(--green-main);"></i> Tanggal Selesai
+                    </label>
+                    <input type="date" class="form-control" id="tanggalSelesai">
+                </div>
+
+                <div class="d-flex align-items-end">
+                    <button class="refresh-btn" onclick="searchStruk()" style="width: 100%; min-width: auto;">
+                        <i class="fas fa-filter"></i> FILTER DATA
+                    </button>
+                </div>
+            </div>
+
+            <!-- Shortcut Periode -->
+            <div style="margin-top: 25px;">
+                <label class="form-label">
+                    <i class="fas fa-calendar" style="color: var(--green-main);"></i> Shortcut Periode
+                </label>
+                <div class="filter-buttons" id="periodeFilterButtons">
+                    <button class="filter-btn active" onclick="setPeriodeFilter('hari', this)">
+                        <i class="fas fa-sun"></i> HARI INI
+                    </button>
+                    <button class="filter-btn" onclick="setPeriodeFilter('bulan', this)">
+                        <i class="fas fa-calendar-alt"></i> BULAN INI
+                    </button>
+                    <button class="filter-btn" onclick="setPeriodeFilter('tahun', this)">
+                        <i class="fas fa-calendar-day"></i> TAHUN INI
+                    </button>
+                    <button class="filter-btn" onclick="setPeriodeFilter('semua', this)">
+                        <i class="fas fa-infinity"></i> SEMUA
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tipe Filter -->
+            <div style="margin-top: 25px;">
+                <label class="form-label">
+                    <i class="fas fa-tags" style="color: var(--green-main);"></i> Tipe Struk
+                </label>
+                <div class="filter-buttons" id="tipeFilterButtons">
+                    <button class="filter-btn active" onclick="setTipeFilter('semua', this)">
+                        <i class="fas fa-layer-group"></i> SEMUA TIPE
+                    </button>
+                    <button class="filter-btn" onclick="setTipeFilter('penjualan', this)">
+                        <i class="fas fa-shopping-cart"></i> PENJUALAN
+                    </button>
+                    <button class="filter-btn" onclick="setTipeFilter('pembelian', this)">
+                        <i class="fas fa-truck-loading"></i> PEMBELIAN
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section">
+            <div class="results-header">
+                <div>
+                    <h3 class="results-title">
+                        <i class="fas fa-list-alt" style="color: var(--green-main); margin-right: 8px;"></i>HASIL PENCARIAN
+                    </h3>
+                    <div class="results-subtitle" id="periodeText">Periode: Hari Ini</div>
+                </div>
+                <div class="results-actions">
+                    <div class="results-count" id="resultsCount">
+                        <i class="fas fa-receipt"></i> 0 Struk Ditemukan
+                    </div>
+                    <button class="refresh-btn" onclick="cetakUlangSemua()" style="padding: 12px 25px; min-width: auto;">
+                        <i class="fas fa-print"></i> CETAK ULANG SEMUA
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th style="width: 100px;"><i class="fas fa-tag"></i> TIPE</th>
+                            <th style="width: 160px;"><i class="fas fa-file-invoice"></i> NO. FAKTUR</th>
+                            <th style="width: 180px;"><i class="fas fa-calendar"></i> TANGGAL</th>
+                            <th><i class="fas fa-user"></i> PELANGGAN</th>
+                            <th style="width: 150px;"><i class="fas fa-money-bill-wave"></i> TOTAL</th>
+                            <th style="width: 100px;"><i class="fas fa-boxes"></i> ITEM</th>
+                            <th style="width: 180px;"><i class="fas fa-cogs"></i> AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody">
+                        <!-- Default empty state -->
+                        <tr>
+                            <td colspan="7">
+                                <div class="empty-state">
+                                    <div class="empty-state-icon green">
+                                        <i class="fas fa-search"></i>
+                                    </div>
+                                    <div class="empty-state-title">Masukkan kriteria pencarian...</div>
+                                    <div class="empty-state-desc">Cari berdasarkan No. Faktur, Nama Pelanggan, atau Tanggal</div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===================== GLOBAL STATE =====================
+        let currentTipeFilter = 'semua';
+        let currentPeriodeFilter = 'hari';
+        let currentResults = [];
+        let alertTimeout = null;
+
+        // ===================== UTILITY FUNCTIONS =====================
+
+        function formatRupiah(angka) {
+            if (!angka && angka !== 0) return 'Rp 0';
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(angka);
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function formatDateInput(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        // ===================== LOADING =====================
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.add('active');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('active');
+        }
+
+        // ===================== ALERT =====================
+
+        function showAlert(message, type = 'success') {
+            // Hapus timeout sebelumnya
+            if (alertTimeout) {
+                clearTimeout(alertTimeout);
+                alertTimeout = null;
+            }
+
+            const successEl = document.getElementById('alertSuccess');
+            const errorEl = document.getElementById('alertError');
+
+            // Sembunyikan kedua alert
+            successEl.classList.remove('active');
+            errorEl.classList.remove('active');
+
+            if (type === 'success') {
+                document.getElementById('alertSuccessText').textContent = message;
+                successEl.classList.add('active');
+            } else {
+                document.getElementById('alertErrorText').textContent = message;
+                errorEl.classList.add('active');
+            }
+
+            // Auto hide setelah 5 detik
+            alertTimeout = setTimeout(() => {
+                successEl.classList.remove('active');
+                errorEl.classList.remove('active');
+            }, 5000);
+        }
+
+        // ===================== FILTER =====================
+
+        function setTipeFilter(tipe, button) {
+            currentTipeFilter = tipe;
+            document.querySelectorAll('#tipeFilterButtons .filter-btn').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            searchStruk();
+        }
+
+        function setPeriodeFilter(filter, button) {
+            currentPeriodeFilter = filter;
+            document.querySelectorAll('#periodeFilterButtons .filter-btn').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            const tanggalMulai = document.getElementById('tanggalMulai');
+            const tanggalSelesai = document.getElementById('tanggalSelesai');
+            const today = new Date();
+
+            switch (filter) {
+                case 'hari':
+                    tanggalMulai.value = formatDateInput(today);
+                    tanggalSelesai.value = formatDateInput(today);
+                    break;
+                case 'bulan': {
+                    const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+                    tanggalMulai.value = formatDateInput(firstDay);
+                    tanggalSelesai.value = formatDateInput(today);
+                    break;
+                }
+                case 'tahun': {
+                    const firstDayYear = new Date(today.getFullYear(), 0, 1);
+                    tanggalMulai.value = formatDateInput(firstDayYear);
+                    tanggalSelesai.value = formatDateInput(today);
+                    break;
+                }
+                case 'semua':
+                    tanggalMulai.value = '';
+                    tanggalSelesai.value = '';
+                    break;
+            }
+
+            updatePeriodeText();
+            searchStruk();
+        }
+
+        function updatePeriodeText() {
+            const tanggalMulai = document.getElementById('tanggalMulai').value;
+            const tanggalSelesai = document.getElementById('tanggalSelesai').value;
+
+            let periodeText = '';
+            if (tanggalMulai && tanggalSelesai) {
+                const tglMulai = new Date(tanggalMulai + 'T00:00:00').toLocaleDateString('id-ID');
+                const tglSelesai = new Date(tanggalSelesai + 'T00:00:00').toLocaleDateString('id-ID');
+                periodeText = `Periode: ${tglMulai} - ${tglSelesai}`;
+            } else {
+                const periodeMap = {
+                    'hari': 'Hari Ini',
+                    'bulan': 'Bulan Ini',
+                    'tahun': 'Tahun Ini',
+                    'semua': 'Semua Periode'
+                };
+                periodeText = `Periode: ${periodeMap[currentPeriodeFilter] || 'Hari Ini'}`;
+            }
+
+            document.getElementById('periodeText').textContent = periodeText;
+        }
+
+        // ===================== CLEAR / RESET =====================
+
+        function clearSearch() {
+            document.getElementById('keyword').value = '';
+
+            // Reset ke hari ini
+            const today = new Date();
+            document.getElementById('tanggalMulai').value = formatDateInput(today);
+            document.getElementById('tanggalSelesai').value = formatDateInput(today);
+
+            // Reset periode shortcut ke HARI INI
+            currentPeriodeFilter = 'hari';
+            document.querySelectorAll('#periodeFilterButtons .filter-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector('#periodeFilterButtons .filter-btn:first-child').classList.add('active');
+
+            // Reset tipe ke SEMUA
+            currentTipeFilter = 'semua';
+            document.querySelectorAll('#tipeFilterButtons .filter-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector('#tipeFilterButtons .filter-btn:first-child').classList.add('active');
+
+            updatePeriodeText();
+            renderEmptyState('search');
+
+            currentResults = [];
+            document.getElementById('resultsCount').innerHTML =
+                '<i class="fas fa-receipt"></i> 0 Struk Ditemukan';
+        }
+
+        // ===================== RENDER HELPERS =====================
+
+        function renderEmptyState(type) {
+            const states = {
+                search: {
+                    icon: 'fa-search',
+                    iconClass: 'green',
+                    title: 'Masukkan kriteria pencarian...',
+                    desc: 'Cari berdasarkan No. Faktur, Nama Pelanggan, atau Tanggal'
+                },
+                notfound: {
+                    icon: 'fa-folder-open',
+                    iconClass: '',
+                    title: 'Tidak ditemukan struk',
+                    desc: 'Coba dengan kriteria pencarian yang berbeda'
+                },
+                loading: {
+                    icon: null,
+                    iconClass: '',
+                    title: 'Mencari struk...',
+                    desc: ''
+                },
+                error: {
+                    icon: 'fa-exclamation-circle',
+                    iconClass: 'red',
+                    title: 'Gagal memuat data',
+                    desc: 'Silakan coba lagi'
+                }
+            };
+
+            const state = states[type] || states.search;
+
+            let iconHtml = '';
+            if (type === 'loading') {
+                iconHtml = '<div class="loading-spinner-sm" style="margin: 0 auto 20px;"></div>';
+            } else {
+                iconHtml = `<div class="empty-state-icon ${state.iconClass}"><i class="fas ${state.icon}"></i></div>`;
+            }
+
+            document.getElementById('resultsBody').innerHTML = `
+                <tr>
+                    <td colspan="7">
+                        <div class="empty-state">
+                            ${iconHtml}
+                            <div class="empty-state-title">${state.title}</div>
+                            ${state.desc ? `<div class="empty-state-desc">${state.desc}</div>` : ''}
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }
+
+        function renderRow(struk) {
+            const isPenjualan = struk.tipe === 'penjualan';
+            const badgeClass = isPenjualan ? 'badge-penjualan' : 'badge-pembelian';
+            const badgeIcon = isPenjualan ? 'fa-shopping-cart' : 'fa-truck-loading';
+            const badgeLabel = isPenjualan ? 'JUAL' : 'BELI';
+
+            return `
+                <tr>
+                    <td style="text-align: center;">
+                        <span class="badge-tipe ${badgeClass}">
+                            <i class="fas ${badgeIcon}"></i> ${badgeLabel}
+                        </span>
+                    </td>
+                    <td style="text-align: center;">
+                        <span class="faktur-link">${struk.nomor_faktur || '-'}</span>
+                    </td>
+                    <td>
+                        <div class="date-display">
+                            <i class="fas fa-calendar-alt"></i>
+                            ${formatDate(struk.tanggal)}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="customer-name">${struk.nama_pelanggan || '-'}</div>
+                        <div class="customer-member">
+                            <i class="fas fa-id-card"></i>
+                            ${struk.no_anggota || '-'}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="amount-value">
+                            <i class="fas fa-money-bill-wave"></i>
+                            ${formatRupiah(struk.total)}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="item-count">
+                            <i class="fas fa-boxes"></i>
+                            ${struk.jumlah_item || 0}
+                        </div>
+                    </td>
+                    <td style="text-align: center;">
+                        <button class="btn-action btn-print"
+                            onclick="cetakStruk('${struk.tipe}', '${struk.nomor_faktur}')">
+                            <i class="fas fa-print"></i> CETAK ULANG
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }
+
+        // ===================== SEARCH =====================
+
+        async function searchStruk() {
+            try {
+                showLoading();
+                renderEmptyState('loading');
+
+                const keyword = document.getElementById('keyword').value.trim();
+                const tanggalMulai = document.getElementById('tanggalMulai').value;
+                const tanggalSelesai = document.getElementById('tanggalSelesai').value;
+
+                updatePeriodeText();
+
+                // Validasi tanggal
+                if (tanggalMulai && tanggalSelesai) {
+                    const start = new Date(tanggalMulai);
+                    const end = new Date(tanggalSelesai);
+                    if (start > end) {
+                        showAlert('Tanggal mulai tidak boleh lebih besar dari tanggal selesai!', 'danger');
+                        renderEmptyState('search');
+                        hideLoading();
+                        return;
+                    }
+                }
+
+                // Build query
+                const params = new URLSearchParams();
+                if (keyword) params.append('keyword', keyword);
+                if (tanggalMulai) params.append('tanggal_mulai', tanggalMulai);
+                if (tanggalSelesai) params.append('tanggal_selesai', tanggalSelesai);
+                if (currentTipeFilter !== 'semua') params.append('tipe', currentTipeFilter);
+                params.append('limit', '100');
+
+                // Fetch
+                const response = await fetch(`/api/struk/search?${params}`);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                if (data.error) {
+                    throw new Error(data.message || 'Terjadi kesalahan');
+                }
+
+                currentResults = data.struks || [];
+
+                // Update count
+                const totalCount = data.total || currentResults.length;
+                const penjCount = data.penjualan_count || 0;
+                const pemCount = data.pembelian_count || 0;
+                document.getElementById('resultsCount').innerHTML =
+                    `<i class="fas fa-receipt"></i> ${totalCount} Struk (${penjCount} Jual, ${pemCount} Beli)`;
+
+                // Render table
+                if (currentResults.length === 0) {
+                    renderEmptyState('notfound');
+                } else {
+                    document.getElementById('resultsBody').innerHTML =
+                        currentResults.map(struk => renderRow(struk)).join('');
+                }
+
+                showAlert(`Berhasil menemukan ${totalCount} struk!`, 'success');
+
+            } catch (error) {
+                console.error('Error searching struk:', error);
+                showAlert(`Gagal mencari struk: ${error.message}`, 'danger');
+                renderEmptyState('error');
+                document.getElementById('resultsCount').innerHTML =
+                    '<i class="fas fa-receipt"></i> 0 Struk Ditemukan';
+                currentResults = [];
+            } finally {
+                hideLoading();
+            }
+        }
+
+        // ===================== PRINT =====================
+
+        function cetakStruk(tipe, nomor_faktur) {
+            const url = `/struk/cetak-ulang/${tipe}/${nomor_faktur}`;
+            window.open(url, '_blank');
+        }
+
+        async function cetakUlangSemua() {
+            if (!currentResults || currentResults.length === 0) {
+                showAlert('Tidak ada struk untuk dicetak. Silakan lakukan pencarian dulu.', 'danger');
+                return;
+            }
+
+            const ok = window.confirm(`Cetak ulang semua (${currentResults.length}) struk dalam 1 halaman cetak?`);
+            if (!ok) return;
+
+            // Buka popup sebelum fetch (anti popup-blocker)
+            const w = window.open('', '_blank', 'width=420,height=720');
+            if (!w) {
+                showAlert('Popup diblokir oleh browser. Silakan izinkan popup untuk situs ini, lalu coba lagi.', 'danger');
+                return;
+            }
+
+            w.document.open();
+            w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Memuat...</title></head><body style="font-family: Arial, sans-serif; padding: 16px; text-align: center; padding-top: 80px;"><div style="font-size: 24px; color: #2d7a4f;">⟳</div><br>Memuat struk...</body></html>');
+            w.document.close();
+
+            const payload = {
+                items: currentResults.map(item => ({
+                    tipe: item.tipe,
+                    nomor_faktur: item.nomor_faktur
+                }))
+            };
+
+            try {
+                const res = await fetch('/struk/cetak-ulang/batch', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!res.ok) {
+                    const msg = await res.text();
+                    w.close();
+                    showAlert(msg || 'Gagal membuat halaman cetak batch', 'danger');
+                    return;
+                }
+
+                const html = await res.text();
+                w.document.open();
+                w.document.write(html);
+                w.document.close();
+
+                showAlert(`Berhasil membuat halaman cetak untuk ${currentResults.length} struk.`, 'success');
+            } catch (e) {
+                try { w.close(); } catch (_) { }
+                showAlert(`Gagal memuat halaman cetak: ${e && e.message ? e.message : e}`, 'danger');
+            }
+        }
+
+        // ===================== INIT =====================
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Set default tanggal ke hari ini
+            const today = new Date();
+            document.getElementById('tanggalMulai').value = formatDateInput(today);
+            document.getElementById('tanggalSelesai').value = formatDateInput(today);
+
+            currentPeriodeFilter = 'hari';
+            updatePeriodeText();
+
+            // Load data awal
+            searchStruk();
+
+            // Enter key support
+            document.getElementById('keyword').addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    searchStruk();
+                }
+            });
+        });
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

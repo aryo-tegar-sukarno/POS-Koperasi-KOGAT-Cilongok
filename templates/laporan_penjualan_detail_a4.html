@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Penjualan Detail - KPRI KOGAT</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/print-js/1.6.0/print.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/print-js/1.6.0/print.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            color: #000;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 210mm;
+            margin: 0 auto;
+            background-color: white;
+            padding: 15mm;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            min-height: 297mm;
+        }
+
+        /* Header dengan Logo */
+        .header {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #000;
+        }
+
+        .logo-section {
+            flex-shrink: 0;
+            margin-right: 20px;
+        }
+
+        .logo-section img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .header-content {
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .header-content h1 {
+            font-size: 16px;
+            font-weight: bold;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+        }
+
+        .header-content h2 {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0 0 5px 0;
+        }
+
+        .header-content .subtitle {
+            font-size: 11px;
+            margin: 0;
+            color: #333;
+        }
+
+        /* Customer Info Box */
+        .customer-info {
+            background-color: #f0f8ff;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border-left: 4px solid #007bff;
+        }
+
+        .customer-info h3 {
+            color: #007bff;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .customer-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .customer-detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .customer-detail-label {
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 2px;
+        }
+
+        .customer-detail-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Meta Information */
+        .meta-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 11px;
+        }
+
+        .meta-info .left,
+        .meta-info .right {
+            line-height: 1.6;
+        }
+
+        .meta-info strong {
+            display: inline-block;
+            min-width: 100px;
+        }
+
+        /* Table Styles */
+        .table-container {
+            margin-bottom: 20px;
+            border: 1px solid #000;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10px;
+        }
+
+        th,
+        td {
+            padding: 6px 8px;
+            text-align: left;
+            border: 1px solid #000;
+        }
+
+        th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+            text-align: center;
+            font-size: 10px;
+        }
+
+        td {
+            background-color: white;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #fafafa;
+        }
+
+        .text-center {
+            text-align: center !important;
+        }
+
+        .text-right {
+            text-align: right !important;
+        }
+
+        .transaction-header {
+            background-color: #e6f2ff !important;
+            font-weight: bold;
+        }
+
+        .transaction-header td {
+            background-color: #e6f2ff !important;
+            border-top: 2px solid #007bff;
+            border-bottom: 1px solid #007bff;
+        }
+
+        .total-row {
+            font-weight: bold;
+            background-color: #e9ecef !important;
+        }
+
+        .total-row td {
+            background-color: #e9ecef !important;
+        }
+
+        /* Loading & Messages */
+        .loading {
+            text-align: center;
+            padding: 30px;
+            font-style: italic;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #28a745;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 8px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .error {
+            text-align: center;
+            padding: 12px;
+            color: #721c24;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+
+        .success {
+            text-align: center;
+            padding: 12px;
+            color: #155724;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-style: italic;
+            font-size: 12px;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 2px solid #000;
+            font-size: 10px;
+            color: #666;
+            text-align: center;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 10mm;
+                margin: 0;
+                width: 100%;
+                max-width: none;
+            }
+
+            .filter-section,
+            .filter-actions,
+            button {
+                display: none !important;
+            }
+
+            .header {
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+            }
+
+            table {
+                font-size: 8pt;
+            }
+
+            th,
+            td {
+                padding: 4px 6px;
+            }
+
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .logo-section {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+
+            .customer-details {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 9px;
+            }
+
+            th,
+            td {
+                padding: 5px 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header dengan Logo -->
+        <div class="header">
+            <div class="logo-section">
+                <img src="/static/images/logo.png" alt="Logo KPRI KOGAT">
+            </div>
+            <div class="header-content">
+                <h1>Data Penjualan Detail</h1>
+                <h2>KPRI "KOGAT" - Cilongok</h2>
+                <p class="subtitle">BH. NOMOR AHU-0001778.AH.01.38.</p>
+            </div>
+        </div>
+
+        <!-- Customer Info Box -->
+        <div id="customer-info-section" class="customer-info" style="display: none;">
+            <h3 id="customer-name">Detail Customer</h3>
+            <div class="customer-details">
+                <div class="customer-detail-item">
+                    <span class="customer-detail-label">No. Anggota</span>
+                    <span class="customer-detail-value" id="detail-no-anggota">-</span>
+                </div>
+                <div class="customer-detail-item">
+                    <span class="customer-detail-label">Nama Customer</span>
+                    <span class="customer-detail-value" id="detail-customer-name">-</span>
+                </div>
+                <div class="customer-detail-item">
+                    <span class="customer-detail-label">Telepon</span>
+                    <span class="customer-detail-value" id="detail-customer-phone">-</span>
+                </div>
+                <div class="customer-detail-item">
+                    <span class="customer-detail-label">Total Transaksi</span>
+                    <span class="customer-detail-value" id="detail-total-transactions">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meta Information -->
+        <div class="meta-info">
+            <div class="left">
+                <div><strong>Periode:</strong> <span id="periode-display">-</span></div>
+                <div><strong>Filter:</strong> <span id="filter-display">-</span></div>
+            </div>
+            <div class="right">
+                <div><strong>Petugas:</strong> {{ nama_petugas }}</div>
+                <div><strong>Dicetak:</strong> <span id="print-time">{{ now().strftime('%d/%m/%Y %H:%M') }}</span></div>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        <div id="message-container"></div>
+
+        <!-- Table -->
+        <div class="table-container">
+            <table id="sales-table">
+                <thead>
+                    <tr>
+                        <th style="width: 30px;">NO</th>
+                        <th style="width: 110px;">TANGGAL</th>
+                        <th style="width: 90px;">FAKTUR</th>
+                        <th style="width: 90px;">KODE BRG</th>
+                        <th>NAMA BARANG</th>
+                        <th class="text-center" style="width: 50px;">QTY</th>
+                        <th class="text-right" style="width: 90px;">PROMO</th>
+                        <th class="text-right" style="width: 90px;">VOUCHER</th>
+                        <th class="text-center" style="width: 90px;">BULAN ANGSURAN</th>
+                        <th class="text-right" style="width: 100px;">BUNGA KREDIT</th>
+                        <th class="text-center" style="width: 90px;">STATUS LUNAS</th>
+                        <th class="text-right" style="width: 110px;">SUBTOTAL</th>
+                    </tr>
+                </thead>
+                <tbody id="sales-data">
+                    <!-- Data akan dimuat di sini -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Loading -->
+        <div id="loading" class="loading" style="display: none;">
+            <p>Memuat data penjualan detail...</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Laporan ini dibuat secara otomatis oleh Sistem Kasir KPRI KOGAT.</p>
+            <p>© 2026 KPRI "KOGAT" - All Rights Reserved</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const salesDataElement = document.getElementById('sales-data');
+            const periodeDisplayElement = document.getElementById('periode-display');
+            const filterDisplayElement = document.getElementById('filter-display');
+            const loadingElement = document.getElementById('loading');
+            const messageContainer = document.getElementById('message-container');
+            const printTimeElement = document.getElementById('print-time');
+            const customerInfoSection = document.getElementById('customer-info-section');
+
+            // Customer detail elements
+            const detailNoAnggotaElement = document.getElementById('detail-no-anggota');
+            const detailCustomerNameElement = document.getElementById('detail-customer-name');
+            const detailCustomerPhoneElement = document.getElementById('detail-customer-phone');
+            const detailTotalTransactionsElement = document.getElementById('detail-total-transactions');
+
+            // State filter – dari URL atau default hari ini
+            const urlParams = new URLSearchParams(window.location.search);
+            const today = new Date();
+            const fmtDate = d => d.toISOString().split('T')[0];
+
+            const state = {
+                tanggalMulai: urlParams.get('tanggal_mulai') || fmtDate(today),
+                tanggalSelesai: urlParams.get('tanggal_selesai') || fmtDate(today),
+                namaCustomer: urlParams.get('nama_customer') || '',
+                noAnggota: urlParams.get('no_anggota') || ''
+            };
+
+            function updatePeriodeDisplay() {
+                const { tanggalMulai: start, tanggalSelesai: end } = state;
+                if (start && end) {
+                    periodeDisplayElement.textContent = (start === end)
+                        ? new Date(start).toLocaleDateString('id-ID')
+                        : `${new Date(start).toLocaleDateString('id-ID')} - ${new Date(end).toLocaleDateString('id-ID')}`;
+                } else {
+                    periodeDisplayElement.textContent = '-';
+                }
+            }
+
+            function showMessage(message, type = 'error') {
+                messageContainer.innerHTML = `<div class="${type}">${message}</div>`;
+                if (type === 'success') {
+                    setTimeout(() => {
+                        if (messageContainer.innerHTML.includes('success')) {
+                            clearMessage();
+                        }
+                    }, 5000);
+                }
+            }
+
+            function clearMessage() {
+                messageContainer.innerHTML = '';
+            }
+
+            function updatePrintTime() {
+                const now = new Date();
+                printTimeElement.textContent = now.toLocaleDateString('id-ID') + ' ' +
+                    now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            }
+
+            function formatRupiah(amount) {
+                return parseInt(amount || 0).toLocaleString('id-ID');
+            }
+
+            function formatNumber(amount) {
+                return parseInt(amount || 0).toLocaleString('id-ID');
+            }
+
+            function formatDateTime(dateStr) {
+                if (!dateStr) return '-';
+                const date = new Date(dateStr);
+                return date.toLocaleDateString('id-ID', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            }
+
+            function updateCustomerInfo(data) {
+                if (data && data.customer && data.customer !== 'Customer Umum') {
+                    customerInfoSection.style.display = 'block';
+                    detailNoAnggotaElement.textContent = data.no_anggota || '0000';
+                    detailCustomerNameElement.textContent = data.customer;
+                    detailCustomerPhoneElement.textContent = data.telepon || '-';
+                    detailTotalTransactionsElement.textContent = formatNumber(data.summary?.total_transaksi || 0);
+                    filterDisplayElement.textContent = data.customer;
+                } else {
+                    customerInfoSection.style.display = 'none';
+                    filterDisplayElement.textContent = 'Customer Umum';
+                }
+            }
+
+            async function loadSalesData() {
+                loadingElement.style.display = 'block';
+                clearMessage();
+                salesDataElement.innerHTML = '';
+                updatePrintTime();
+                updatePeriodeDisplay();
+
+                try {
+                    const params = new URLSearchParams();
+                    if (state.tanggalMulai) params.append('tanggal_mulai', state.tanggalMulai);
+                    if (state.tanggalSelesai) params.append('tanggal_selesai', state.tanggalSelesai);
+                    if (state.namaCustomer) params.append('nama_customer', state.namaCustomer);
+                    if (state.noAnggota) params.append('no_anggota', state.noAnggota);
+
+                    const apiUrl = `/api/laporan/penjualan/detail-a4?${params.toString()}`;
+                    console.log('🔍 Fetching:', apiUrl);
+
+                    const response = await fetch(apiUrl);
+
+                    if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    const data = await response.json();
+                    console.log('✅ Response:', data);
+
+                    if (data.error) throw new Error(data.message || 'Terjadi kesalahan pada server');
+
+                    updateCustomerInfo(data);
+                    renderSalesData(data.data || [], data.summary || {});
+
+                } catch (error) {
+                    console.error('❌ Error fetching data:', error);
+                    showMessage(`Gagal memuat data: ${error.message}`, 'error');
+                } finally {
+                    loadingElement.style.display = 'none';
+                }
+            }
+
+            function renderSalesData(salesData, summary) {
+                salesDataElement.innerHTML = '';
+
+                if (!salesData || !Array.isArray(salesData)) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `<td colspan="12" class="no-data">Data tidak valid atau format tidak sesuai</td>`;
+                    salesDataElement.appendChild(row);
+                    showMessage('Data yang diterima tidak valid', 'error');
+                    return;
+                }
+
+                if (salesData.length > 0) {
+                    let totalItems = 0;
+                    let totalPromo = 0;
+                    let totalVoucher = 0;
+                    let totalSales = 0;
+                    let rowNumber = 1;
+
+                    salesData.forEach((item) => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td class="text-center">${rowNumber++}</td>
+                            <td class="text-center">${formatDateTime(item.tanggal)}</td>
+                            <td class="text-center">${item.faktur || '-'}</td>
+                            <td><strong>${item.kode_barang || '-'}</strong></td>
+                            <td>${item.nama_barang || '-'}</td>
+                            <td class="text-center"><strong>${formatNumber(item.item || 0)}</strong></td>
+                            <td class="text-right">${formatRupiah(item.promo || 0)}</td>
+                            <td class="text-right">${formatRupiah(item.voucher || 0)}</td>
+                            <td class="text-center">${item.lama_angsuran ? item.lama_angsuran : '-'}</td>
+                            <td class="text-right">${item.bunga_kredit ? formatRupiah(item.bunga_kredit) : '-'}</td>
+                            <td class="text-center">${item.status_lunas || '-'}</td>
+                            <td class="text-right"><strong>${formatRupiah(item.subtotal || 0)}</strong></td>
+                        `;
+                        salesDataElement.appendChild(row);
+
+                        totalItems += parseInt(item.item || 0);
+                        totalPromo += parseInt(item.promo || 0);
+                        totalVoucher += parseInt(item.voucher || 0);
+                        totalSales += parseInt(item.subtotal || 0);
+                    });
+
+                    const totalRow = document.createElement('tr');
+                    totalRow.className = 'total-row';
+                    totalRow.innerHTML = `
+                        <td colspan="5" class="text-right"><strong>TOTAL</strong></td>
+                        <td class="text-center"><strong>${formatNumber(totalItems)}</strong></td>
+                        <td class="text-right"><strong>${formatRupiah(totalPromo)}</strong></td>
+                        <td class="text-right"><strong>${formatRupiah(totalVoucher)}</strong></td>
+                        <td class="text-center">-</td>
+                        <td class="text-right">-</td>
+                        <td class="text-center">-</td>
+                        <td class="text-right"><strong>${formatRupiah(totalSales)}</strong></td>
+                    `;
+                    salesDataElement.appendChild(totalRow);
+
+                    showMessage(`Berhasil memuat ${salesData.length} item dari ${summary.total_transaksi || 0} transaksi`, 'success');
+
+                } else {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `<td colspan="12" class="no-data">Tidak ada data penjualan detail untuk periode yang dipilih</td>`;
+                    salesDataElement.appendChild(row);
+                    showMessage('Tidak ada data penjualan detail', 'error');
+                }
+            }
+
+            // Inisialisasi
+            updatePeriodeDisplay();
+            updatePrintTime();
+            setTimeout(loadSalesData, 500);
+            setInterval(updatePrintTime, 60000);
+
+            // Auto-print jika ada query ?cetak=1
+            if (window.location.search.includes('cetak=1')) {
+                setTimeout(() => { window.print(); }, 2000);
+            }
+        });
+    </script>
+</body>
+
+</html>

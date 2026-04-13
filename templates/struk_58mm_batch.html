@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cetak Ulang Struk (Batch) 58mm</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', 'Courier', monospace;
+            background: #f5f5f5;
+            padding: 8px;
+        }
+
+        .struk-container {
+            width: 58mm;
+            max-width: 180px;
+            margin: 0 auto;
+            background: white;
+            padding: 2mm;
+            font-size: 8pt;
+            line-height: 1.1;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px dashed #000;
+            padding-bottom: 2px;
+            margin-bottom: 2px;
+        }
+
+        .header .company {
+            font-size: 11pt;
+            font-weight: 900;
+            margin-bottom: 1px;
+        }
+
+        .header .info {
+            font-size: 7pt;
+            margin-top: 1px;
+            line-height: 1.0;
+            font-weight: 500;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            background: #000;
+            color: #fff;
+            font-size: 8pt;
+            font-weight: 900;
+            margin: 2px 0;
+            letter-spacing: 0.6px;
+        }
+
+        .section {
+            margin: 2px 0;
+            font-size: 7pt;
+            line-height: 1.2;
+        }
+
+        .section div {
+            margin: 1px 0;
+            font-weight: 500;
+        }
+
+        .section strong {
+            font-weight: 900;
+        }
+
+        .divider {
+            border-top: 2px dashed #000;
+            margin: 2px 0;
+        }
+
+        .divider-solid {
+            border-top: 2px solid #000;
+            margin: 2px 0;
+        }
+
+        .item-row {
+            margin: 1px 0;
+        }
+
+        .item-name {
+            font-size: 7pt;
+            font-weight: 900;
+            margin-bottom: 0;
+        }
+
+        .item-detail {
+            display: flex;
+            justify-content: space-between;
+            font-size: 7pt;
+            font-weight: 600;
+        }
+
+        .item-discount {
+            font-size: 6pt;
+            color: #666;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 2px 0;
+            font-size: 7pt;
+            font-weight: 600;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 900;
+            font-size: 10pt;
+            margin: 3px 0;
+            padding: 2px 0;
+            border-top: 2px solid #000;
+            border-bottom: 2px solid #000;
+        }
+
+        .payment-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 2px 0;
+            font-size: 7pt;
+            font-weight: 600;
+        }
+
+        .payment-row.change {
+            font-weight: 900;
+            font-size: 9pt;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 2px;
+            padding-top: 2px;
+            border-top: 2px dashed #000;
+            font-size: 7pt;
+            line-height: 1.0;
+            padding-bottom: 0;
+        }
+
+        .footer .thanks {
+            font-weight: 900;
+            font-size: 8pt;
+            margin: 2px 0;
+        }
+
+        .footer .note {
+            font-size: 6pt;
+            margin: 1px 0;
+            font-weight: 500;
+        }
+
+        .terbilang {
+            font-size: 6pt;
+            text-align: center;
+            font-style: italic;
+            margin: 2px 0;
+            line-height: 1.1;
+            font-weight: 600;
+        }
+
+        .spacer {
+            height: 2mm;
+        }
+
+        .total-item-section {
+            font-size: 7pt;
+            font-weight: 700;
+            margin: 2px 0;
+            padding-top: 2px;
+            border-top: 1px dashed #ccc;
+        }
+
+        /* Style untuk nama pelanggan TUNAI - DI ATAS pembayaran */
+        .pelanggan-section-tunai {
+            text-align: center;
+            margin: 3px 0 1px 0;
+            padding: 2px 0;
+            border-top: 1px dashed #000;
+            border-bottom: 1px dashed #000;
+            font-size: 7pt;
+        }
+
+        .pelanggan-name-tunai {
+            font-size: 9pt;
+            font-weight: 700;
+            margin: 1px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: #000;
+        }
+
+        /* Style untuk nama pelanggan KREDIT - DI BAWAH pembayaran */
+        .pelanggan-section-kredit {
+            text-align: center;
+            margin: 1px 0 3px 0;
+            padding: 2px 0;
+            border-top: 1px dashed #000;
+            border-bottom: 1px dashed #000;
+            font-size: 7pt;
+        }
+
+        .pelanggan-name-kredit {
+            font-size: 9pt;
+            font-weight: 700;
+            margin: 1px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: #000;
+        }
+
+        /* Style untuk member khusus (nama_member/member_name) */
+        .member-section {
+            text-align: center;
+            margin: 3px 0;
+            padding: 2px 0;
+            border-top: 2px dashed #000;
+            border-bottom: 2px dashed #000;
+        }
+
+        .member-name {
+            font-size: 11pt;
+            font-weight: 900;
+            margin: 2px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .page-break {
+            height: 2mm;
+        }
+
+        /* Debug style */
+        .debug-info {
+            background: yellow;
+            padding: 2px;
+            font-size: 6pt;
+            border: 1px dashed red;
+            margin: 2px 0;
+            display: none;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+                font-family: 'Courier New', 'Courier', monospace;
+            }
+
+            .struk-container {
+                width: 58mm;
+                max-width: 58mm;
+                padding: 1mm 0.5mm;
+                margin: 0;
+            }
+
+            .page-break {
+                height: 12mm;
+                border-top: none;
+            }
+
+            .debug-info {
+                display: none !important;
+            }
+
+            @page {
+                size: 58mm auto;
+                margin: 0mm;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                color: #000 !important;
+            }
+
+            .badge {
+                color: #fff !important;
+            }
+
+            .header .company {
+                font-size: 12pt !important;
+                font-weight: 900 !important;
+                -webkit-text-stroke: 0.3px black;
+            }
+
+            .header .info {
+                font-size: 7pt !important;
+                font-weight: 700 !important;
+            }
+
+            .badge {
+                background: #000 !important;
+                color: #fff !important;
+                font-weight: 900 !important;
+                font-size: 8pt !important;
+                -webkit-text-stroke: 0.2px white;
+            }
+
+            .section {
+                font-size: 8pt !important;
+            }
+
+            .section strong {
+                font-weight: 900 !important;
+                -webkit-text-stroke: 0.2px black;
+            }
+
+            .section div {
+                font-weight: 700 !important;
+            }
+
+            .item-name {
+                font-size: 8pt !important;
+                font-weight: 900 !important;
+                -webkit-text-stroke: 0.2px black;
+            }
+
+            .item-detail {
+                font-size: 8pt !important;
+                font-weight: 700 !important;
+            }
+
+            .item-discount {
+                font-size: 7pt !important;
+                font-weight: 600 !important;
+                color: #000 !important;
+            }
+
+            .summary-row {
+                font-size: 8pt !important;
+                font-weight: 700 !important;
+            }
+
+            .total-row {
+                font-size: 11pt !important;
+                font-weight: 900 !important;
+                border-top: 2px solid #000 !important;
+                border-bottom: 2px solid #000 !important;
+                -webkit-text-stroke: 0.3px black;
+            }
+
+            .payment-row {
+                font-size: 8pt !important;
+                font-weight: 700 !important;
+            }
+
+            .payment-row.change {
+                font-size: 10pt !important;
+                font-weight: 900 !important;
+                -webkit-text-stroke: 0.3px black;
+            }
+
+            .terbilang {
+                font-size: 7pt !important;
+                font-weight: 700 !important;
+            }
+
+            /* Print styles untuk pelanggan tunai */
+            .pelanggan-section-tunai {
+                border-top: 1px dashed #000 !important;
+                border-bottom: 1px dashed #000 !important;
+                margin: 3px 0 1px 0 !important;
+                padding: 2px 0 !important;
+                font-size: 7pt !important;
+            }
+
+            .pelanggan-name-tunai {
+                font-size: 9pt !important;
+                font-weight: 700 !important;
+                margin: 1px 0 !important;
+                -webkit-text-stroke: 0.2px black;
+                text-transform: uppercase !important;
+            }
+
+            /* Print styles untuk pelanggan kredit */
+            .pelanggan-section-kredit {
+                border-top: 1px dashed #000 !important;
+                border-bottom: 1px dashed #000 !important;
+                margin: 1px 0 3px 0 !important;
+                padding: 2px 0 !important;
+                font-size: 7pt !important;
+            }
+
+            .pelanggan-name-kredit {
+                font-size: 9pt !important;
+                font-weight: 700 !important;
+                margin: 1px 0 !important;
+                -webkit-text-stroke: 0.2px black;
+                text-transform: uppercase !important;
+            }
+
+            /* Print styles untuk member khusus */
+            .member-section {
+                border-top: 2px dashed #000 !important;
+                border-bottom: 2px dashed #000 !important;
+                margin: 3px 0 !important;
+                padding: 2px 0 !important;
+            }
+
+            .member-name {
+                font-size: 12pt !important;
+                font-weight: 900 !important;
+                margin: 2px 0 !important;
+                -webkit-text-stroke: 0.3px black;
+                text-transform: uppercase !important;
+            }
+
+            .footer .thanks {
+                font-size: 9pt !important;
+                font-weight: 900 !important;
+                -webkit-text-stroke: 0.3px black;
+            }
+
+            .footer .note {
+                font-size: 7pt !important;
+                font-weight: 700 !important;
+                color: #000 !important;
+            }
+
+            .footer {
+                padding-bottom: 0 !important;
+                margin-top: 2px !important;
+                border-top: 2px dashed #000 !important;
+            }
+
+            .spacer {
+                height: 1mm !important;
+            }
+
+            .divider,
+            .header {
+                border-top: 2px dashed #000 !important;
+                border-bottom: 2px dashed #000 !important;
+            }
+
+            .divider-solid {
+                border-top: 2px solid #000 !important;
+            }
+
+            .total-item-section {
+                font-size: 7pt !important;
+                font-weight: 700 !important;
+                border-top: 1px dashed #ccc !important;
+                padding-top: 2px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {% set debug_mode = request.args.get('debug') == 'true' %}
+    
+    {% for s in struks %}
+    {% if debug_mode %}
+    <div class="debug-info">
+        <strong>DEBUG STRUCT {{ loop.index }}:</strong><br>
+        kepada: {{ s.kepada or '(tidak ada)' }}<br>
+        nama_member: {{ s.nama_member or '(tidak ada)' }}<br>
+        member_name: {{ s.member_name or '(tidak ada)' }}<br>
+        metode_pembayaran: {{ s.metode_pembayaran or '(tidak ada)' }}<br>
+        nama_pembeli: {{ s.nama_pembeli or '(tidak ada)' }}<br>
+        customer_name: {{ s.customer_name or '(tidak ada)' }}
+    </div>
+    {% endif %}
+    
+    <div class="struk-container">
+        <div class="header">
+            <div class="company">KOGAT MART</div>
+            <div class="info">Jl. P & K No. 7 Desa Pernasidi</div>
+            <div class="info">Kec. Cilongok, Kab. Banyumas</div>
+            <div class="info">kprikogattjilongok@gmail.com</div>
+        </div>
+
+        <div class="text-center">
+            <div class="badge">{{ s.tipe|upper }}</div>
+        </div>
+
+        <div class="section">
+            <div><strong>No. Faktur:</strong> {{ s.nomor_faktur }}</div>
+            <div><strong>Tanggal:</strong> {{ s.tanggal }}</div>
+            {% if s.nama_petugas %}
+            <div><strong>Kasir:</strong> {{ s.nama_petugas }}</div>
+            {% endif %}
+        </div>
+
+        <div class="divider-solid"></div>
+
+        {% for item in s['detail_items'] %}
+        <div class="item-row">
+            <div class="item-name">[{% if item.kode %}{{ item.kode }}{% else %}—{% endif %}] {{ item.nama[:20] }}</div>
+            <div class="item-detail">
+                <span>{{ item.jumlah }} x Rp{{ "{:,}".format(item.harga|int).replace(',', '.') }}</span>
+                <span>Rp{{ "{:,}".format(item.subtotal|int).replace(',', '.') }}</span>
+            </div>
+            {% if item.discount_amount and (item.discount_amount|int) > 0 %}
+            <div class="item-discount">
+                <span>Diskon{% if item.discount_percent %} {{ item.discount_percent }}%{% endif %}:</span>
+                <span>-Rp{{ "{:,}".format(item.discount_amount|int).replace(',', '.') }}</span>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <div class="total-item-section">
+            Total Item: {{ s.total_item_global }} pcs
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="summary-row">
+            <span>Subtotal</span>
+            {% if s.subtotal_sebelum_potongan is defined and s.subtotal_sebelum_potongan %}
+            <span>Rp{{ "{:,}".format(s.subtotal_sebelum_potongan|int).replace(',', '.') }}</span>
+            {% else %}
+            <span>Rp{{ "{:,}".format(s.total|int).replace(',', '.') }}</span>
+            {% endif %}
+        </div>
+
+        {% set _diskon_item = (s.total_diskon_item|int) if (s.total_diskon_item is defined and s.total_diskon_item) else 0 %}
+        {% set _voucher_diskon = (s.voucher_diskon|int) if (s.voucher_diskon is defined and s.voucher_diskon) else 0 %}
+
+        {% if _diskon_item and _diskon_item > 0 %}
+        <div class="summary-row">
+            <span>Diskon Item</span>
+            <span>-Rp{{ "{:,}".format(_diskon_item).replace(',', '.') }}</span>
+        </div>
+        {% endif %}
+
+        {% if _voucher_diskon and _voucher_diskon > 0 %}
+        <div class="summary-row">
+            <span>Voucher</span>
+            <span>-Rp{{ "{:,}".format(_voucher_diskon).replace(',', '.') }}</span>
+        </div>
+        {% endif %}
+
+        <div class="total-row">
+            <span>TOTAL</span>
+            <span>Rp{{ "{:,}".format(s.total|int).replace(',', '.') }}</span>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- LOGIKA TAMPILAN NAMA PELANGGAN YANG DIKOREKSI -->
+        <!-- ============================================= -->
+        
+        {# Cari nama pelanggan dari berbagai kemungkinan variable #}
+        {% set nama_pelanggan = '' %}
+        
+        {# Prioritas 1: Variable khusus pelanggan #}
+        {% if s.nama_pembeli and s.nama_pembeli|trim|lower not in ['customer', 'pelanggan', '-', ''] %}
+            {% set nama_pelanggan = s.nama_pembeli %}
+        {% elif s.customer_name and s.customer_name|trim|lower not in ['customer', 'pelanggan', '-', ''] %}
+            {% set nama_pelanggan = s.customer_name %}
+        {% elif s.nama_member and s.nama_member|trim|lower not in ['customer', 'pelanggan', '-', ''] %}
+            {% set nama_pelanggan = s.nama_member %}
+        {% elif s.member_name and s.member_name|trim|lower not in ['customer', 'pelanggan', '-', ''] %}
+            {% set nama_pelanggan = s.member_name %}
+        {# Prioritas 2: Variable 'kepada' #}
+        {% elif s.kepada and s.kepada|trim|lower not in ['customer', 'pelanggan', 'supplier', '-', ''] %}
+            {% set nama_pelanggan = s.kepada %}
+        {% endif %}
+        
+        {# Jika debug mode, tampilkan nama yang ditemukan #}
+        {% if debug_mode %}
+        <div class="debug-info">
+            <strong>Nama Pelanggan Terdeteksi:</strong> {{ nama_pelanggan or '(tidak ditemukan)' }}
+        </div>
+        {% endif %}
+        
+        {# Tentukan metode pembayaran #}
+        {% set metode = (s.metode_pembayaran or 'Tunai')|upper %}
+        
+        {% if metode == 'KREDIT' %}
+            <!-- PEMBAYARAN KREDIT -->
+            <div class="payment-row">
+                <span>Dibayar (KREDIT)</span>
+                <span>Rp0</span>
+            </div>
+            
+            <!-- Tampilkan nama pelanggan DI BAWAH pembayaran untuk KREDIT -->
+            {% if nama_pelanggan %}
+            <div class="pelanggan-section-kredit">
+                <div class="pelanggan-name-kredit">{{ nama_pelanggan }}</div>
+            </div>
+            {% endif %}
+            
+        {% else %}
+            <!-- PEMBAYARAN TUNAI -->
+            
+            <!-- Tampilkan nama pelanggan DI ATAS pembayaran untuk TUNAI -->
+            {% if nama_pelanggan %}
+            <div class="pelanggan-section-tunai">
+                <div class="pelanggan-name-tunai">{{ nama_pelanggan }}</div>
+            </div>
+            {% endif %}
+            
+            <!-- Info pembayaran tunai -->
+            {% if s.dibayar and s.dibayar > 0 %}
+            <div class="payment-row">
+                <span>Dibayar</span>
+                <span>Rp{{ "{:,}".format(s.dibayar|int).replace(',', '.') }}</span>
+            </div>
+            {% endif %}
+
+            {% if s.saldo and s.saldo != 0 %}
+            <div class="payment-row change">
+                <span>Kembali</span>
+                <span>Rp{{ "{:,}".format(s.saldo|int).replace(',', '.') }}</span>
+            </div>
+            {% endif %}
+        {% endif %}
+
+        {% if s.terbilang %}
+        <div class="divider"></div>
+        <div class="terbilang"># {{ s.terbilang }} #</div>
+        {% endif %}
+
+        {# TAMPILKAN NAMA MEMBER KHUSUS JIKA ADA (sebagai tambahan) #}
+        {% if (s.nama_member or s.member_name) and nama_pelanggan != (s.nama_member or s.member_name) %}
+        <div class="member-section">
+            <div class="member-name">{{ s.nama_member or s.member_name }}</div>
+        </div>
+        {% endif %}
+
+        <div class="footer">
+            <div class="thanks">*** TERIMA KASIH ***</div>
+            <div class="note">Barang yang sudah dibeli tidak dapat dikembalikan</div>
+        </div>
+
+        <div class="spacer"></div>
+    </div>
+    <div class="page-break"></div>
+    {% endfor %}
+
+    {% if auto_print %}
+    <script>
+        window.onload = function () {
+            setTimeout(function () {
+                window.print();
+                setTimeout(function () {
+                    try { window.close(); } catch (e) { }
+                }, 800);
+            }, 500);
+        };
+    </script>
+    {% endif %}
+
+    <!-- Script untuk debug mode -->
+    <script>
+        // Aktifkan debug mode dengan menambahkan ?debug=true di URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const debugParam = urlParams.get('debug');
+        if (debugParam === 'true') {
+            // Tambahkan debug info jika parameter debug=true
+            const debugDivs = document.querySelectorAll('.debug-info');
+            debugDivs.forEach(div => {
+                div.style.display = 'block';
+            });
+        }
+    </script>
+</body>
+</html>

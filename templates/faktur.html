@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faktur {{ tipe|capitalize }} - {{ nomor_faktur }}</title>
+    <style>
+        :root {
+            --main-green: #6ca16e;
+            --main-black: #222;
+            --main-border: #000;
+            --gray-bg: #f5f7fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', Arial, Helvetica, sans-serif;
+            background: var(--gray-bg);
+            color: var(--main-black);
+            padding: 20px;
+        }
+
+        .action-buttons {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .btn-action {
+            display: inline-block;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+        .btn-pdf {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.2);
+        }
+
+        .btn-print {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.2);
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+            color: white;
+            box-shadow: 0 4px 15px rgba(149, 165, 166, 0.2);
+        }
+
+        .btn-action:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .container-a4 {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: white;
+            padding: 20mm 20mm 15mm 20mm;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        /* Watermark */
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            opacity: 0.05;
+            font-size: 80px;
+            font-weight: bold;
+            color: #000;
+            white-space: nowrap;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .header-a4 {
+            display: flex;
+            align-items: center;
+            border-bottom: 3px solid var(--main-border);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-section {
+            flex-shrink: 0;
+            margin-right: 20px;
+        }
+
+        .logo-section img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .header-content h1 {
+            font-size: 22px;
+            font-weight: 800;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+            color: var(--main-black);
+            letter-spacing: 1.5px;
+        }
+
+        .header-content h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 5px 0;
+            color: var(--main-green);
+        }
+
+        .header-content .subtitle {
+            font-size: 13px;
+            margin: 0;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 13px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--main-green);
+        }
+
+        .meta-info .left,
+        .meta-info .right {
+            line-height: 1.8;
+        }
+
+        .meta-info strong {
+            display: inline-block;
+            min-width: 120px;
+            color: var(--main-black);
+        }
+
+        .faktur-info-box {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .faktur-info-box .left {
+            flex: 1;
+        }
+
+        .faktur-info-box .right {
+            flex: 1;
+            text-align: right;
+        }
+
+        .faktur-info-box strong {
+            color: var(--main-green);
+            font-size: 13px;
+        }
+
+        .faktur-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .faktur-table th {
+            background: linear-gradient(135deg, var(--main-green), #5a8f5c);
+            color: white;
+            font-weight: 700;
+            text-align: center;
+            padding: 12px 10px;
+            border: 1px solid #000;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .faktur-table td {
+            background: #fff;
+            text-align: center;
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .faktur-table td:first-child,
+        .faktur-table th:first-child {
+            text-align: left;
+            padding-left: 15px;
+        }
+
+        .faktur-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .faktur-summary {
+            width: 100%;
+            margin-bottom: 15px;
+            font-size: 14px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .faktur-summary tr {
+            transition: all 0.3s ease;
+        }
+
+        .faktur-summary td {
+            padding: 10px 15px;
+        }
+
+        .faktur-summary .label {
+            color: #333;
+            font-weight: 600;
+            text-align: right;
+            width: 70%;
+        }
+
+        .faktur-summary .value {
+            color: #222;
+            font-weight: 700;
+            text-align: right;
+            width: 30%;
+        }
+
+        .faktur-total-row {
+            background: linear-gradient(135deg, var(--main-black), #444);
+            color: white;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .faktur-total-row .label,
+        .faktur-total-row .value {
+            color: white;
+        }
+
+        .faktur-terbilang {
+            margin: 15px 0 5px 0;
+            font-style: italic;
+            color: var(--main-black);
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            background: linear-gradient(135deg, #fff9e6, #fff3cd);
+            padding: 12px 20px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-size: 13px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid var(--main-border);
+        }
+
+        .footer-left {
+            text-align: left;
+            flex: 1;
+        }
+
+        .footer-right {
+            text-align: right;
+            flex: 1;
+        }
+
+        .footer-company {
+            font-weight: 800;
+            color: var(--main-green);
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .footer-signature {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            padding-top: 20px;
+        }
+
+        .signature-box {
+            text-align: center;
+            flex: 1;
+        }
+
+        .signature-line {
+            width: 200px;
+            height: 1px;
+            background: #000;
+            margin: 40px auto 10px;
+        }
+
+        .footer-a4 {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            font-size: 11px;
+            color: #666;
+            text-align: center;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+
+            .action-buttons,
+            .no-print {
+                display: none !important;
+            }
+
+            .container-a4 {
+                box-shadow: none;
+                margin: 0;
+                padding: 15mm 15mm 10mm 15mm;
+                width: 100%;
+                height: auto;
+                min-height: auto;
+            }
+
+            .watermark {
+                opacity: 0.03;
+            }
+
+            .btn-action {
+                display: none;
+            }
+
+            @page {
+                size: A4;
+                margin: 0;
+            }
+        }
+
+        /* Responsive untuk layar kecil */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container-a4 {
+                width: 100%;
+                padding: 15px;
+                box-shadow: none;
+            }
+            
+            .header-a4 {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo-section {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .meta-info,
+            .faktur-info-box {
+                flex-direction: column;
+            }
+            
+            .faktur-info-box .right {
+                text-align: left;
+                margin-top: 15px;
+            }
+            
+            .footer-flex {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .footer-right {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .action-buttons {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            
+            .btn-action {
+                margin: 5px;
+                flex: 1;
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="btn-action btn-pdf" onclick="saveAsPDF()">
+            <i class="fas fa-download"></i> Download PDF
+        </button>
+        <button class="btn-action btn-print" onclick="window.print()">
+            <i class="fas fa-print"></i> Cetak Faktur
+        </button>
+        <a href="/faktur/history" class="btn-action btn-back">
+            <i class="fas fa-arrow-left"></i> Kembali
+        </a>
+    </div>
+
+    <!-- Main Invoice Container -->
+    <div class="container-a4" id="faktur-content">
+        <!-- Watermark -->
+        <div class="watermark">
+            FAKTUR {{ tipe|upper }} - KOGAT
+        </div>
+
+        <!-- Header -->
+        <div class="header-a4">
+            <div class="logo-section">
+                <img src="/static/images/logo.png" alt="Logo KPRI KOGAT" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2290%22 height=%2290%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%236ca16e%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2224%22 font-weight=%22bold%22>KOGAT</text></svg>';">
+            </div>
+            <div class="header-content">
+                <h1>FAKTUR {{ tipe|upper }}</h1>
+                <h2>KPRI "KOGAT" - CILONGOK</h2>
+                <p class="subtitle">BH. NOMOR AHU-0001778.AH.01.38.</p>
+                <p class="subtitle">Sistem Informasi Manajemen Koperasi</p>
+            </div>
+        </div>
+
+        <!-- Meta Information -->
+        <div class="meta-info">
+            <div class="left">
+                <div><strong>No. Faktur:</strong> {{ nomor_faktur or '-' }}</div>
+                <div><strong>Tanggal Transaksi:</strong> {{ tanggal }}</div>
+                <div><strong>Metode Pembayaran:</strong> {{ metode_pembayaran or 'Tunai' }}</div>
+                {% if tipe == 'penjualan' and no_anggota %}
+                <div><strong>No. Anggota:</strong> {{ no_anggota }}</div>
+                {% endif %}
+            </div>
+            <div class="right">
+                <div><strong>Petugas:</strong> {{ nama_petugas or '-' }}</div>
+                <div><strong>Status Pembayaran:</strong> 
+                    {% if status_pembayaran == 'lunas' %}
+                        <span style="color: #28a745; font-weight: bold;">✓ LUNAS</span>
+                    {% elif status_pembayaran == 'belum_lunas' %}
+                        <span style="color: #ffc107; font-weight: bold;">● BELUM LUNAS</span>
+                    {% elif status_pembayaran == 'cicilan' %}
+                        <span style="color: #17a2b8; font-weight: bold;">⇄ CICILAN</span>
+                    {% else %}
+                        <span style="color: #6c757d;">{{ status_pembayaran or 'LUNAS' }}</span>
+                    {% endif %}
+                </div>
+                <div><strong>Dicetak Pada:</strong> <span id="print-time"></span></div>
+            </div>
+        </div>
+
+        <!-- Customer/Supplier Information -->
+        <div class="faktur-info-box">
+            <div class="left">
+                <div><strong>Kepada:</strong>
+                    {% if tipe == 'penjualan' %}
+                        {{ pelanggan or 'Customer Umum' }}
+                    {% else %}
+                        {{ pelanggan or 'Supplier Umum' }}
+                    {% endif %}
+                </div>
+                {% if telepon %}
+                <div><strong>Telepon:</strong> {{ telepon }}</div>
+                {% endif %}
+                {% if alamat %}
+                <div><strong>Alamat:</strong> {{ alamat }}</div>
+                {% endif %}
+                {% if tipe == 'pembelian' and kode_supplier %}
+                <div><strong>Kode Supplier:</strong> {{ kode_supplier }}</div>
+                {% endif %}
+            </div>
+            <div class="right">
+                <div><strong>Dari:</strong> KPRI "KOGAT" MART</div>
+                <div><strong>Alamat:</strong> Jl. P & K No. 7 Desa Pernasidi, Kecamatan Cilongok, Kabupaten Banyumas 53162</div>
+                <div><strong>Telepon:</strong> 085875293124</div>
+                <div><strong>Email:</strong> kprikogattjilongok@gmail.com</div>
+            </div>
+        </div>
+
+        <!-- Items Table -->
+        <table class="faktur-table">
+            <thead>
+                <tr>
+                    <th style="width: 5%;">No</th>
+                    <th style="width: 35%;">Nama Barang</th>
+                    <th style="width: 15%;">Kode Barang</th>
+                    <th style="width: 10%;">Jumlah</th>
+                    <th style="width: 15%;">Harga Satuan</th>
+                    <th style="width: 15%;">Subtotal</th>
+                    {% if tipe == 'penjualan' %}
+                    <th style="width: 5%;">Diskon</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody id="items-body">
+                {% if items and items|length > 0 %}
+                    {% for item in items %}
+                    <tr>
+                        <td style="font-weight: bold;">{{ loop.index }}</td>
+                        <td style="text-align: left;">
+                            <div style="font-weight: 600;">{{ item.nama_barang }}</div>
+                            {% if item.satuan and item.satuan != 'pcs' %}
+                            <small style="color: #666;">Satuan: {{ item.satuan }}</small>
+                            {% endif %}
+                        </td>
+                        <td style="font-family: monospace; font-weight: 600;">{{ item.kode_barang }}</td>
+                        <td style="font-weight: 600;">{{ item.jumlah }}</td>
+                        <td style="text-align: right; font-weight: 600;">
+                            Rp {{ "{:,.0f}".format(item.harga).replace(',', '.') }}
+                        </td>
+                        <td style="text-align: right; font-weight: 700; color: var(--main-green);">
+                            Rp {{ "{:,.0f}".format(item.subtotal).replace(',', '.') }}
+                        </td>
+                        {% if tipe == 'penjualan' %}
+                        <td style="text-align: center;">
+                            {% if item.diskon and item.diskon > 0 %}
+                                <span style="color: #e74c3c; font-weight: 600;">{{ item.diskon }}%</span>
+                            {% else %}
+                                <span style="color: #95a5a6;">0%</span>
+                            {% endif %}
+                        </td>
+                        {% endif %}
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="{% if tipe == 'penjualan' %}7{% else %}6{% endif %}" 
+                            style="text-align: center; padding: 30px; color: #95a5a6;">
+                            <i>Tidak ada item dalam faktur ini</i>
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+        <!-- Summary Section -->
+        <table class="faktur-summary">
+            <tr>
+                <td class="label">Subtotal</td>
+                <td class="value">Rp {{ "{:,.0f}".format(subtotal).replace(',', '.') }}</td>
+            </tr>
+            
+            {% if total_diskon and total_diskon > 0 %}
+            <tr>
+                <td class="label">Total Diskon</td>
+                <td class="value" style="color: #e74c3c;">- Rp {{ "{:,.0f}".format(total_diskon).replace(',', '.') }}</td>
+            </tr>
+            {% endif %}
+            
+            {% if pajak and pajak > 0 %}
+            <tr>
+                <td class="label">Pajak (PPN)</td>
+                <td class="value">+ Rp {{ "{:,.0f}".format(pajak).replace(',', '.') }}</td>
+            </tr>
+            {% endif %}
+            
+            {% if tipe == 'penjualan' and profit is defined %}
+            <tr>
+                <td class="label">Harga Pokok Penjualan</td>
+                <td class="value">Rp {{ "{:,.0f}".format(total_harga_beli).replace(',', '.') }}</td>
+            </tr>
+            <tr>
+                <td class="label">Laba Kotor</td>
+                <td class="value" style="color: #28a745; font-weight: 800;">
+                    Rp {{ "{:,.0f}".format(profit).replace(',', '.') }}
+                </td>
+            </tr>
+            {% endif %}
+            
+            <tr class="faktur-total-row">
+                <td class="label">TOTAL PEMBAYARAN</td>
+                <td class="value" id="total-amount">Rp {{ "{:,.0f}".format(total).replace(',', '.') }}</td>
+            </tr>
+        </table>
+
+        <!-- Terbilang -->
+        <div class="faktur-terbilang">
+            <strong>Terbilang:</strong> <span id="terbilang-text">-</span> RUPIAH
+        </div>
+
+        <!-- Footer with Signature -->
+        <div class="footer-signature">
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <div style="font-weight: 600; margin-top: 5px;">Petugas</div>
+                <div style="font-size: 12px; color: #666;">({{ nama_petugas or '-' }})</div>
+            </div>
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <div style="font-weight: 600; margin-top: 5px;">
+                    {% if tipe == 'penjualan' %}
+                        Penerima
+                    {% else %}
+                        Pemberi
+                    {% endif %}
+                </div>
+                <div style="font-size: 12px; color: #666;">({{ pelanggan or '-' }})</div>
+            </div>
+        </div>
+
+        <!-- Company Info Footer -->
+        <div class="footer-flex">
+            <div class="footer-left">
+                <div style="font-weight: 700; margin-bottom: 10px; color: var(--main-green);">
+                    INFORMASI PEMBAYARAN
+                </div>
+                <div><strong>Metode:</strong> {{ metode_pembayaran or 'Tunai' }}</div>
+                <div><strong>Status:</strong> 
+                    {% if status_pembayaran == 'lunas' %}
+                        <span style="color: #28a745;">LUNAS</span>
+                    {% elif status_pembayaran == 'belum_lunas' %}
+                        <span style="color: #ffc107;">BELUM LUNAS</span>
+                    {% else %}
+                        <span style="color: #17a2b8;">{{ status_pembayaran or 'LUNAS' }}</span>
+                    {% endif %}
+                </div>
+                <div><strong>Catatan:</strong> Pembayaran dapat dilakukan via transfer atau tunai</div>
+            </div>
+            <div class="footer-right">
+                <div class="footer-company">KPRI "KOGAT" MART</div>
+                <div>Jl. P & K No. 7 Desa Pernasidi, Kecamatan Cilongok, Kabupaten Banyumas 53162</div>
+                <div>Telp: 085875293124 | Email: kprikogattjilongok@gmail.com</div>
+            </div>
+        </div>
+
+        <!-- Copyright Footer -->
+        <div class="footer-a4">
+            <div style="margin-bottom: 5px;">
+                <strong>Faktur ini sah dan dicetak secara otomatis</strong>
+            </div>
+            <div>
+                &copy; 2025 KPRI "KOGAT" - Sistem Informasi Manajemen Koperasi. Hak Cipta Dilindungi.
+            </div>
+            <div style="font-size: 10px; margin-top: 5px; color: #888;">
+                ID Transaksi: {{ nomor_faktur }} | Dicetak oleh: {{ nama_petugas }} | Tanggal Cetak: <span id="full-print-time"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    
+    <script>
+        // Fungsi terbilang Indonesia
+        function terbilang(angka) {
+            const bilangan = [
+                '', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 
+                'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh', 'Sebelas'
+            ];
+            
+            // Konversi ke angka integer
+            angka = Math.floor(parseFloat(angka));
+            
+            if (isNaN(angka) || angka === 0) return 'Nol';
+            if (angka < 0) return 'Minus ' + terbilang(Math.abs(angka));
+            
+            let terbilangText = '';
+            
+            if (angka < 12) {
+                terbilangText = bilangan[angka];
+            } else if (angka < 20) {
+                terbilangText = terbilang(angka - 10) + ' Belas';
+            } else if (angka < 100) {
+                terbilangText = terbilang(Math.floor(angka / 10)) + ' Puluh ' + terbilang(angka % 10);
+            } else if (angka < 200) {
+                terbilangText = 'Seratus ' + terbilang(angka - 100);
+            } else if (angka < 1000) {
+                terbilangText = terbilang(Math.floor(angka / 100)) + ' Ratus ' + terbilang(angka % 100);
+            } else if (angka < 2000) {
+                terbilangText = 'Seribu ' + terbilang(angka - 1000);
+            } else if (angka < 1000000) {
+                terbilangText = terbilang(Math.floor(angka / 1000)) + ' Ribu ' + terbilang(angka % 1000);
+            } else if (angka < 1000000000) {
+                terbilangText = terbilang(Math.floor(angka / 1000000)) + ' Juta ' + terbilang(angka % 1000000);
+            } else if (angka < 1000000000000) {
+                terbilangText = terbilang(Math.floor(angka / 1000000000)) + ' Miliar ' + terbilang(angka % 1000000000);
+            } else {
+                terbilangText = 'Angka terlalu besar';
+            }
+            
+            // Bersihkan spasi berlebihan
+            return terbilangText.replace(/\s+/g, ' ').trim();
+        }
+        
+        // Fungsi save as PDF
+        function saveAsPDF() {
+            const faktur = document.getElementById('faktur-content');
+            const filename = 'Faktur-{{ nomor_faktur }}-{{ tipe }}.pdf';
+            
+            const options = {
+                margin: [10, 10, 10, 10],
+                filename: filename,
+                image: { 
+                    type: 'jpeg', 
+                    quality: 0.98 
+                },
+                html2canvas: { 
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#ffffff',
+                    logging: false,
+                    letterRendering: true
+                },
+                jsPDF: { 
+                    unit: 'mm',
+                    format: 'a4',
+                    orientation: 'portrait',
+                    compress: true
+                }
+            };
+            
+            // Show loading
+            const originalText = document.querySelector('.btn-pdf').innerHTML;
+            document.querySelector('.btn-pdf').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Membuat PDF...';
+            document.querySelector('.btn-pdf').disabled = true;
+            
+            // Generate PDF
+            html2pdf().set(options).from(faktur).save().then(() => {
+                // Restore button
+                document.querySelector('.btn-pdf').innerHTML = originalText;
+                document.querySelector('.btn-pdf').disabled = false;
+                
+                // Show success message
+                showNotification('PDF berhasil diunduh!', 'success');
+            }).catch(error => {
+                console.error('PDF generation error:', error);
+                document.querySelector('.btn-pdf').innerHTML = originalText;
+                document.querySelector('.btn-pdf').disabled = false;
+                showNotification('Gagal membuat PDF. Coba lagi.', 'error');
+            });
+        }
+        
+        // Fungsi show notification
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existingNotif = document.querySelector('.custom-notification');
+            if (existingNotif) existingNotif.remove();
+            
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = 'custom-notification';
+            notification.innerHTML = `
+                <div style="
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: ${type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#17a2b8'};
+                    color: white;
+                    padding: 15px 25px;
+                    border-radius: 8px;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                    z-index: 10000;
+                    font-weight: 600;
+                    animation: slideInRight 0.3s ease-out;
+                ">
+                    ${type === 'success' ? '✓' : type === 'error' ? '✗' : 'ℹ'} ${message}
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set waktu cetak
+            const now = new Date();
+            const printTimeEl = document.getElementById('print-time');
+            const fullPrintTimeEl = document.getElementById('full-print-time');
+            
+            const timeOptions = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            
+            const formattedTime = now.toLocaleDateString('id-ID', timeOptions);
+            
+            if (printTimeEl) {
+                printTimeEl.textContent = formattedTime;
+            }
+            
+            if (fullPrintTimeEl) {
+                fullPrintTimeEl.textContent = formattedTime;
+            }
+            
+            // Hitung terbilang
+            const totalAmountEl = document.getElementById('total-amount');
+            const terbilangEl = document.getElementById('terbilang-text');
+            
+            if (totalAmountEl && terbilangEl) {
+                const totalText = totalAmountEl.textContent;
+                // Ekstrak angka: "Rp 1.000.000" -> 1000000
+                const angka = parseInt(totalText.replace(/[^0-9]/g, ''));
+                
+                if (!isNaN(angka) && angka > 0) {
+                    terbilangEl.textContent = terbilang(angka);
+                } else {
+                    terbilangEl.textContent = 'Nol';
+                }
+            }
+            
+            // Auto print jika ada parameter print=1
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('print') === '1') {
+                setTimeout(() => {
+                    window.print();
+                }, 1000);
+            }
+            
+            // Tambahkan CSS animation untuk notification
+            if (!document.querySelector('#notification-style')) {
+                const style = document.createElement('style');
+                style.id = 'notification-style';
+                style.textContent = `
+                    @keyframes slideInRight {
+                        from {
+                            opacity: 0;
+                            transform: translateX(100px);
+                        }
+                        to {
+                            opacity: 1;
+                            transform: translateX(0);
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            // Tambahkan hover effect untuk table rows
+            const tableRows = document.querySelectorAll('.faktur-table tbody tr');
+            tableRows.forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = '#f8f9fa';
+                    this.style.transform = 'scale(1.01)';
+                    this.style.transition = 'all 0.3s ease';
+                });
+                
+                row.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = '';
+                    this.style.transform = '';
+                });
+            });
+            
+            // Tambahkan watermark effect
+            const watermark = document.querySelector('.watermark');
+            if (watermark) {
+                watermark.style.opacity = '0.03';
+            }
+        });
+        
+        // Fungsi untuk print dengan konfirmasi
+        function confirmPrint() {
+            if (confirm('Cetak faktur ini sekarang?')) {
+                window.print();
+            }
+        }
+        
+        // Update window.print function
+        window.print = function() {
+            // Show print dialog
+            document.querySelector('.btn-print').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mencetak...';
+            document.querySelector('.btn-print').disabled = true;
+            
+            // Call original print after a delay
+            setTimeout(() => {
+                document.body.classList.add('printing');
+                window.focus();
+                document.querySelector('.btn-print').innerHTML = '<i class="fas fa-print"></i> Cetak Faktur';
+                document.querySelector('.btn-print').disabled = false;
+                document.body.classList.remove('printing');
+            }, 100);
+        };
+    </script>
+</body>
+</html>

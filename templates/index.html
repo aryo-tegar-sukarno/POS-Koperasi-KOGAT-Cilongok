@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOGAT - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --green-main: #2d7a4f;
+            --green-light: #3d9970;
+            --green-dark: #1f5437;
+            --green-bright: #4caf50;
+            --green-gradient: linear-gradient(135deg, var(--green-main), var(--green-light));
+            --gray-bg: #f8faf9;
+            --white: #ffffff;
+            --text-dark: #1a2c3d;
+            --text-light: #6c757d;
+            --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 15px 40px rgba(45, 122, 79, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e8f0ed, #f0f5f3);
+            font-family: "Poppins", "Segoe UI", sans-serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* HEADER UTAMA */
+        .main-header {
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            backdrop-filter: blur(10px);
+        }
+
+        /* BAR UTAMA */
+        .main-nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            height: 80px;
+            width: 100%;
+            margin: 0;
+        }
+
+        /* LOGO SECTION */
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 45px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(45, 122, 79, 0.2));
+            transition: var(--transition);
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-weight: 900;
+            font-size: 26px;
+            letter-spacing: 0.5px;
+            color: var(--green-main);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .logo-text::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: var(--green-gradient);
+            border-radius: 2px;
+        }
+
+        /* NAVIGATION MENU */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 2px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 20px 22px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            background: rgba(45, 122, 79, 0.05);
+            color: var(--green-main);
+            border-bottom-color: var(--green-main);
+        }
+
+        .nav-link.active {
+            background: rgba(45, 122, 79, 0.08);
+            color: var(--green-main);
+            border-bottom-color: var(--green-main);
+            font-weight: 700;
+        }
+
+        .nav-link i {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+            color: var(--green-main);
+        }
+
+        /* USER CONTROLS */
+        .user-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-nav-control {
+            background: var(--white);
+            color: var(--green-main);
+            border: 2px solid rgba(45, 122, 79, 0.2);
+            padding: 9px 18px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            text-decoration: none;
+            min-width: 100px;
+            justify-content: center;
+        }
+
+        .btn-nav-control:hover {
+            background: var(--green-main);
+            color: white;
+            border-color: var(--green-main);
+            box-shadow: 0 4px 12px rgba(45, 122, 79, 0.25);
+        }
+
+        .user-display {
+            background: var(--white);
+            color: var(--text-dark);
+            padding: 9px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid rgba(45, 122, 79, 0.1);
+            min-width: 160px;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .user-display:hover {
+            border-color: var(--green-main);
+            box-shadow: 0 4px 12px rgba(45, 122, 79, 0.15);
+        }
+
+        .user-display i {
+            color: var(--green-main);
+            font-size: 16px;
+        }
+
+        .logout-btn {
+            background: var(--white);
+            color: #e74c3c;
+            border: 2px solid rgba(231, 76, 60, 0.2);
+            padding: 9px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 120px;
+            justify-content: center;
+        }
+
+        .logout-btn:hover {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.25);
+        }
+
+        /* DROPDOWN MENU */
+        .dropdown-arrow {
+            margin-left: 3px;
+            transition: transform 0.3s;
+            color: var(--green-main);
+            font-size: 12px;
+        }
+
+        .nav-item:hover .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu-custom {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--white);
+            min-width: 260px;
+            box-shadow: var(--card-shadow);
+            border-radius: 12px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: var(--transition);
+            z-index: 1000;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 8px 0;
+        }
+
+        .nav-item:hover .dropdown-menu-custom {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item-custom {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-item-custom:hover {
+            background: rgba(45, 122, 79, 0.05);
+            border-left-color: var(--green-main);
+            padding-left: 24px;
+        }
+
+        .dropdown-item-custom i {
+            font-size: 15px;
+            width: 20px;
+            text-align: center;
+            color: var(--green-main);
+        }
+
+        /* KONTEN DASHBOARD - FULLSCREEN */
+        .dashboard-content {
+            padding: 30px;
+            width: 100%;
+            margin: 0;
+        }
+
+        .breadcrumb-section {
+            background: linear-gradient(135deg, #ffffff, #f8fafa);
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            border-left: 6px solid var(--green-main);
+            border: 2px solid rgba(45, 122, 79, 0.1);
+            border-left: 6px solid var(--green-main);
+        }
+
+        .breadcrumb-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .breadcrumb-title {
+            margin: 0;
+            color: var(--text-dark);
+            font-weight: 800;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .breadcrumb-title small {
+            font-size: 18px !important;
+            font-weight: 500 !important;
+            color: var(--text-light);
+        }
+
+        .breadcrumb {
+            margin: 10px 0 0 0;
+            background: none;
+            padding: 0;
+            font-size: 15px;
+        }
+
+        .breadcrumb-item a {
+            color: var(--green-main);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .breadcrumb-item.active {
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 15px;
+        }
+
+        .btn-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .refresh-btn {
+            background: var(--green-gradient);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(45, 122, 79, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 160px;
+            justify-content: center;
+        }
+
+        .refresh-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(45, 122, 79, 0.35);
+        }
+
+        .reset-btn {
+            background: var(--white);
+            color: #e74c3c;
+            border: 2px solid rgba(231, 76, 60, 0.2);
+            padding: 14px 28px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 160px;
+            justify-content: center;
+        }
+
+        .reset-btn:hover:not(:disabled) {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.35);
+        }
+
+        .reset-btn:disabled {
+            background: #ecf0f1;
+            color: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            border-color: #bdc3c7;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .stat-card {
+            padding: 30px;
+            border-radius: 16px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            right: -40px;
+            top: -40px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            right: 20px;
+            bottom: -30px;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .stat-card h3 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: -0.5px;
+        }
+
+        .stat-card p {
+            font-size: 16px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .stat-green-1 {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+
+        .stat-green-2 {
+            background: linear-gradient(135deg, #16a085, #1abc9c);
+        }
+
+        .stat-green-3 {
+            background: var(--green-gradient);
+        }
+
+        .stat-green-4 {
+            background: linear-gradient(135deg, var(--green-dark), var(--green-main));
+        }
+
+        .stat-teal {
+            background: linear-gradient(135deg, #0ba8a8, #14b8a6);
+        }
+
+        .stat-emerald {
+            background: linear-gradient(135deg, #059669, #10b981);
+        }
+
+        .stat-lime {
+            background: linear-gradient(135deg, #65a30d, #84cc16);
+        }
+
+        .stat-forest {
+            background: linear-gradient(135deg, #15803d, #16a34a);
+        }
+
+        .profit-loss-section {
+            background: linear-gradient(135deg, #ffffff, #f8fafa);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            margin-bottom: 30px;
+            border: 2px solid rgba(45, 122, 79, 0.1);
+            border-top: 4px solid var(--green-main);
+        }
+
+        .profit-loss-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .profit-loss-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profit-loss-title i {
+            color: var(--green-main);
+            font-size: 22px;
+        }
+
+        .profit-loss-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .profit-loss-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f1f3f5, #e9ecef);
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid transparent;
+            min-height: 90px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .profit-loss-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .profit-loss-item.total {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            font-weight: 700;
+            border-left-color: #27ae60;
+        }
+
+        .profit-loss-item.negative {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            border-left-color: #e74c3c;
+            font-weight: 700;
+        }
+
+        .profit-loss-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 16px;
+        }
+
+        .profit-loss-value {
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .profit-loss-value.positive {
+            color: #27ae60;
+        }
+
+        .profit-loss-value.negative {
+            color: #e74c3c;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #ffffff, #f5f7fa);
+            color: var(--text-dark);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            position: relative;
+            overflow: hidden;
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid rgba(45, 122, 79, 0.15);
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--green-main);
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--green-gradient);
+        }
+
+        .info-card h4 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--green-main);
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-card p {
+            font-size: 16px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+            color: var(--text-light);
+        }
+
+        .charts-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(580px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+
+        .chart-card {
+            background: linear-gradient(135deg, #ffffff, #f8fafa);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            transition: var(--transition);
+            width: 100%;
+            border: 2px solid rgba(45, 122, 79, 0.1);
+        }
+
+        .chart-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(45, 122, 79, 0.1);
+        }
+
+        .chart-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .chart-title i {
+            color: var(--green-main);
+            margin-right: 10px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1400px) {
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-card {
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .main-nav-bar {
+                padding: 0 20px;
+            }
+
+            .nav-link {
+                padding: 18px 16px;
+                font-size: 14px;
+            }
+
+            .user-controls {
+                gap: 10px;
+            }
+
+            .btn-nav-control,
+            .user-display,
+            .logout-btn {
+                min-width: auto;
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .logo-text {
+                font-size: 22px;
+            }
+
+            .logo-img {
+                height: 40px;
+            }
+
+            .nav-menu {
+                gap: 0;
+            }
+
+            .nav-link {
+                padding: 15px 12px;
+                font-size: 13px;
+            }
+
+            .dashboard-content {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-nav-bar {
+                flex-direction: column;
+                height: auto;
+                padding: 15px;
+                gap: 15px;
+            }
+
+            .logo-section {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .nav-menu {
+                width: 100%;
+                overflow-x: auto;
+                justify-content: flex-start;
+                padding: 5px 0;
+            }
+
+            .nav-link {
+                white-space: nowrap;
+            }
+
+            .user-controls {
+                width: 100%;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .btn-nav-control,
+            .user-display,
+            .logout-btn {
+                flex: 1;
+                min-width: 150px;
+            }
+
+            .stats-grid,
+            .info-cards,
+            .profit-loss-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-card {
+                padding: 20px;
+            }
+
+            .breadcrumb-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .btn-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .dropdown-menu-custom {
+                position: static;
+                box-shadow: none;
+                border-radius: 0;
+                background: #f8f9fa;
+                border: none;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                display: none;
+                padding-left: 30px;
+            }
+
+            .nav-item:hover .dropdown-menu-custom {
+                display: block;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logo-text {
+                font-size: 20px;
+            }
+
+            .logo-img {
+                height: 35px;
+            }
+
+            .stat-card h3 {
+                font-size: 30px;
+            }
+
+            .info-card h4 {
+                font-size: 36px;
+            }
+
+            .profit-loss-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .refresh-btn,
+            .reset-btn {
+                width: 100%;
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+
+            .dashboard-content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="main-nav-bar">
+            <!-- LOGO SECTION -->
+            <a href="/" class="logo-container">
+                <img src="/static/images/logo.png" alt="KOGAT Logo" class="logo-img"
+                    onerror="this.onerror=null; this.src='https://via.placeholder.com/150x150/2d7a4f/ffffff?text=KOGAT'; this.style.height='45px';">
+                <div class="logo-text">KOGAT MART</div>
+            </a>
+
+            <!-- NAVIGASI MENU -->
+            <nav class="navigation-bar">
+                <ul class="nav-menu">
+                    <!-- Data Master -->
+                    <li class="nav-item">
+                        <a href="javascript:void(0)" class="nav-link">
+                            <i class="fas fa-database"></i>
+                            DATA MASTER
+                            <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <div class="dropdown-menu-custom">
+                            <a href="/tambah_barang" class="dropdown-item-custom">
+                                <i class="fas fa-box"></i>
+                                Data Barang
+                            </a>
+                            <a href="/master/supplier" class="dropdown-item-custom">
+                                <i class="fas fa-truck-loading"></i>
+                                Data Supplier
+                            </a>
+                            <a href="/master/customer" class="dropdown-item-custom">
+                                <i class="fas fa-users"></i>
+                                Data Customer
+                            </a>
+                            <a href="/master/petugas" class="dropdown-item-custom">
+                                <i class="fas fa-user-tie"></i>
+                                Data Petugas
+                            </a>
+                            <a href="/master/vouchers" class="dropdown-item-custom">
+                                <i class="fas fa-ticket-alt"></i>
+                                Data Voucher
+                            </a>
+                            <a href="/master/kategori" class="dropdown-item-custom">
+                                <i class="fas fa-tags"></i>
+                                Kategori Barang
+                            </a>
+                            <a href="/kredit" class="dropdown-item-custom">
+                                <i class="fas fa-credit-card"></i>
+                                Daftar Kredit
+                            </a>
+                            <a href="/barcode-scanner" class="dropdown-item-custom">
+                                <i class="fas fa-barcode"></i>
+                                Barcode Scanner
+                            </a>
+                        </div>
+                    </li>
+
+                    <!-- Transaksi -->
+                    <li class="nav-item">
+                        <a href="javascript:void(0)" class="nav-link">
+                            <i class="fas fa-exchange-alt"></i>
+                            TRANSAKSI
+                            <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <div class="dropdown-menu-custom">
+                            <a href="/penjualan" class="dropdown-item-custom">
+                                <i class="fas fa-cash-register"></i>
+                                Penjualan
+                            </a>
+                            <a href="/pembelian" class="dropdown-item-custom">
+                                <i class="fas fa-shopping-cart"></i>
+                                Pembelian
+                            </a>
+                        </div>
+                    </li>
+
+                    <!-- Laporan -->
+                    <li class="nav-item">
+                        <a href="javascript:void(0)" class="nav-link">
+                            <i class="fas fa-chart-bar"></i>
+                            LAPORAN
+                            <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <div class="dropdown-menu-custom">
+                            <a href="/laporan/penjualan" class="dropdown-item-custom">
+                                <i class="fas fa-chart-line"></i>
+                                Laporan Penjualan
+                            </a>
+                            <a href="/laporan/pembelian" class="dropdown-item-custom">
+                                <i class="fas fa-chart-area"></i>
+                                Laporan Pembelian
+                            </a>
+                            <a href="/laporan" class="dropdown-item-custom">
+                                <i class="fas fa-balance-scale"></i>
+                                Laporan Laba Rugi
+                            </a>
+                            <a href="/faktur/history" class="dropdown-item-custom">
+                                <i class="fas fa-file-invoice"></i>
+                                Lihat Faktur
+                            </a>
+                            <a href="/cetak-ulang-struk" class="dropdown-item-custom">
+                                <i class="fas fa-print"></i>
+                                Cetak Ulang Struk
+                            </a>
+                        </div>
+                    </li>
+
+                    <!-- Menu Lainnya -->
+                    <li class="nav-item">
+                        <a href="/stok" class="nav-link">
+                            <i class="fas fa-warehouse"></i>
+                            LIHAT STOK
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- USER CONTROLS -->
+            <div class="user-controls">
+                <button class="btn-nav-control" onclick="history.back()">
+                    <i class="fas fa-arrow-left"></i> KEMBALI
+                </button>
+                <button class="btn-nav-control" onclick="history.forward()">
+                    MAJU <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <div class="user-display">
+                    <i class="fas fa-user-circle"></i>
+                    <span>{{ nama_petugas }}</span>
+                </div>
+
+                <a href="{{ url_for('logout') }}" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> LOGOUT
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN DASHBOARD -->
+    <div class="dashboard-content">
+        <div class="breadcrumb-section">
+            <div class="breadcrumb-header">
+                <div>
+                    <h5 class="breadcrumb-title">
+                        <i class="fas fa-home"></i> DASHBOARD UTAMA
+                        <small>Control Panel</small>
+                    </h5>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="/">Home</a></li>
+                            <li class="breadcrumb-item active">Dashboard</li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="btn-actions">
+                    <button class="refresh-btn" onclick="loadDashboardData()">
+                        <i class="fas fa-sync-alt"></i> REFRESH DATA
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATISTIK PENJUALAN -->
+        <div class="stats-grid">
+            <div class="stat-card stat-green-1">
+                <h3 id="penjualan-hari">Rp. 0,-</h3>
+                <p>PENJUALAN HARI INI</p>
+            </div>
+            <div class="stat-card stat-green-2">
+                <h3 id="penjualan-bulan">Rp. 0,-</h3>
+                <p>PENJUALAN BULAN INI</p>
+            </div>
+            <div class="stat-card stat-green-3">
+                <h3 id="penjualan-tahun">Rp. 0,-</h3>
+                <p>PENJUALAN TAHUN INI</p>
+            </div>
+            <div class="stat-card stat-green-4">
+                <h3 id="penjualan-total">Rp. 0,-</h3>
+                <p>TOTAL PENJUALAN</p>
+            </div>
+        </div>
+
+        <!-- STATISTIK LABA -->
+        <div class="stats-grid">
+            <div class="stat-card stat-teal">
+                <h3 id="laba-hari">Rp. 0,-</h3>
+                <p>LABA HARI INI</p>
+            </div>
+            <div class="stat-card stat-emerald">
+                <h3 id="laba-bulan">Rp. 0,-</h3>
+                <p>LABA BULAN INI</p>
+            </div>
+            <div class="stat-card stat-lime">
+                <h3 id="laba-tahun">Rp. 0,-</h3>
+                <p>LABA TAHUN INI</p>
+            </div>
+            <div class="stat-card stat-forest">
+                <h3 id="laba-total">Rp. 0,-</h3>
+                <p>TOTAL LABA</p>
+            </div>
+        </div>
+
+        <!-- ANALISIS LABA RUGI -->
+        <div class="profit-loss-section">
+            <div class="profit-loss-header">
+                <h3 class="profit-loss-title">
+                    <i class="fas fa-chart-pie"></i> ANALISIS LABA RUGI (BULAN INI)
+                </h3>
+                <a href="/laporan" class="refresh-btn" style="text-decoration: none;">
+                    <i class="fas fa-search"></i> LIHAT DETAIL
+                </a>
+            </div>
+            <div class="profit-loss-grid">
+                <div class="profit-loss-item">
+                    <span class="profit-loss-label">Pendapatan Penjualan</span>
+                    <span class="profit-loss-value" id="revenue">Rp 0</span>
+                </div>
+                <div class="profit-loss-item">
+                    <span class="profit-loss-label">Harga Pokok Penjualan</span>
+                    <span class="profit-loss-value" id="cogs">Rp 0</span>
+                </div>
+                <div class="profit-loss-item">
+                    <span class="profit-loss-label">Laba Kotor</span>
+                    <span class="profit-loss-value positive" id="gross-profit">Rp 0</span>
+                </div>
+                <div class="profit-loss-item total" id="net-profit-container">
+                    <span class="profit-loss-label">Laba Bersih</span>
+                    <span class="profit-loss-value positive" id="net-profit">Rp 0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- INFORMASI UMUM -->
+        <div class="info-cards">
+            <div class="info-card">
+                <h4 id="jumlah-produk">0</h4>
+                <p>JUMLAH PRODUK</p>
+            </div>
+            <div class="info-card">
+                <h4 id="jumlah-invoice">0</h4>
+                <p>JUMLAH INVOICE</p>
+            </div>
+            <div class="info-card">
+                <h4 id="produk-terjual">0</h4>
+                <p>PRODUK TERJUAL</p>
+            </div>
+            <div class="info-card">
+                <h4 id="rata-rata-transaksi">Rp 0</h4>
+                <p>RATA-RATA TRANSAKSI</p>
+            </div>
+        </div>
+
+        <!-- GRAFIK -->
+        <div class="charts-section">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title"><i class="fas fa-chart-line"></i> GRAFIK PENJUALAN 30 HARI TERAKHIR</h3>
+                </div>
+                <canvas id="dailyChart" height="120"></canvas>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title"><i class="fas fa-chart-bar"></i> GRAFIK PENJUALAN 12 BULAN TERAKHIR</h3>
+                </div>
+                <canvas id="monthlyChart" height="120"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Script JavaScript (tetap sama dengan sebelumnya, hanya perbaikan kecil)
+        let dailyChart = null;
+        let monthlyChart = null;
+
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID').format(angka || 0);
+        }
+
+        async function resetDashboard() {
+            if (!confirm('PERINGATAN TINGGI! Anda akan menghapus SEMUA DATA:\n\n• Semua transaksi\n• Semua faktur\n• Reset stok ke 0\n\nYAKIN INGIN MELANJUTKAN?')) return;
+            if (!confirm('KONFIRMASI TERAKHIR! Data TIDAK BISA DIKEMBALIKAN!\nTekan OK untuk menghapus semua data.')) return;
+
+            const resetBtn = document.getElementById('resetBtn');
+            resetBtn.disabled = true;
+            resetBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> MENGHAPUS DATA...';
+
+            try {
+                const response = await fetch('/api/reset_database', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+                if (data.error) throw new Error(data.message);
+                alert(data.message);
+                await loadDashboardData();
+            } catch (error) {
+                alert('GAGAL RESET: ' + error.message);
+            } finally {
+                resetBtn.disabled = false;
+                resetBtn.innerHTML = '<i class="fas fa-trash-alt"></i> RESET DATABASE';
+            }
+        }
+
+        async function loadDashboardData() {
+            try {
+                const response = await fetch('/api/dashboard_stats');
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const data = await response.json();
+                if (data.error) throw new Error(data.message);
+                updateStats(data);
+                updateCharts(data);
+                updateProfitLoss(data);
+            } catch (error) {
+                console.error('Error:', error);
+                alert('GAGAL MEMUAT DATA DASHBOARD: ' + error.message);
+            }
+        }
+
+        function updateStats(data) {
+            if (data.penjualan) {
+                document.getElementById('penjualan-hari').textContent = `Rp. ${formatRupiah(data.penjualan.hari_ini)},-`;
+                document.getElementById('penjualan-bulan').textContent = `Rp. ${formatRupiah(data.penjualan.bulan_ini)},-`;
+                document.getElementById('penjualan-tahun').textContent = `Rp. ${formatRupiah(data.penjualan.tahun_ini)},-`;
+                document.getElementById('penjualan-total').textContent = `Rp. ${formatRupiah(data.penjualan.total)},-`;
+            }
+            if (data.laba) {
+                document.getElementById('laba-hari').textContent = `Rp. ${formatRupiah(data.laba.hari_ini)},-`;
+                document.getElementById('laba-bulan').textContent = `Rp. ${formatRupiah(data.laba.bulan_ini)},-`;
+                document.getElementById('laba-tahun').textContent = `Rp. ${formatRupiah(data.laba.tahun_ini)},-`;
+                document.getElementById('laba-total').textContent = `Rp. ${formatRupiah(data.laba.total)},-`;
+            }
+            if (data.info) {
+                document.getElementById('jumlah-produk').textContent = data.info.jumlah_produk || '0';
+                document.getElementById('jumlah-invoice').textContent = data.info.jumlah_invoice || '0';
+                document.getElementById('produk-terjual').textContent = data.info.produk_terjual || '0';
+                const rataTransaksi = data.info.rata_transaksi || 0;
+                document.getElementById('rata-rata-transaksi').textContent = `Rp ${formatRupiah(rataTransaksi)}`;
+            }
+        }
+
+        function updateProfitLoss(data) {
+            if (data.profit_loss) {
+                document.getElementById('revenue').textContent = `Rp ${formatRupiah(data.profit_loss.pendapatan)}`;
+                document.getElementById('cogs').textContent = `Rp ${formatRupiah(data.profit_loss.hpp)}`;
+                document.getElementById('gross-profit').textContent = `Rp ${formatRupiah(data.profit_loss.laba_kotor)}`;
+
+                const netProfit = data.profit_loss.laba_bersih;
+                const netProfitElement = document.getElementById('net-profit');
+                const netProfitContainer = document.getElementById('net-profit-container');
+
+                netProfitElement.textContent = `Rp ${formatRupiah(Math.abs(netProfit))}`;
+
+                if (netProfit >= 0) {
+                    netProfitElement.className = 'profit-loss-value positive';
+                    netProfitContainer.classList.remove('negative');
+                    netProfitContainer.classList.add('total');
+                } else {
+                    netProfitElement.className = 'profit-loss-value negative';
+                    netProfitContainer.classList.remove('total');
+                    netProfitContainer.classList.add('negative');
+                }
+            }
+        }
+
+        function updateCharts(data) {
+            if (data.grafik_harian && dailyChart) {
+                dailyChart.data.labels = data.grafik_harian.labels || ['Tidak ada data'];
+                dailyChart.data.datasets[0].data = data.grafik_harian.data || [0];
+                dailyChart.update('none');
+            }
+            if (data.grafik_bulanan && monthlyChart) {
+                monthlyChart.data.labels = data.grafik_bulanan.labels || ['Tidak ada data'];
+                monthlyChart.data.datasets[0].data = data.grafik_bulanan.data || [0];
+                monthlyChart.update('none');
+            }
+        }
+
+        function initializeCharts() {
+            const dailyCtx = document.getElementById('dailyChart');
+            if (dailyCtx) {
+                dailyChart = new Chart(dailyCtx.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Memuat data...'],
+                        datasets: [{
+                            label: 'PENJUALAN (Rp)',
+                            data: [0],
+                            backgroundColor: 'rgba(45, 122, 79, 0.85)',
+                            borderColor: 'rgba(45, 122, 79, 1)',
+                            borderWidth: 2,
+                            borderRadius: 6,
+                            hoverBackgroundColor: 'rgba(61, 153, 112, 0.95)',
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    font: {
+                                        size: 14,
+                                        weight: '600',
+                                        family: 'Poppins'
+                                    },
+                                    padding: 15
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: (ctx) => 'PENJUALAN: Rp ' + formatRupiah(ctx.parsed.y)
+                                },
+                                backgroundColor: 'rgba(45, 122, 79, 0.95)',
+                                titleFont: { size: 14, weight: '600', family: 'Poppins' },
+                                bodyFont: { size: 13, family: 'Poppins', weight: '500' },
+                                padding: 12,
+                                cornerRadius: 8,
+                                titleColor: '#fff',
+                                bodyColor: '#fff'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: (val) => 'Rp ' + formatRupiah(val),
+                                    font: { size: 12, weight: '600', family: 'Poppins' },
+                                    padding: 10
+                                },
+                                grid: {
+                                    color: 'rgba(45, 122, 79, 0.1)',
+                                    lineWidth: 1
+                                },
+                                title: {
+                                    display: true,
+                                    text: 'NILAI (Rp)',
+                                    font: { size: 14, weight: '600', family: 'Poppins' },
+                                    padding: { top: 10, bottom: 20 }
+                                }
+                            },
+                            x: {
+                                ticks: {
+                                    font: { size: 12, weight: '600', family: 'Poppins' },
+                                    padding: 10
+                                },
+                                grid: {
+                                    display: false
+                                },
+                                title: {
+                                    display: true,
+                                    text: 'TANGGAL',
+                                    font: { size: 14, weight: '600', family: 'Poppins' },
+                                    padding: { top: 20, bottom: 10 }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const monthlyCtx = document.getElementById('monthlyChart');
+            if (monthlyCtx) {
+                monthlyChart = new Chart(monthlyCtx.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: ['Memuat data...'],
+                        datasets: [{
+                            label: 'PENJUALAN (Rp)',
+                            data: [0],
+                            backgroundColor: 'rgba(45, 122, 79, 0.15)',
+                            borderColor: 'rgba(45, 122, 79, 1)',
+                            borderWidth: 3,
+                            tension: 0.3,
+                            fill: true,
+                            pointRadius: 5,
+                            pointBackgroundColor: 'rgba(45, 122, 79, 1)',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 2,
+                            pointHoverRadius: 7,
+                            pointHoverBackgroundColor: 'rgba(61, 153, 112, 1)',
+                            pointHoverBorderWidth: 3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    font: {
+                                        size: 14,
+                                        weight: '600',
+                                        family: 'Poppins'
+                                    },
+                                    padding: 15
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: (ctx) => 'PENJUALAN: Rp ' + formatRupiah(ctx.parsed.y)
+                                },
+                                backgroundColor: 'rgba(45, 122, 79, 0.95)',
+                                titleFont: { size: 14, weight: '600', family: 'Poppins' },
+                                bodyFont: { size: 13, family: 'Poppins', weight: '500' },
+                                padding: 12,
+                                cornerRadius: 8,
+                                titleColor: '#fff',
+                                bodyColor: '#fff'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: (val) => 'Rp ' + formatRupiah(val),
+                                    font: { size: 12, weight: '600', family: 'Poppins' },
+                                    padding: 10
+                                },
+                                grid: {
+                                    color: 'rgba(45, 122, 79, 0.1)',
+                                    lineWidth: 1
+                                },
+                                title: {
+                                    display: true,
+                                    text: 'NILAI (Rp)',
+                                    font: { size: 14, weight: '600', family: 'Poppins' },
+                                    padding: { top: 10, bottom: 20 }
+                                }
+                            },
+                            x: {
+                                ticks: {
+                                    font: { size: 12, weight: '600', family: 'Poppins' },
+                                    padding: 10
+                                },
+                                grid: {
+                                    color: 'rgba(45, 122, 79, 0.05)'
+                                },
+                                title: {
+                                    display: true,
+                                    text: 'BULAN',
+                                    font: { size: 14, weight: '600', family: 'Poppins' },
+                                    padding: { top: 20, bottom: 10 }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            initializeCharts();
+            loadDashboardData();
+            // Refresh data setiap 5 menit
+            setInterval(loadDashboardData, 300000);
+        });
+    </script>
+</body>
+
+</html>
