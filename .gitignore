@@ -1,0 +1,9 @@
+.DS_Store
+*.sql
+migrasi_*.log
+KOGAT.bat
+scratch/
+__pycache__/
+*.pyc
+.vscode/
+.idea/

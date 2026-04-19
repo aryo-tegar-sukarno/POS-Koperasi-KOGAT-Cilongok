@@ -37,8 +37,7 @@ def handle_preflight():
         response.headers.add("Access-Control-Allow-Methods", "*")
         return response
         
-app = Flask(__name__)
-app.secret_key = "rahasia_kasir_koperasi"
+# Redundant app initialization removed
 
 # ===============================
 # ===== Decorator untuk Login ===
@@ -74,14 +73,17 @@ def role_required(*roles):
 def get_db():
     return mysql.connector.connect(
         host="127.0.0.1",  # atau IP server database Anda
-        # host="192.168.1.100",  # jika database di komputer lain
-        port=3308,
+        port=8889,
         user="root",
-        password="",
+        password="root",
         database="kasir_koperasi",
         charset="utf8mb4",
         use_unicode=True
     )
+
+def get_db_faktur():
+    """Fallback connection for faktur database"""
+    return get_db()
 
 # ===============================
 # === Helper: Generate Kode Barang Unik
@@ -2227,9 +2229,9 @@ def faktur_history():
     try:
         conn = mysql.connector.connect(
             host='127.0.0.1',
-            port=3308,
+            port=8889,
             user='root',
-            password='',
+            password='root',
             database='kasir_koperasi',
             charset='utf8mb4'
         )
@@ -2398,9 +2400,9 @@ def lihat_faktur(nomor_faktur):
         
         conn = mysql.connector.connect(
             host='127.0.0.1',
-            port=3308,
+            port=8889,
             user='root',
-            password='',
+            password='root',
             database='kasir_koperasi',
             charset='utf8mb4'
         )
@@ -2566,9 +2568,9 @@ def detail_faktur_penjualan(nomor_faktur):
         
         conn = mysql.connector.connect(
             host='127.0.0.1',
-            port=3308,
+            port=8889,
             user='root',
-            password='',
+            password='root',
             database='kasir_koperasi',
             charset='utf8mb4'
         )
@@ -2705,9 +2707,9 @@ def detail_faktur_pembelian(nomor_faktur):
         
         conn = mysql.connector.connect(
             host='127.0.0.1',
-            port=3308,
+            port=8889,
             user='root',
-            password='',
+            password='root',
             database='kasir_koperasi',
             charset='utf8mb4'
         )
@@ -9928,4 +9930,4 @@ def api_hapus_pembayaran_kredit(id_pembayaran):
         }), 500
         
 if __name__ == "__main__":
-    app.run(host='0.0.0.0', port=5000)
+    app.run(host='0.0.0.0', port=5001)
